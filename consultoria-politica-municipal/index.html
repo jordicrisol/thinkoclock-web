@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Consultoría Política para Elecciones Municipales | Think O'Clock</title>
+<meta name="description" content="Consultoría política especializada en elecciones municipales. Acompañamos a concejales, asesores y partidos para construir estrategia, relato y campaña ganadora en el territorio.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thinkoclock.eu/consultoria-politica-municipal/">
+
+<meta property="og:type"        content="website">
+<meta property="og:url"         content="https://thinkoclock.eu/consultoria-politica-municipal/">
+<meta property="og:title"       content="Consultoría Política para Elecciones Municipales | Think O'Clock">
+<meta property="og:description" content="Consultoría política especializada en elecciones municipales. Estrategia, relato y campaña para concejales, asesores y partidos.">
+<meta property="og:image"       content="https://thinkoclock.eu/og-image.png">
+<meta name="twitter:card"       content="summary_large_image">
+<meta name="twitter:image"      content="https://thinkoclock.eu/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Consultoría Política para Elecciones Municipales",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Think O'Clock",
+    "url": "https://thinkoclock.eu",
+    "email": "info@thinkoclock.eu"
+  },
+  "description": "Estrategia política y comunicación electoral para partidos y candidatos en elecciones municipales.",
+  "areaServed": { "@type": "Country", "name": "España" },
+  "serviceType": ["Estrategia electoral", "Consultoría política municipal", "Comunicación política"]
+}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H5W0YDER86"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H5W0YDER86');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal:      #134f5c;
+    --teal-dark: #0d3740;
+    --teal-mid:  #1a6b7c;
+    --amber:     #c8a035;
+    --cream:     #faf8f4;
+    --ink:       #111210;
+    --ink-mid:   #3d3d3a;
+    --ink-light: #7a7a74;
+    --border:    #e2dfd8;
+    --fh: 'Playfair Display', Georgia, serif;
+    --fb: 'Source Sans 3', system-ui, sans-serif;
+    --max: 1080px;
+    --pad: clamp(1.25rem, 5vw, 3rem);
+  }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--fb); background: var(--cream); color: var(--ink); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; }
+
+  .wrap { width: min(var(--max), calc(100% - var(--pad) * 2)); margin: 0 auto; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250,248,244,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 var(--pad); height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: var(--fh); font-size: 1.1rem; font-weight: 700; color: var(--teal); }
+  .nav-back {
+    font-size: 0.82rem; font-weight: 500; color: var(--ink-light);
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--teal-dark);
+    padding: clamp(4rem, 10vw, 7rem) var(--pad) clamp(3rem, 8vw, 5rem);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(26,107,124,0.4), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.5rem;
+  }
+  .hero-label::before { content: ''; width: 1.5rem; height: 1px; background: var(--amber); }
+  h1 {
+    font-family: var(--fh); font-weight: 800;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    color: white; max-width: 18ch; margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--amber); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.75;
+    color: rgba(255,255,255,0.65); max-width: 52ch; margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--fb); font-size: 0.9rem; font-weight: 600;
+    padding: 0.85rem 1.75rem; border-radius: 6px;
+    transition: transform 0.15s, background 0.2s, opacity 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--amber); color: var(--ink); }
+  .btn-primary:hover { background: #b8902e; }
+  .btn-ghost { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+  .btn-teal { background: var(--teal); color: white; }
+  .btn-teal:hover { background: var(--teal-dark); }
+
+  /* ── STATS ── */
+  .stats {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 3.5rem; padding-top: 2.5rem;
+    display: flex; gap: 3rem; flex-wrap: wrap;
+  }
+  .stat-n {
+    font-family: var(--fh); font-size: 2.4rem; font-weight: 800;
+    color: var(--amber); line-height: 1; display: block;
+  }
+  .stat-l { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: clamp(3.5rem, 8vw, 5.5rem) var(--pad); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 1rem;
+  }
+  .eyebrow::before { content: ''; width: 1.2rem; height: 1px; background: currentColor; }
+  h2 {
+    font-family: var(--fh); font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.1; letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h3 { font-family: var(--fh); font-weight: 700; font-size: 1.2rem; line-height: 1.3; color: var(--ink); }
+  p { color: var(--ink-mid); line-height: 1.8; }
+
+  /* ── RETO ── */
+  .reto-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .reto-title { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-top: 0.75rem; margin-bottom: 1.5rem; }
+  .reto-body { font-size: 1.05rem; }
+  .reto-points { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .reto-points li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem 1.5rem; background: white;
+    border: 1px solid var(--border); border-radius: 10px;
+    font-size: 0.95rem; color: var(--ink-mid); line-height: 1.65;
+  }
+  .reto-points li::before {
+    content: ''; flex-shrink: 0; width: 3px; height: auto;
+    background: var(--amber); border-radius: 2px; align-self: stretch;
+    min-height: 1.5rem;
+  }
+
+  /* ── PARA QUIÉN ── */
+  .audience { background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .audience-card {
+    padding: 2rem 1.75rem; border: 1px solid var(--border); border-radius: 12px;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .audience-card:hover { border-color: var(--teal); box-shadow: 0 4px 20px rgba(19,79,92,0.08); }
+  .audience-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(19,79,92,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 0.25rem;
+  }
+  .audience-card p { font-size: 0.9rem; }
+
+  /* ── SERVICIOS ── */
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+  .service-item {
+    padding: 1.75rem 2rem; background: white;
+    border: 1px solid var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .service-item::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--teal); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-item:hover { border-color: var(--teal); }
+  .service-item:hover::before { transform: scaleX(1); }
+  .service-num { font-family: var(--fh); font-style: italic; font-size: 0.9rem; color: var(--amber); }
+  .service-item p { font-size: 0.9rem; }
+
+  /* ── MÉTODO ── */
+  .method { background: var(--teal-dark); }
+  .method .eyebrow { color: rgba(255,255,255,0.4); }
+  .method .eyebrow::before { background: rgba(255,255,255,0.4); }
+  .method h2 { color: white; }
+  .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .method-item { padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .method-n { font-family: var(--fh); font-style: italic; font-size: 2.8rem; color: var(--amber); opacity: 0.6; line-height: 1; margin-bottom: 0.75rem; }
+  .method-item h3 { color: white; font-size: 1.1rem; margin-bottom: 0.6rem; }
+  .method-item p { color: rgba(255,255,255,0.45); font-size: 0.9rem; }
+
+  /* ── CTA SECTION ── */
+  .cta-section { text-align: center; border-top: 1px solid var(--border); }
+  .cta-inner { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+  .cta-title { font-family: var(--fh); font-style: italic; font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--teal); }
+  .cta-sub { font-size: 1rem; color: var(--ink-light); max-width: 42ch; }
+
+  /* ── FORM ── */
+  .contact-form { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 1rem; text-align: left; margin-top: 0.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
+  .field input, .field textarea, .field select {
+    font-family: var(--fb); font-size: 0.9rem; padding: 0.7rem 0.9rem;
+    background: white; border: 1px solid var(--border); border-radius: 6px;
+    color: var(--ink); outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--teal); }
+  .field textarea { resize: vertical; }
+  .form-feedback { font-size: 0.85rem; padding: 0.8rem 1rem; border-radius: 6px; display: none; }
+  .form-feedback.ok  { background: rgba(19,79,92,0.08); color: var(--teal); }
+  .form-feedback.err { background: rgba(160,40,40,0.08); color: #7a1c1c; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a2930; padding: 2rem var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: var(--fh); font-size: 1rem; font-weight: 700; color: white; }
+  .footer-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 760px) {
+    .reto-grid, .audience-grid, .services-grid, .method-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/">Think O'Clock</a>
+  <a class="nav-back" href="/">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2L4 7l5 5"/></svg>
+    Volver al inicio
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-label">Consultoría política · Municipales</div>
+    <h1>Ganar las municipales se construye <em>antes</em> de la campaña.</h1>
+    <p class="hero-sub">Think O'Clock acompaña a concejales, asesores y organizaciones políticas para construir la estrategia, el relato y la capacidad de ejecución que convierten el trabajo territorial en resultado electoral.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn btn-primary">Hablemos de tu proyecto</a>
+      <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+    </div>
+    <div class="stats">
+      <div>
+        <span class="stat-n">+70</span>
+        <span class="stat-l">campañas electorales</span>
+      </div>
+      <div>
+        <span class="stat-n">+10</span>
+        <span class="stat-l">años de experiencia</span>
+      </div>
+      <div>
+        <span class="stat-n">5</span>
+        <span class="stat-l">países</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EL RETO MUNICIPAL -->
+<section>
+  <div class="wrap reto-grid">
+    <div>
+      <span class="eyebrow">El reto</span>
+      <h2 class="reto-title">El municipio es el escenario político más exigente.</h2>
+      <p class="reto-body">Los votantes te conocen. Cada decisión es visible. Cada error tiene nombre y apellido. Ganar —o mantener— un municipio requiere mucho más que un buen programa electoral.</p>
+    </div>
+    <ul class="reto-points">
+      <li>Construir un liderazgo local reconocible y diferenciado dentro del partido y frente al electorado.</li>
+      <li>Definir un relato de ciudad claro que conecte con la gente y aguante cuatro años de gobierno o de oposición.</li>
+      <li>Diseñar una campaña electoral con mensaje, ritmo y movilización adaptados al territorio.</li>
+      <li>Gestionar la comunicación en momentos críticos sin perder posición ni credibilidad.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section class="audience" id="para-quien">
+  <div class="wrap">
+    <span class="eyebrow">Para quién trabajamos</span>
+    <h2>Acompañamos a quienes mueven la política municipal.</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">🏛️</div>
+        <h3>Concejales y candidatos</h3>
+        <p>Que quieren construir un liderazgo local sólido, definir su posicionamiento y preparar la próxima campaña municipal con una estrategia clara y ejecutable.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🎯</div>
+        <h3>Asesores y equipos políticos</h3>
+        <p>Que necesitan herramientas estratégicas, marcos de análisis y un acompañamiento externo para tomar mejores decisiones en contextos de alta presión e incertidumbre.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">⚙️</div>
+        <h3>Cargos internos de partido</h3>
+        <p>Secretarios de organización, responsables de campaña y coordinadores que quieren profesionalizar la estrategia electoral y la comunicación interna a escala local.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="wrap">
+    <span class="eyebrow">Servicios</span>
+    <h2>Estrategia, relato y ejecución electoral.</h2>
+    <div class="services-grid">
+      <div class="service-item">
+        <span class="service-num">01</span>
+        <h3>Diagnóstico territorial y electoral</h3>
+        <p>Análisis del contexto municipal, mapa de actores, fortalezas y debilidades del proyecto, y definición de hipótesis electorales para orientar la estrategia.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-num">02</span>
+        <h3>Estrategia de campaña municipal</h3>
+        <p>Diseño del plan de campaña: mensaje central, ejes de comunicación, segmentación del electorado, calendario y plan de movilización.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-num">03</span>
+        <h3>Posicionamiento del candidato o candidata</h3>
+        <p>Construcción de la narrativa personal del liderazgo: atributos, diferenciación, tono de comunicación y coherencia entre perfil público y proyecto político.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-num">04</span>
+        <h3>Incidencia, reputación y gestión de crisis</h3>
+        <p>Acompañamiento en momentos críticos: gestión de agenda, respuesta ante ataques, comunicación de decisiones difíciles y defensa de la reputación pública.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="method" id="metodo">
+  <div class="wrap">
+    <span class="eyebrow">Método</span>
+    <h2>Acompañamiento estratégico de principio a fin.</h2>
+    <div class="method-grid">
+      <div class="method-item">
+        <div class="method-n">01</div>
+        <h3>Diagnóstico y alineamiento</h3>
+        <p>Sesiones iniciales para ordenar contexto, objetivos, hipótesis y prioridades. Sin diagnóstico real no hay estrategia útil.</p>
+      </div>
+      <div class="method-item">
+        <div class="method-n">02</div>
+        <h3>Relato y posicionamiento</h3>
+        <p>Construcción del marco narrativo del proyecto: quiénes somos, qué defendemos y por qué somos la mejor alternativa para el municipio.</p>
+      </div>
+      <div class="method-item">
+        <div class="method-n">03</div>
+        <h3>Seguimiento y ejecución</h3>
+        <p>Acompañamiento continuo para convertir estrategia en movimiento real: agenda, campaña, decisiones y adaptación al contexto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="cta-section" id="contacto">
+  <div class="wrap cta-inner">
+    <span class="eyebrow">Contacto</span>
+    <p style="font-size:1.1rem; color:var(--ink-light); font-weight:300;">Tienes un proyecto municipal.</p>
+    <h2 class="cta-title">Hablemos.</h2>
+    <p class="cta-sub">Cuéntanos en qué municipio trabajáis, en qué momento estáis y qué necesitáis. Te respondemos en 24 horas.</p>
+
+    <form class="contact-form" id="contact-form" novalidate>
+      <input type="hidden" name="access_key"  value="c2fe4d1e-b623-4fc9-8dd3-1adc05cede4c">
+      <input type="hidden" name="subject"     value="Lead municipal — Think O'Clock">
+      <input type="hidden" name="from_name"   value="Think O'Clock Web (municipals)">
+      <input type="checkbox" name="botcheck"  style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="form-row">
+        <div class="field">
+          <label for="cf-name">Nombre</label>
+          <input id="cf-name" type="text" name="name" placeholder="Tu nombre" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="cf-email">Correo electrónico</label>
+          <input id="cf-email" type="email" name="email" placeholder="tu@correo.es" required autocomplete="email">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cf-role">Perfil</label>
+        <select id="cf-role" name="role" required>
+          <option value="" disabled selected>¿Cuál es tu perfil?</option>
+          <option>Concejal / Candidato</option>
+          <option>Asesor político</option>
+          <option>Cargo interno de partido</option>
+          <option>Otro</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cf-msg">Cuéntanos tu proyecto</label>
+        <textarea id="cf-msg" name="message" rows="4" placeholder="Municipio, partido, momento electoral y qué necesitáis..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-teal" id="cf-submit" style="align-self:flex-start">
+        <span id="cf-label">Enviar mensaje</span>
+      </button>
+
+      <div class="form-feedback" id="cf-feedback" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="/">Think O'Clock</a>
+  <div class="footer-links">
+    <a href="/">Inicio</a>
+    <a href="/#servicios">Servicios</a>
+    <a href="/#metodo">Método</a>
+    <a href="mailto:info@thinkoclock.eu">info@thinkoclock.eu</a>
+    <span style="color:rgba(255,255,255,0.2)">© 2025 Think O'Clock</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form     = document.getElementById('contact-form');
+  var feedback = document.getElementById('cf-feedback');
+  var submitBtn = document.getElementById('cf-submit');
+  var label    = document.getElementById('cf-label');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    label.textContent = 'Enviando...';
+    submitBtn.disabled = true;
+    feedback.style.display = 'none';
+    feedback.className = 'form-feedback';
+
+    try {
+      var res  = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: 'c2fe4d1e-b623-4fc9-8dd3-1adc05cede4c',
+          subject:    'Lead municipal — Think O\'Clock',
+          name:       form.querySelector('[name=name]').value,
+          email:      form.querySelector('[name=email]').value,
+          role:       form.querySelector('[name=role]').value,
+          message:    form.querySelector('[name=message]').value,
+        }),
+      });
+      var json = await res.json();
+      if (json.success) {
+        feedback.textContent = 'Mensaje enviado. Te respondemos en 24 horas.';
+        feedback.className = 'form-feedback ok';
+        feedback.style.display = 'block';
+        form.reset();
+      } else { throw new Error(); }
+    } catch (_) {
+      feedback.textContent = 'Ha habido un error. Escríbenos directamente a info@thinkoclock.eu.';
+      feedback.className = 'form-feedback err';
+      feedback.style.display = 'block';
+    } finally {
+      label.textContent = 'Enviar mensaje';
+      submitBtn.disabled = false;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
