@@ -14,13 +14,14 @@ import io, json, os, re, sys, urllib.parse, urllib.request, zipfile
 
 INE = 'https://www.ine.es/geoserver/ogc/features/v1'
 ICGC_ATOM = 'https://geoserveis.ide.cat/servei/catalunya/inspire-unitats-estadistiques-seccions-censals/atom/inspire-unitats-estadistiques-seccions-censals.atom.xml'
-YEARS = [2019, 2021, 2023, 2024, 2025, 2026]
+YEARS = [2023, 2024, 2026]  # convocatòries amb resultats per secció al producte i el 29N
 log = []
 
 
 def get(url, binary=False):
     req = urllib.request.Request(url, headers={'User-Agent': 'thinkoclock-dades-electorals/1.0', 'Accept': '*/*'})
-    with urllib.request.urlopen(req, timeout=180) as r:
+    print('GET', url[:200], flush=True)
+    with urllib.request.urlopen(req, timeout=60) as r:
         b = r.read()
     return b if binary else b.decode('utf-8', 'replace')
 
@@ -80,7 +81,7 @@ def icgc(codi, missing):
     except ImportError:
         log.append('- ICGC: falten pyshp/pyproj; no es converteix.'); return found
     for year in missing:
-        cand = [u for u in links if str(year) in u]
+        cand = [u for u in links if str(year) in u.rsplit('/', 1)[-1]]
         for url in cand[:2]:
             try:
                 z = zipfile.ZipFile(io.BytesIO(get(url, binary=True)))
