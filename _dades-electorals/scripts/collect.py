@@ -19,7 +19,7 @@ BASE = 'https://analisi.transparenciacatalunya.cat'
 DS = {'vots': 'ntc4-rnwr', 'participacio': 'irrv-2mfc'}
 UA = {'User-Agent': 'ThinkOClock-dades-electorals/2.0'}
 TYPES = {'M': 'Municipals', 'G': 'Congrés', 'A': 'Parlament de Catalunya', 'E': 'Parlament Europeu', 'S': 'Senat', 'R': 'Referèndum', 'C': 'Consells comarcals'}
-SKIP_TYPES = {'S'}  # Senat: llistes obertes, vots per candidat; no comparable
+SKIP_TYPES = {'S', 'R'}  # Senat (llistes obertes) i referèndums (sense candidatures)
 
 
 def get(url):
