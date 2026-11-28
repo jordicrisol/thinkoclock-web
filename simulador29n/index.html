@@ -2,60 +2,68 @@
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Simulador municipal Viladecans</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Source+Sans+3:wght@300;400;600;700&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: nit electoral, sala de recompte; sobri i precís
-   IDEA: el full de recompte que l'estrateg té a la taula: generals entren, ple municipal surt
-   PICTURE: hemicicle de 25 regidors per a cada escenari, viu
-   COLOUR and TYPE: tinta profunda #0a2540, vermell PSC com a acent únic, Hanken Grotesk
-   LAYOUT: escenaris i hemicicle a dalt, entrada de vots al costat, després hipòtesi i històric */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#07131f);--card:light-dark(#fff,#0d1f33);--ink:light-dark(#0b1a2a,#e8eef5);--mut:light-dark(#5a6b7d,#93a6ba);--line:light-dark(#dde3ea,#1d3550);--sea:#0a2540;--red:#e2001a;--ok:#0f8a5f}
+/* VOICE: document de consultora, sobri i precís
+   IDEA: una diapositiva de proposta de Think O'Clock que fa càlculs
+   PICTURE: el sòl del PSC sobre el motiu de barres i corba daurada de la marca
+   COLOUR and TYPE: verd petroli TOC #134f5c / #0a2930, daurat #c9a84c, crema #faf8f4; Playfair Display + Source Sans 3
+   LAYOUT: capçalera fosca amb gràfic i indicadors, simulador, lectura, peu amb nota tècnica */
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#0b1c20);--card:light-dark(#fff,#10262b);--ink:light-dark(#111210,#eef2f1);--mut:light-dark(#7a7a74,#9fb3b5);--line:light-dark(#e2dfd8,#21393e);--sea:#0a2930;--teal:#134f5c;--teal-l:#1a6b7c;--gold:#c9a84c;--gold-d:light-dark(#8f7124,#d8bd6e);--red:#e2001a;--ok:#1f8a63;--fh:'Playfair Display',Georgia,serif;--fb:'Source Sans 3','Helvetica Neue',Arial,sans-serif;--fl:'Space Grotesk',Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb);font-weight:400;overflow-x:clip}
 .band{padding:clamp(22px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--sea);color:#fff;padding-bottom:30px}
-.hd{background:radial-gradient(120% 90% at 85% 0%,#123a63 0%,var(--sea) 60%)!important}
+.hd{background:linear-gradient(90deg,#0a2930,#134f5c)!important;position:relative;overflow:hidden}.hd>.wrap{position:relative;z-index:1}
+.motif{position:absolute;inset:0;pointer-events:none;z-index:0}.motif svg{width:100%;height:100%;display:block}
+.logo{font-family:var(--fl);display:inline-flex;align-items:center;gap:.2em;line-height:1;letter-spacing:-.03em;white-space:nowrap;font-size:22px}
+.logo b{font-weight:700;color:#0c3540}.logo i{display:block;width:max(1.5px,.035em);height:1.3em;background:var(--gold)}.logo span{font-weight:300;color:var(--gold)}
+.logo.w b{color:#fff}.logo.w i{background:rgba(255,255,255,.4)}.logo.w span{color:rgba(255,255,255,.75)}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}
+h1,h2,h3,.h3{font-family:var(--fh);letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--gold);font-weight:700}
 .hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:28px;align-items:end}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-.fakeb{display:inline-block;margin:0 0 10px;background:#ffd34d;color:#0a2540;font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px}.fakeb[hidden]{display:none}
-.kick{margin:0 0 10px;color:#8fd3ff;font-weight:600;font-size:15px}
-.hd h1{font-weight:700;font-size:clamp(40px,7vw,64px);line-height:1}
+.fakeb{display:inline-block;margin:0 0 10px;background:#c9a84c;color:#0a2930;font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px}.fakeb[hidden]{display:none}
+.kick{margin:0 0 10px;color:var(--gold);font-weight:600;font-size:15px}
+.hd h1{font-weight:800;font-size:clamp(44px,7vw,68px);line-height:1;letter-spacing:-.03em}
 .hk{display:grid;grid-template-columns:1.15fr repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .hgrid{align-items:center}
 .hero{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 14px 10px}
-.hh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.hh b{font-size:18px}.hh span{font-size:13px;color:#b9cde2}
+.hh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.hh b{font-family:var(--fh);font-size:20px}.hh span{font-size:13px;color:rgba(255,255,255,.65)}
 .fig.hf{height:clamp(220px,26vw,280px)}
-.hl{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#b9cde2;margin-top:4px}.hl i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:3px;margin-right:6px}.hl i.dash{background:none;border-top:2px dashed #fff;height:0}
-.ring{position:relative;width:118px;height:118px;margin:6px auto 0}.ring svg{width:100%;height:100%}.rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rv b{font-size:34px!important;line-height:1}.rv span{font-size:13px;color:#fff;font-weight:600}
+.hl{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7);margin-top:4px}.hl i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:3px;margin-right:6px}.hl i.dash{background:none;border-top:2px dashed var(--gold);height:0}
+.ring{position:relative;width:118px;height:118px;margin:6px auto 0}.ring svg{width:100%;height:100%}.rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rv b{font-family:var(--fh);font-size:36px!important;line-height:1}.rv span{font-size:13px;color:#fff;font-weight:600}
 .hs{align-items:stretch}
 .hb{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:14px}.hb .t{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}.hb .t i{position:absolute;inset:0 auto 0 0;border-radius:6px}.hb b{text-align:right}
 @media(max-width:600px){.hb{grid-template-columns:8.5em minmax(0,1fr) 2.6em;font-size:13px}}
 @media(max-width:900px){.hk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.hk .tile:nth-child(-n+2){grid-column:1/-1}.hs{flex-direction:row!important;align-items:center!important;justify-content:space-between}.hs .ring{margin:0;width:104px;height:104px}}
 .tile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
-.tile .tl{font-size:13px;color:#b9cde2}.tile b{font-size:clamp(36px,6vw,54px);line-height:1;color:#fff}.tile .ts{font-size:13px;color:#b9cde2}
+.tile .tl{font-size:13px;color:rgba(255,255,255,.7)}.tile b{font-family:var(--fh);font-weight:700;font-size:clamp(36px,6vw,54px);line-height:1;color:#fff}.tile .ts{font-size:13px;color:rgba(255,255,255,.7)}
 .seats{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin-top:6px;max-width:220px}.seats i{aspect-ratio:1;width:100%;border-radius:50%;background:rgba(255,255,255,.18)}.seats i.on{background:var(--red)}.seats i.mj{outline:2px solid #fff;outline-offset:1px}
 .meter{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.18);margin-top:8px}.meter i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--red)}.meter em{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed rgba(255,255,255,.6)}
-footer.ft{background:var(--sea);color:#dbe6f1;margin-top:28px}.ft .nt{margin-top:0}.fsig{font-size:13px;color:#93b4d3;margin:14px 0 0}
+footer.ft{background:var(--sea);color:rgba(255,255,255,.82);margin-top:28px;border-top:3px solid var(--gold)}.ft .nt{margin-top:0}.fsig{font-size:13px;color:rgba(255,255,255,.55);margin:0}.fbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}@media(max-width:800px){.cols2{grid-template-columns:minmax(0,1fr)}}
 .h3{margin:0 0 4px;font-size:18px}
 .vb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.vb .t{height:22px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}.vb .t i{position:absolute;inset:0 auto 0 0;border-radius:6px}.vb b{text-align:right}
 @media(max-width:600px){.vb{grid-template-columns:7.5em minmax(0,1fr) 4.8em;font-size:13px}}
 h1{font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
 h1 b{font-weight:700}
-h2{font-size:24px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:28px;font-weight:700;line-height:1.15;margin:0 0 12px;text-wrap:balance}
 .lede{max-width:68ch;color:#c9d8e8;margin:0}
 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{flex:1 1 0;min-height:48px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;padding:6px 8px}
-.tabs button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tabs button{flex:1 1 0;min-height:48px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--fb);cursor:pointer;padding:6px 8px}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:inset 0 -3px 0 var(--gold)}
 .tabs small{display:block;font-weight:400;font-size:13px;opacity:.85}
 .fig{position:relative;height:clamp(190px,30vw,260px)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .big{text-align:center;margin-top:-8px}
-.big strong{font-size:clamp(40px,7vw,60px);line-height:1;color:var(--red)}
+.big strong{font-family:var(--fh);font-size:clamp(44px,7vw,64px);line-height:1;color:var(--red)}
 .big span{display:block;color:var(--mut);font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -65,23 +73,23 @@ th{font-weight:600;color:var(--mut);font-size:13px}
 .neg{color:var(--red)}.pos{color:var(--ok)}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-.kpi b{display:block;font-size:26px}.kpi span{font-size:13px;color:var(--mut)}
+.kpi b{display:block;font-family:var(--fh);font-size:30px}.kpi span{font-size:13px;color:var(--mut)}
 label{font-size:14px;color:var(--mut)}
-input,select{font:16px "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;width:100%}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8fd3ff;outline-offset:1px}
+input,select{font:16px var(--fb);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .inrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px 30px;gap:6px;align-items:center;margin-bottom:6px}
 .inrow button{min-height:44px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--fb);cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
 .note{font-size:13px;color:var(--mut);margin:8px 0 0}
-.flag{border-left:4px solid var(--red);padding:10px 14px;background:light-dark(#fff3f4,#2a0d12);border-radius:0 10px 10px 0;margin:14px 0}
+.flag{border-left:3px solid var(--gold);padding:10px 16px;background:light-dark(#f5f0e1,#1d2a22);border-radius:0 10px 10px 0;margin:14px 0}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .scroll{overflow-x:auto}
 details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .btab td input{min-height:36px;padding:4px 6px;width:70px;text-align:right}
-.maj{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.maj h3{margin:0 0 4px;font-size:18px}.fig.g{height:clamp(150px,24vw,190px)}.idx{font-size:clamp(34px,6vw,48px);font-weight:700;line-height:1}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.maj{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.maj h3{margin:0 0 4px;font-size:18px}.fig.g{height:clamp(150px,24vw,190px)}.idx{font-family:var(--fh);font-size:clamp(36px,6vw,52px);font-weight:700;line-height:1}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
 .fk{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.fk h3{margin:0 0 2px;font-size:18px}
 .frow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
 .frow .nm{font-weight:600;font-size:15px}.frow .tx{font-size:13px;text-align:right;line-height:1.3}.frow .tx b{font-size:15px}
@@ -92,26 +100,35 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .trk .mj{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--red)}
 .axis{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8.5em;gap:10px;font-size:12px;color:var(--mut)}.axis div:nth-child(2){display:flex;justify-content:space-between}
 @media(max-width:600px){.frow,.axis{grid-template-columns:5.5em minmax(0,1fr) 6.2em;gap:6px}.frow .nm{font-size:13px}}
-.nt{margin-top:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:4px 16px 14px;color:#dbe6f1;font-size:14px;line-height:1.5}
-.nt summary{color:#fff;font-size:16px}.nt h4{margin:12px 0 4px;color:#fff;font-size:14px}.nt p{margin:0 0 6px;max-width:none}
-.nt table{font-size:13px;color:#dbe6f1}.nt th{color:#93b4d3}.nt td,.nt th{border-color:rgba(255,255,255,.14);padding:5px 6px}
+.nt{margin-top:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:4px 16px 14px;color:rgba(255,255,255,.82);font-size:14px;line-height:1.5}
+.nt summary{color:#fff;font-size:17px;font-family:var(--fh);font-weight:700}.nt h4{margin:12px 0 4px;color:#fff;font-size:14px}.nt p{margin:0 0 6px;max-width:none}
+.nt table{font-size:13px;color:rgba(255,255,255,.82)}.nt th{color:var(--gold)}.nt td,.nt th{border-color:rgba(255,255,255,.14);padding:5px 6px}
 .nt code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px;font-size:13px}
 .bar{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
 @media(max-width:600px){table{font-size:13px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.inrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px 28px}}
 @media(prefers-reduced-motion:no-preference){circle.s{transition:fill .35s}}
 </style></head><body>
-<header class="band hd"><div class="wrap">
+<header class="band hd">
+ <div class="motif"><svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="mbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a6b7d"/><stop offset="1" stop-color="#0c3540"/></linearGradient>
+  <linearGradient id="mcur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a84c" stop-opacity=".08"/><stop offset="1" stop-color="#c9a84c" stop-opacity="0"/></linearGradient></defs>
+  <g fill="url(#mbar)"><rect x="0" y="150" width="60" height="570" opacity=".26"/><rect x="64" y="190" width="60" height="530" opacity=".25"/><rect x="128" y="215" width="60" height="505" opacity=".24"/><rect x="192" y="240" width="60" height="480" opacity=".22"/><rect x="256" y="275" width="60" height="445" opacity=".21"/><rect x="320" y="315" width="60" height="405" opacity=".2"/><rect x="384" y="360" width="60" height="360" opacity=".19"/><rect x="448" y="405" width="60" height="315" opacity=".18"/><rect x="512" y="455" width="60" height="265" opacity=".17"/><rect x="576" y="505" width="60" height="215" opacity=".16"/><rect x="640" y="555" width="60" height="165" opacity=".15"/><rect x="704" y="600" width="60" height="120" opacity=".14"/></g>
+  <path d="M0 720 C180 610 360 445 560 280 S860 70 1280 22 L1280 720 Z" fill="url(#mcur)"/>
+  <path d="M0 720 C180 610 360 445 560 280 S860 70 1280 22" stroke="#c9a84c" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
+ </svg></div>
+ <div class="wrap">
+ <div class="htop"><div class="logo w"><b>THINK</b><i></i><span>O'CLOCK</span></div><span class="pill">Simulador electoral · Viladecans</span></div>
  <div class="hgrid">
   <div class="ht">
     <p class="kick">Viladecans · generals 29N → municipals 2027</p>
     <p id="fakeb" class="fakeb" hidden>Exemple inventat: aquests vots no són resultats reals</p>
-    <h1>Del 29N<br>al ple</h1>
+    <h1>Del 29N<br><em>al ple</em></h1>
     <p class="lede">Les generals pugen i baixen. El vot municipal del PSC, no. Introdueix els vots de demà i mira què vol dir per al ple de 25 regidors.</p>
   </div>
   <div class="hero"><div class="hh"><b>El sòl del PSC</b><span>% de vot a Viladecans</span></div>
     <div class="fig hf"><svg id="heroc" role="img" aria-label="Vot del PSC a generals i municipals, 2015 a 2027"></svg></div>
-    <div class="hl"><span><i style="background:#8fd3ff"></i>Generals</span><span><i style="background:#ff4d5e"></i>Municipals</span><span><i class="dash"></i>Majoria absoluta</span></div>
+    <div class="hl"><span><i style="background:#9fd3dc"></i>Generals</span><span><i style="background:#ff4d5e"></i>Municipals</span><span><i class="dash"></i>Majoria absoluta</span></div>
   </div>
  </div>
  <div class="hk">
@@ -254,7 +271,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <p>Escenaris: normal ± 3,5 punts per al PSC, l'error màxim observat amb marge. Forquilles i índex: 2.000 simulacions Monte Carlo amb soroll gaussià (PSC σ = 3,5; ERC correlacionat −0,6 amb el PSC i σ = 1,5; resta σ = 0,5 + 0,045 × %). Forquilla = percentils 10–90.</p>
 <h4>Límits coneguts</h4>
 <p>n = 3; β calibrats amb les mateixes eleccions que es fan servir per a la prova (dins de la mostra). Municipals 2019 sense desglossament de PP, Vox i Junts. Els comuns es tracten com un bloc, tot i que el 2019 van anar en dues llistes. No incorpora l'efecte candidatura de 2027 (paràmetre manual) ni l'aparició de llistes noves fora de les previstes.</p>
-</details><p class="fsig">Simulador elaborat per Think O'Clock. Eina de treball d'escenaris, no una enquesta.</p></div></footer>
+</details><div class="fbar"><div class="logo w" style="font-size:18px"><b>THINK</b><i></i><span>O'CLOCK</span></div><p class="fsig">Eina de treball d'escenaris, no una enquesta · thinkoclock.eu</p></div></div></footer>
 
 <script>
 {
@@ -360,18 +377,18 @@ function hero(){
   const x0=L+26,xs=[0,1,2,3].map(i=>x0+i*(W-x0-Rr)/3),y=v=>T+(52-v)/(52-18)*(H-T-B);
   const {g,m,lo,hi,maj}=HERO,G=[24.46,34.05,43.16,g],M=[37.96,40.14,38.20,m],lab=['2015','2019','2023',W<420?'29N/27':'29N · 2027'];
   const path=a=>a.map((v,i)=>`${i?'L':'M'}${xs[i].toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
-  let o='';[20,30,40,50].forEach(v=>o+=`<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.1)"/><text x="${L-6}" y="${y(v)+4}" font-size="12" fill="#93b4d3" text-anchor="end">${v}</text>`);
-  o+=`<line x1="${L}" x2="${W-8}" y1="${y(maj)}" y2="${y(maj)}" stroke="#fff" stroke-dasharray="5 5" opacity=".7"/>`;
+  let o='';[20,30,40,50].forEach(v=>o+=`<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.1)"/><text x="${L-6}" y="${y(v)+4}" font-size="12" fill="rgba(255,255,255,.55)" text-anchor="end">${v}</text>`);
+  o+=`<line x1="${L}" x2="${W-8}" y1="${y(maj)}" y2="${y(maj)}" stroke="#c9a84c" stroke-dasharray="5 5" opacity=".9"/>`;
   o+=`<path d="M${xs[2]} ${y(M[2])} L${xs[3]} ${y(hi)} L${xs[3]} ${y(lo)} Z" fill="#ff4d5e" opacity=".22"/><line x1="${xs[3]}" x2="${xs[3]}" y1="${y(hi)}" y2="${y(lo)}" stroke="#ff4d5e" stroke-width="3" opacity=".55" stroke-linecap="round"/>`;
-  o+=`<path d="${path(G.slice(0,3))}" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M${xs[2]} ${y(G[2])} L${xs[3]} ${y(G[3])}" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+  o+=`<path d="${path(G.slice(0,3))}" fill="none" stroke="#9fd3dc" stroke-width="3"/><path d="M${xs[2]} ${y(G[2])} L${xs[3]} ${y(G[3])}" fill="none" stroke="#9fd3dc" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
   o+=`<path d="${path(M.slice(0,3))}" fill="none" stroke="#ff4d5e" stroke-width="4"/><path d="M${xs[2]} ${y(M[2])} L${xs[3]} ${y(M[3])}" fill="none" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>`;
-  G.forEach((v,i)=>o+=`<circle cx="${xs[i]}" cy="${y(v)}" r="5" fill="#0a2540" stroke="#8fd3ff" stroke-width="3"/>`);
-  M.forEach((v,i)=>o+=`<circle cx="${xs[i]}" cy="${y(v)}" r="6" fill="#ff4d5e" stroke="#0a2540" stroke-width="2"/>`);
-  const tl=(x,yy,t,c,a='middle')=>`<text x="${x}" y="${yy}" font-size="12" font-weight="700" fill="${c}" text-anchor="${a}" paint-order="stroke" stroke="#0a2540" stroke-width="4">${t}</text>`;
-  G.forEach((v,i)=>{const up=v>M[i];o+=tl(xs[i]+(i===3?10:0),y(v)+(up?-11:20),Math.round(v)+'%','#8fd3ff',i===3?'start':'middle')});
+  G.forEach((v,i)=>o+=`<circle cx="${xs[i]}" cy="${y(v)}" r="5" fill="#0d3740" stroke="#9fd3dc" stroke-width="3"/>`);
+  M.forEach((v,i)=>o+=`<circle cx="${xs[i]}" cy="${y(v)}" r="6" fill="#ff4d5e" stroke="#0d3740" stroke-width="2"/>`);
+  const tl=(x,yy,t,c,a='middle')=>`<text x="${x}" y="${yy}" font-size="12" font-weight="700" fill="${c}" text-anchor="${a}" paint-order="stroke" stroke="#0d3740" stroke-width="4">${t}</text>`;
+  G.forEach((v,i)=>{const up=v>M[i];o+=tl(xs[i]+(i===3?10:0),y(v)+(up?-11:20),Math.round(v)+'%','#9fd3dc',i===3?'start':'middle')});
   M.forEach((v,i)=>{const up=v>=G[i];o+=tl(xs[i]+(i===3?10:0),y(v)+(up?-11:20),Math.round(v)+'%','#ff8a96',i===3?'start':'middle')});
-  o+=tl(L+4,y(maj)-7,`majoria ~${Math.round(maj)}%`,'#fff','start');
-  lab.forEach((t,i)=>o+=`<text x="${xs[i]}" y="${H-6}" font-size="12" fill="#b9cde2" text-anchor="middle">${t}</text>`);
+  o+=tl(L+4,y(maj)-7,`majoria ~${Math.round(maj)}%`,'#e3c56f','start');
+  lab.forEach((t,i)=>o+=`<text x="${xs[i]}" y="${H-6}" font-size="12" fill="rgba(255,255,255,.7)" text-anchor="middle">${t}</text>`);
   s.innerHTML=o;
 }
 function forksHTML(r,fk){
@@ -453,7 +470,7 @@ function render(){
   // bossa de vot
   const gPSC=st.rows.filter(x=>x[1]==='PSC').reduce((q,x)=>q+(+x[2]||0),0),mPSC=(all[1].m.PSC||0)/100*all[1].mvalid,need=gp&&gp.pts>0?mPSC+gp.votes:mPSC,mx=Math.max(gPSC,need,1);
   const vb=(l,v,c)=>`<div class="vb"><span>${l}</span><div class="t"><i style="width:${(100*v/mx).toFixed(1)}%;background:${c}"></i></div><b>${fmt(v)}</b></div>`;
-  $('bossa').innerHTML=vb('Vot PSC generals',gPSC,'#e2001a')+vb('Vot PSC municipal previst',mPSC,'#f08a96')+vb('Vot per a la majoria',need,'#0a2540');
+  $('bossa').innerHTML=vb('Vot PSC generals',gPSC,'#e2001a')+vb('Vot PSC municipal previst',mPSC,'#f08a96')+vb('Vot per a la majoria',need,'#134f5c');
   const bos=gPSC-mPSC;
   $('bossat').innerHTML=gPSC?(bos>0?`Uns <b>${fmt(bos)} votants</b> del PSC a les generals no el votarien a les municipals. ${gp&&gp.pts>0?`Per a la majoria n'hi ha prou de retenir-ne <b>${Math.min(100,Math.round(100*gp.votes/bos))}%</b>.`:'Amb el previst ja hi ha majoria.'}`:`El vot municipal previst ja supera el de generals: no hi ha bossa a recuperar.`):'Introdueix els vots del PSC a les generals.';
   // blocs
