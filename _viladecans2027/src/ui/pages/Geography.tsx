@@ -1,59 +1,103 @@
 import { Fragment, useMemo, useState } from 'react';
-import { SECTIONS_P2024 } from '../../data/elections';
+import { SECTIONS, type SectionResult } from '../../data/elections';
 import { FAMILIES, type FamilyId } from '../../data/families';
-import { useColor, fmt, pct } from '../format';
+import { useColor, fmt, pct, signed } from '../format';
 
 // Dades internes opcionals (prioritat de l'equip): només existeixen en local, fora del repositori.
 const PRIV = import.meta.glob('../../../private/sections-priority.json', { eager: true, import: 'default' }) as Record<string, Record<string, { priority: number }>>;
 const PRIORITY = Object.values(PRIV)[0] ?? null;
 
-type Key = 'cusec' | 'census' | 'turnout' | FamilyId | 'priority';
+type ElId = 'M2023' | 'G2023' | 'P2024';
+const EL: { id: ElId; label: string }[] = [{ id: 'M2023', label: 'Municipals 23' }, { id: 'G2023', label: 'Generals 23J' }, { id: 'P2024', label: 'Parlament 24' }];
 const COLS: FamilyId[] = ['PSC', 'PP', 'ERC', 'VOX', 'JUN', 'COM'];
+const valid = (s: SectionResult) => s.voters - s.null;
+const share = (s: SectionResult, f: FamilyId) => (100 * (s.votes[f] ?? 0)) / valid(s);
+const turnout = (s: SectionResult) => (100 * s.voters) / s.census;
+const keys = Object.keys(SECTIONS.M2023).sort();
+type Sort = { k: string; d: 1 | -1 };
+
+function SortTh({ k, l, sort, set }: { k: string; l: string; sort: Sort; set: (s: Sort) => void }) {
+  return <th><button onClick={() => set({ k, d: sort.k === k ? (-sort.d as 1 | -1) : -1 })} style={{ border: 0, background: 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', padding: 0 }}>{l}{sort.k === k ? (sort.d === -1 ? ' ↓' : ' ↑') : ''}</button></th>;
+}
+function sortRows<T>(rows: T[], get: (r: T, k: string) => number | string, sort: Sort) {
+  return [...rows].sort((a, b) => { const x = get(a, sort.k), y = get(b, sort.k); return (x < y ? -1 : x > y ? 1 : 0) * sort.d; });
+}
+
+function Bossa() {
+  const color = useColor();
+  const [sort, set] = useState<Sort>({ k: 'bossa', d: -1 });
+  const rows = useMemo(() => keys.map((k) => {
+    const g = SECTIONS.G2023[k], m = SECTIONS.M2023[k], gv = g.votes.PSC ?? 0, mv = m.votes.PSC ?? 0;
+    return { k, gv, mv, bossa: gv - mv, ret: (100 * mv) / gv, dt: turnout(g) - turnout(m), pr: PRIORITY?.[k]?.priority ?? 99 };
+  }), []);
+  const sorted = sortRows(rows, (r, k) => (r as unknown as Record<string, number | string>)[k], sort);
+  const total = rows.reduce((a, r) => a + r.bossa, 0);
+  const top10 = [...rows].sort((a, b) => b.bossa - a.bossa).slice(0, 10).reduce((a, r) => a + r.bossa, 0);
+  const ret = (100 * rows.reduce((a, r) => a + r.mv, 0)) / rows.reduce((a, r) => a + r.gv, 0);
+  const mx = Math.max(...rows.map((r) => r.gv));
+  return (
+    <>
+      <div className="kpis" style={{ marginTop: 0, borderTop: 0 }}>
+        <div><b>{fmt(total)}</b><span>vots del PSC el 23J que no van ser vot del PSC el 28M</span></div>
+        <div><b>{pct((100 * top10) / total, 0)}</b><span>de la bossa és a les 10 seccions on és més gran</span></div>
+        <div><b>{pct(ret, 0)}</b><span>retenció: vot municipal / vot general del PSC</span></div>
+      </div>
+      <div className="scroll" style={{ marginTop: 16 }}>
+        <table className="tbl" style={{ minWidth: 720 }}>
+          <thead><tr><SortTh k="k" l="Secció" sort={sort} set={set} /><th style={{ width: '28%' }}>Vot PSC 23J → 28M</th><SortTh k="gv" l="23J" sort={sort} set={set} /><SortTh k="mv" l="28M" sort={sort} set={set} /><SortTh k="bossa" l="Bossa" sort={sort} set={set} /><SortTh k="ret" l="Retenció" sort={sort} set={set} /><SortTh k="dt" l="Δ particip." sort={sort} set={set} />{PRIORITY && <SortTh k="pr" l="Prioritat" sort={sort} set={set} />}</tr></thead>
+          <tbody>{sorted.map((r) => (
+            <tr key={r.k}>
+              <td className="num">{r.k}</td>
+              <td><div style={{ position: 'relative', height: 14 }}><i style={{ position: 'absolute', left: 0, top: 3, height: 8, width: `${(100 * r.gv) / mx}%`, background: color('PSC'), opacity: 0.22 }} /><i style={{ position: 'absolute', left: 0, top: 3, height: 8, width: `${(100 * r.mv) / mx}%`, background: color('PSC') }} /></div></td>
+              <td>{fmt(r.gv)}</td><td>{fmt(r.mv)}</td><td><b>{fmt(r.bossa)}</b></td><td>{pct(r.ret, 0)}</td>
+              <td>{signed(r.dt)} p.</td>{PRIORITY && <td>{r.pr === 99 ? '–' : r.pr}</td>}
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p className="src">Barra clara: vot del PSC a les generals del 23J de 2023. Barra fosca: vot del PSC a les municipals del 28M de 2023. Bossa = diferència en vots. Δ particip. = participació a les generals menys participació a les municipals, en punts. Dades agregades: no indiquen què ha fet cada votant. Font: Dades Obertes de Catalunya (generals sense vot exterior).</p>
+    </>
+  );
+}
 
 export function Geography() {
   const color = useColor();
-  const [sort, setSort] = useState<{ k: Key; d: 1 | -1 }>({ k: 'PSC', d: -1 });
-  const rows = useMemo(() => SECTIONS_P2024.map((s) => {
-    const valid = s.voters - s.null;
-    const sh = Object.fromEntries(COLS.map((f) => [f, (100 * (s.votes[f] ?? 0)) / valid])) as Record<FamilyId, number>;
-    return { ...s, turnout: (100 * s.voters) / s.census, sh, priority: PRIORITY?.[s.cusec]?.priority };
-  }), []);
-  const val = (r: (typeof rows)[number], k: Key): number | string => k === 'cusec' ? r.cusec : k === 'census' ? r.census : k === 'turnout' ? r.turnout : k === 'priority' ? (r.priority ?? 99) : r.sh[k as FamilyId];
-  const sorted = [...rows].sort((a, b) => { const x = val(a, sort.k), y = val(b, sort.k); return (x < y ? -1 : x > y ? 1 : 0) * sort.d; });
+  const [el, setEl] = useState<ElId>('M2023');
+  const [sort, set] = useState<Sort>({ k: 'PSC', d: -1 });
+  const rows = useMemo(() => keys.map((k) => {
+    const s = SECTIONS[el][k];
+    return { k, census: s.census, t: turnout(s), sh: Object.fromEntries(COLS.map((f) => [f, share(s, f)])) as Record<FamilyId, number>, pr: PRIORITY?.[k]?.priority ?? 99 };
+  }), [el]);
+  const sorted = sortRows(rows, (r, k) => (k === 'k' ? r.k : k === 'census' ? r.census : k === 't' ? r.t : k === 'pr' ? r.pr : r.sh[k as FamilyId]), sort);
   const max = Object.fromEntries(COLS.map((f) => [f, Math.max(...rows.map((r) => r.sh[f]))])) as Record<FamilyId, number>;
-  const th = (k: Key, l: string) => <th><button onClick={() => setSort({ k, d: sort.k === k ? (-sort.d as 1 | -1) : -1 })} style={{ border: 0, background: 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', padding: 0 }}>{l}{sort.k === k ? (sort.d === -1 ? ' ↓' : ' ↑') : ''}</button></th>;
   return (
     <>
       <p className="eb">04 · ELECTORAL GEOGRAPHY</p>
       <section className="block" style={{ marginTop: 10 }}>
-        <header><div><h2 className="sec">Resultats per secció censal · Parlament 2024</h2>
-          <p className="q">47 seccions censals de Viladecans, resultats oficials agregats. Ordena per qualsevol columna. Les dades agregades per secció no permeten deduir comportaments individuals.</p></div></header>
+        <header><div><h2 className="sec">On és la bossa de vot socialista</h2>
+          <p className="q">Per secció censal, el vot del PSC a les generals i a les municipals de 2023. Les seccions amb més bossa són on més electors voten PSC a l'Estat però no a l'Ajuntament.</p></div></header>
+        <Bossa />
+      </section>
+      <section className="block">
+        <header><div><h2 className="sec">Resultats per secció censal</h2>
+          <p className="q">47 seccions, resultats oficials agregats. Ordena per qualsevol columna.</p></div>
+          <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div></header>
         <div className="callout small" style={{ marginBottom: 16 }}>
-          <b>Mapa pendent.</b> Per dibuixar el mapa calen les geometries oficials de les seccions censals (ICGC o INE) i comprovar que les delimitacions no han canviat entre convocatòries. Mentre no les tinguem, es mostra la taula. No s'ha inventat cap geometria.
+          <b>Mapa pendent.</b> Calen les geometries oficials de les seccions (ICGC o INE). De 2023 a 2024 les seccions són les mateixes (47). El 2019 n'hi havia 45: per això no es comparen seccions amb 2019. No s'ha inventat cap geometria.
         </div>
         <div className="scroll">
           <table className="tbl" style={{ minWidth: 760 }}>
-            <thead><tr>{th('cusec', 'Secció')}{th('census', 'Cens')}{th('turnout', 'Particip.')}{COLS.map((f) => <Fragment key={f}>{th(f, FAMILIES[f].short)}</Fragment>)}{PRIORITY && th('priority', 'Prioritat')}</tr></thead>
+            <thead><tr><SortTh k="k" l="Secció" sort={sort} set={set} /><SortTh k="census" l="Cens" sort={sort} set={set} /><SortTh k="t" l="Particip." sort={sort} set={set} />{COLS.map((f) => <Fragment key={f}><SortTh k={f} l={FAMILIES[f].short} sort={sort} set={set} /></Fragment>)}{PRIORITY && <SortTh k="pr" l="Prioritat" sort={sort} set={set} />}</tr></thead>
             <tbody>{sorted.map((r) => (
-              <tr key={r.cusec}>
-                <td className="num"><span className="mute">{r.cusec.slice(0, 5)}</span>{r.cusec.slice(5, 7)}-{r.cusec.slice(7)}</td>
-                <td>{fmt(r.census)}</td><td>{pct(r.turnout)}</td>
-                {COLS.map((f) => <td key={f} style={{ position: 'relative' }}><i style={{ position: 'absolute', left: 4, right: 4, bottom: 4, height: 3, background: color(f), opacity: 0.25, transformOrigin: 'left', transform: `scaleX(${r.sh[f] / max[f]})` }} />{pct(r.sh[f])}</td>)}
-                {PRIORITY && <td>{r.priority ?? '–'}</td>}
+              <tr key={r.k}>
+                <td className="num">{r.k}</td><td>{fmt(r.census)}</td><td>{pct(r.t)}</td>
+                {COLS.map((f) => <td key={f} style={{ position: 'relative' }}><i style={{ position: 'absolute', left: 4, right: 4, bottom: 4, height: 3, background: color(f), opacity: 0.25, transformOrigin: 'left', transform: `scaleX(${max[f] ? r.sh[f] / max[f] : 0})` }} />{pct(r.sh[f])}</td>)}
+                {PRIORITY && <td>{r.pr === 99 ? '–' : r.pr}</td>}
               </tr>
             ))}</tbody>
           </table>
         </div>
-        <p className="src">Font: Generalitat, resultats del Parlament 2024 per secció (full del projecte). % sobre vots vàlids. {PRIORITY ? 'Prioritat: classificació interna de l’equip.' : ''}</p>
-      </section>
-      <section className="block">
-        <header><h2 className="sec">Dades pendents per completar aquest espai</h2></header>
-        <ul className="prose" style={{ paddingLeft: 18 }}>
-          <li>Geometries oficials de les seccions censals de Viladecans (ICGC o INE), amb la data de vigència.</li>
-          <li>Resultats per secció de les municipals 2023 i les generals 2023 (Ministeri de l'Interior, fitxers per mesa).</li>
-          <li>Resultats per secció de les generals del 29N, quan es publiquin.</li>
-          <li>Taula de correspondència si alguna secció ha canviat de límits entre convocatòries.</li>
-        </ul>
+        <p className="src">Font: Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc. % sobre vots vàlids. Secció = districte-secció. {PRIORITY ? 'Prioritat: classificació interna de l’equip.' : ''}</p>
       </section>
     </>
   );

@@ -96,7 +96,7 @@ export function Trends() {
           <p className="q">A les generals, el PSC ha anat del 24% al 43% a Viladecans. A les municipals s'ha quedat entre el 38% i el 40%. Línia contínua: dades oficials. Línia de punts: resultat introduït del 29N i estimació municipal 2027 amb la seva forquilla.</p></div>
           <div className="legend"><span><i style={{ background: 'var(--ink2)' }} />Generals</span><span><i style={{ background: color('PSC') }} />Municipals</span></div></header>
         <GenMun />
-        <p className="src">Fonts: Ministeri de l'Interior. Generals 2015 = 20D; 2019 = 28A (la més propera a les municipals de maig). Estimació: model exploratori v1.0.</p>
+        <p className="src">Fonts: Dades Obertes de Catalunya (Generalitat); generals 2023, Ministeri de l'Interior (amb vot exterior). Generals 2015 = 20D; 2019 = 28A (la més propera a les municipals de maig). Estimació: model exploratori v1.0.</p>
       </section>
 
       <section className="block">
@@ -127,7 +127,7 @@ export function Trends() {
       </section>
 
       <section className="block">
-        <header><div><h2 className="sec">Evolució per espai polític</h2><p className="q">Cercle ple i línia contínua: municipals. Cercle buit i línia discontínua: generals. Rombe: Parlament 2024. Les coalicions s'agrupen per espais; vegeu les equivalències a sota.</p></div>
+        <header><div><h2 className="sec">Evolució per espai polític</h2><p className="q">Cercle ple i línia contínua: municipals. Cercle buit i línia discontínua: generals. Rombes: Parlament 2021 i 2024. Les coalicions s'agrupen per espais; vegeu les equivalències a sota.</p></div>
           <div className="toggle" role="group" aria-label="Mètrica">
             {([['pct', '% de vot'], ['votes', 'Vots'], ['seats', 'Regidors']] as [Metric, string][]).map(([k, l]) => <button key={k} aria-pressed={metric === k} onClick={() => setMetric(k)}>{l}</button>)}
           </div></header>
@@ -154,7 +154,7 @@ export function Trends() {
           <tbody>{fams.map((f) => {
             const na = sa[f] == null && A.status !== 'official', nb = sb[f] == null && B.status !== 'official', nd = na || nb;
             const d = (sb[f] ?? 0) - (sa[f] ?? 0), dv = (vb[f] ?? 0) - (va[f] ?? 0), wpct = nd ? 0 : (Math.abs(d) / maxd) * 50;
-            return <tr key={f}><td><span className="dot" style={{ background: color(f) }} />{short(f)}{f === 'ALT' ? <span className="xs mute"> (inclou «resta»)</span> : null}</td><td className={na ? 'mute' : ''}>{na ? 'n/d' : pct(sa[f] ?? 0)}</td><td className={nb ? 'mute' : ''}>{nb ? 'n/d' : pct(sb[f] ?? 0)}</td>
+            return <tr key={f}><td><span className="dot" style={{ background: color(f) }} />{short(f)}</td><td className={na ? 'mute' : ''}>{na ? 'n/d' : pct(sa[f] ?? 0)}</td><td className={nb ? 'mute' : ''}>{nb ? 'n/d' : pct(sb[f] ?? 0)}</td>
               <td>{nd ? <span className="xs mute">sense dada comparable</span> : <><div style={{ position: 'relative', height: 16 }}><i style={{ position: 'absolute', left: '50%', top: -4, bottom: -4, borderLeft: '1px solid var(--ink)' }} /><i style={{ position: 'absolute', top: 3, height: 10, background: color(f), left: d >= 0 ? '50%' : `${50 - wpct}%`, width: `${wpct}%` }} /></div><span className={`xs num ${d > 0 ? 'pos' : d < 0 ? 'neg' : ''}`}>{signed(d)}</span></>}</td>
               <td className="num">{nd ? '–' : `${dv > 0 ? '+' : dv < 0 ? '−' : ''}${fmt(Math.abs(dv))}`}</td></tr>;
           })}</tbody></table></div>

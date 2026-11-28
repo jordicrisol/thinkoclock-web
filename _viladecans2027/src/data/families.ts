@@ -29,7 +29,7 @@ export const SEAT_ORDER: FamilyId[] = ['CUP', 'COM', 'ERC', 'PSC', 'LOC', 'ALT',
 
 export const EQUIVALENCES: { family: FamilyId; note: string }[] = [
   { family: 'COM', note: "Municipals 2015: ICV-EUiA + Viladecans Sí Pot + Guanyem (tres llistes separades). Municipals 2019: Podem + Viladecans En Comú (dues llistes). Municipals 2023: Viladecans En Comú Podem. Generals 2015–2019: En Comú Podem. Generals 2023: Sumar. Generals 2026: Sumar / Frente Amplio; Podemos va dins la llista d'ERC." },
-  { family: 'JUN', note: "Municipals 2015: CiU. Generals 2015: Democràcia i Llibertat (+ Unió, comptada a part a la font). Generals 2016: CDC. Generals 2019: JxCat. Municipals i generals 2023: Junts. La candidatura «CM» de les municipals 2023 s'assigna a aquest espai; cal verificar-ne la denominació oficial." },
-  { family: 'LOC', note: "Municipals 2023: A Tu Lado + Ara + Valents. Sense equivalent a les generals." },
+  { family: 'JUN', note: "Municipals 2015: CiU. Generals 2015: Democràcia i Llibertat (+ Unió, comptada a part a la font). Generals 2016: CDC. Generals 2019: JxCat. Municipals i generals 2023: Junts. Municipals 2019: Junts per Viladecans. Municipals 2023: Junts per Viladecans - Compromís Municipal (sigles CM)." },
+  { family: 'LOC', note: "Municipals 2019: A Tu Lado + Viladecans Sí Se Puede - Front Municipalista (escissió local, no integrada als comuns). Municipals 2023: A Tu Lado + Ara + Valents. Sense equivalent a les generals." },
   { family: 'ERC', note: "Generals 2026: ERC concorre amb Podem dins la mateixa llista (pacte de l'octubre de 2026)." },
 ];

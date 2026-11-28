@@ -38,15 +38,23 @@
 - Revisió visual amb captures a 1440 px i 390 px, en mode clar i fosc, a les sis pàgines.
 - Pantalla de contrasenya provada en navegador real (correcta, incorrecta, recàrrega amb ruta).
 
+## Dades oficials completes (novembre 2026)
+
+| Decisió | Detall |
+|---|---|
+| Font principal: Dades Obertes de Catalunya (ntc4-rnwr, irrv-2mfc) | Municipals 2015, 2019 i 2023; generals 2015, 2016, 2019A i 2019N; Parlament 2021 i 2024. Validat vot a vot amb les municipals publicades. Importació: `scripts/import_dossier.py` des de `_dades-electorals/municipis/viladecans`. |
+| Generals 2023 es mantenen de l'Interior | Inclou el vot exterior (CERA) i és la base del model i dels tests. La Generalitat no el compta: diferències de menys de 50 vots per partit. |
+| Generals 2015–2019 de la Generalitat | Sense vot exterior. Respecte de l'Interior, diferències de menys de 0,3 punts. Coherent amb les municipals, on no hi ha vot exterior. |
+| Seccions censals | 2023 i 2024: les mateixes 47 seccions (municipals, generals, Parlament). 2019: 45 seccions, límits diferents; no es comparen per secció. |
+| Viladecans Sí Se Puede - Front Municipalista (2019) | S'assigna a llistes locals, no als comuns: va competir contra Podem i Viladecans En Comú. |
+| Municipals 2019 | Completes: PP 996, Vox 747, Junts 1.179 ja no són agregats. |
+
 ## Pendent (inventari de dades i funcionalitats)
 
 | Element | Necessita | Release |
 |---|---|---|
+| Resultats per secció del 29N | Publicació de la Generalitat (l'agent de dades els recull) | 29N |
 | Mapa per seccions | Geometries oficials ICGC/INE i comprovar canvis de límits | R2 |
-| Resultats per secció M2023, G2023, 29N | Fitxers per mesa del Ministeri de l'Interior | R2 |
-| Municipals 2019 completes | Desglossament de PP, Vox, Junts i resta | R2 |
-| Generals 2015: cens, votants i blancs | Fitxer oficial | R2 |
-| Denominació oficial de la llista «CM» (2023) | Verificació | R2 |
 | Comparador d'escenaris (desar, duplicar, comparar) | Desenvolupament | R2 |
 | Exportació PDF executiu i PNG | Desenvolupament | R2 |
 | Autenticació real i repositori privat | Decisió d'allotjament | Abans d'R2 |

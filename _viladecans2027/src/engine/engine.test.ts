@@ -17,9 +17,19 @@ describe("D'Hondt amb casos coneguts", () => {
   it('reprodueix el ple de 2023 (12-5-3-3-2)', () => {
     expect(seatsByFamily('M2023')).toEqual({ PSC: 12, ERC: 5, PP: 3, VOX: 3, COM: 2 });
   });
-  it('reprodueix el ple de 2015 llista per llista', () => {
-    const e = byId('M2015'), en = entriesOf('M2015'), r = dhondt(en, e.blank ?? 0);
-    e.rows.forEach((row, i) => expect(r.seats[`${row.label}#${i}`]).toBe(row.seats));
+  it.each(['M2015', 'M2019', 'M2023'])('reprodueix el ple oficial %s llista per llista', (id) => {
+    const e = byId(id), en = entriesOf(id), r = dhondt(en, e.blank ?? 0);
+    e.rows.forEach((row, i) => expect(r.seats[`${row.label}#${i}`] ?? 0).toBe(row.seats));
+  });
+  it('totes les eleccions són oficials i quadren vots vàlids (±25)', () => {
+    for (const e of ELECTIONS) {
+      expect(e.status).toBe('official');
+      if (e.voters != null && e.null != null) {
+        // La font de participació i la de vots poden diferir en unes desenes de vots (generals 2015: 20).
+        const d = e.rows.reduce((a, r) => a + r.votes, 0) + (e.blank ?? 0) - (e.voters - e.null);
+        expect(Math.abs(d)).toBeLessThanOrEqual(25);
+      }
+    }
   });
   it('les dades oficials de cada ple sumen 25', () => {
     for (const e of ELECTIONS.filter((x) => x.type === 'municipal')) expect(Object.values(familySeats(e)).reduce((a, b) => a + b, 0)).toBe(25);

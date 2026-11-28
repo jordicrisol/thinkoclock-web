@@ -38,7 +38,7 @@ export function Method() {
           <tbody>{(['PSC', 'ERC', 'COM', 'PP', 'VOX', 'JUN'] as FamilyId[]).map((f) => { const s = stats(f); return (
             <tr key={f}><td><span className="dot" style={{ background: color(f) }} />{FAMILIES[f].short}</td><td>{s.n}</td><td>{d2(s.r)}</td><td>{d2(s.slope)}</td><td>{s.ratios.map((x) => d2(x)).join(' · ')}</td><td><b>{d2(DEFAULT_PARAMS.families[f as keyof typeof DEFAULT_PARAMS.families].beta)}</b></td></tr>); })}</tbody>
         </table></div>
-        <p className="src">Municipals 2019: PP, Vox i Junts sense desglossament, per això n és menor. Els β s'han fixat a partir dels pendents observats, arrodonits cap a la prudència. ERC: el vot municipal es va estancar entre 2019 (17,8%) i 2023 (19,0%) mentre a les generals queia del 12,4% al 8,1%.</p>
+        <p className="src">Totes les eleccions són oficials i completes (Generalitat; generals 2023 de l'Interior, amb vot exterior). Vox no es va presentar el 2015 i Cs no ho va fer a les generals 2023, per això en aquests espais n és menor. Els β s'han fixat a partir dels pendents observats, arrodonits cap a la prudència. ERC: el vot municipal es va estancar entre 2019 (17,8%) i 2023 (19,0%) mentre a les generals queia del 12,4% al 8,1%.</p>
       </section>
 
       <section className="block">
