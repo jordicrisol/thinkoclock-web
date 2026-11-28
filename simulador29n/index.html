@@ -244,7 +244,7 @@ const DEF={PSC:{b:0.1,r:0.9,on:1},ERC:{b:0.25,r:1.5,on:1},COM:{b:0.9,r:0.6,on:1}
 const R23=[['PSC','PSC',14381],['PP','PP',5230],['Vox','VOX',3390],['Sumar / Frente Amplio','COM',5354],['ERC','ERC',2709],['Junts','JUN',937],['Podemos','COM',0],['Aliança Catalana','AC',0],['CUP','CUP',246],['PACMA','ALT',416],['Altres','ALT',353]];
 const META23={cens:49596,blanc:304,nuls:240};
 // Resultat INVENTAT per provar l'eina: no són dades reals
-const RFAKE=[['PSC','PSC',11750],['PP','PP',6520],['Vox','VOX',4890],['Sumar / Frente Amplio','COM',2930],['ERC + Podem','ERC',2930],['Junts','JUN',815],['Aliança Catalana','AC',1300],['Alhora','ALT',100],['PACMA','ALT',330],['Altres','ALT',490]];
+const RFAKE=[['PSC','PSC',11750],['PP','PP',6720],['Vox','VOX',5490],['Sumar / Frente Amplio','COM',2930],['ERC + Podem','ERC',2930],['Junts','JUN',1215],['Alhora','ALT',100],['PACMA','ALT',330],['Altres','ALT',490]];
 const METAFAKE={cens:49800,blanc:320,nuls:250};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -409,7 +409,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='add'){st.rows.push(['Nova candidatura','ALT',0]);refresh()}
   else if(t.id==='load23'){st.rows=R23.map(r=>r.slice());st.meta={...META23};st.podem=0;st.cuperc=0;st.fake=0;refresh()}
   else if(t.id==='loadfake'){st.rows=RFAKE.map(r=>r.slice());st.meta={...METAFAKE};st.podem=3;st.cuperc=148;st.fake=1;refresh()}
-  else if(t.id==='clear'){st.rows=R23.map(r=>r[0]==='CUP'?['Alhora','ALT',0]:[r[0]==='ERC'?'ERC + Podem':r[0],r[1],0]).filter(r=>r[0]!=='Podemos');st.meta={cens:'',blanc:0,nuls:0};st.podem=3;st.cuperc=148;st.fake=0;refresh()}
+  else if(t.id==='clear'){st.rows=R23.map(r=>r[0]==='CUP'?['Alhora','ALT',0]:[r[0]==='ERC'?'ERC + Podem':r[0],r[1],0]).filter(r=>r[0]!=='Podemos'&&r[0]!=='Aliança Catalana');st.meta={cens:'',blanc:0,nuls:0};st.podem=3;st.cuperc=148;st.fake=0;refresh()}
   else if(t.id==='reset'){const k=fresh();Object.assign(st,{hyp:k.hyp,cand:2,loc:4.9,partic:0.76,desv:3.5,bias:0});refresh()}
 });
 document.addEventListener('change',e=>{
