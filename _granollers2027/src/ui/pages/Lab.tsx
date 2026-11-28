@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useComputed } from '../../state/compute';
 import { useStore, actions } from '../../state/store';
-import { project, DEFAULT_PARAMS, type ModelParams, type GeneralInput, type Hypotheses } from '../../engine/model';
+import { project, DEFAULT_PARAMS, PRESETS, MODEL_VERSION, type ModelParams, type GeneralInput, type Hypotheses } from '../../engine/model';
 import { DEFAULT_SIM } from '../../engine/simulate';
 import { FAMILIES, type FamilyId } from '../../data/families';
 import { useColor, fmt, pct, pts, short, useWidth } from '../format';
@@ -120,7 +120,12 @@ function Sensitivity() {
 const HYP: { k: keyof Hypotheses; label: string; origin: string; step: number; unit: string }[] = [
   { k: 'candidateEffect', label: 'Efecte Barnusell (punts al PSC, presos d’ERC i Junts)', origin: "Decisió de l'equip (28/11/2026)", step: 0.5, unit: 'p.' },
   { k: 'priShare', label: 'Primàries Granollers (% fix; opta a regidors)', origin: 'Observat (2023: 6,75%)', step: 0.25, unit: '%' },
-  { k: 'acShare', label: 'Aliança Catalana (% fix si no és al 29N)', origin: 'Parlament 2024 a Granollers: 3,44%', step: 0.25, unit: '%' },
+  { k: 'acShare', label: 'Aliança Catalana: base pròpia (vot nou i d’altres espais)', origin: 'Parlament 2024 a Granollers: 3,44%', step: 0.25, unit: '%' },
+  { k: 'acFromPRI', label: 'Aliança absorbeix el vot de Primàries', origin: "Lectura de l'equip (28/11/2026)", step: 5, unit: '%' },
+  { k: 'acFromJUN', label: 'Aliança absorbeix el vot de Junts (centre)', origin: "Lectura de l'equip · CEO jul. 2026: Junts −45% al Parlament", step: 5, unit: '%' },
+  { k: 'acFromPSC', label: 'Aliança pren al PSC (vot de centre de ciutat)', origin: "Lectura de l'equip", step: 0.25, unit: 'p.' },
+  { k: 'voxFromPSC', label: 'Vox pren al PSC (vot obrer), a més de les generals', origin: "Lectura de l'equip", step: 0.25, unit: 'p.' },
+  { k: 'voxFromOthers', label: 'Vox: altres punts (proporcionals, sense el PSC)', origin: "Lectura de l'equip", step: 0.25, unit: 'p.' },
   { k: 'podemInErc', label: 'Podemos dins la llista d’ERC (punts a Comuns)', origin: 'Hipòtesi (Podemos 3,9% a les europees 2024)', step: 0.5, unit: 'p.' },
   { k: 'cupVotesInErc', label: 'Exvotants CUP dins ERC (no compten com a creixement)', origin: 'Hipòtesi (60% dels 690 vots del 23J)', step: 10, unit: 'vots' },
   { k: 'ercBias', label: 'Correcció manual PSC → ERC (sense ús)', origin: 'Desactivada', step: 0.5, unit: 'p.' },
@@ -164,7 +169,13 @@ function Controls() {
           <div className="field"><label>σ PSC (punts)</label><input type="number" step={0.5} value={sim.sigmaPSC} onChange={(e) => actions.setSim({ ...sim, sigmaPSC: Math.max(0, +e.target.value) })} /></div>
           <div className="field"><label>Correlació ERC</label><input type="number" step={0.1} value={sim.ercCorr} onChange={(e) => actions.setSim({ ...sim, ercCorr: +e.target.value })} /></div>
         </div>
-        <button className="btn" style={{ marginTop: 14 }} onClick={() => actions.resetParams()} disabled={JSON.stringify(params) === JSON.stringify(DEFAULT_PARAMS) && JSON.stringify(sim) === JSON.stringify(DEFAULT_SIM)}>Restablir el model v1.0</button>
+        <h3 style={{ marginTop: 18 }}>Escenaris guardats</h3>
+        <div className="btns" style={{ marginTop: 8 }}>{PRESETS.map((p) => {
+          const on = JSON.stringify(params) === JSON.stringify(p.params);
+          return <button key={p.id} className={on ? 'btn' : 'btn ghost'} aria-pressed={on} title={p.note} onClick={() => actions.setParams(structuredClone(p.params))}>{p.label}</button>;
+        })}</div>
+        <p className="xs mute" style={{ marginTop: 6 }}>{PRESETS.map((p) => `${p.label}: ${p.note}`).join(' ')}</p>
+        <button className="btn" style={{ marginTop: 14 }} onClick={() => actions.resetParams()} disabled={JSON.stringify(params) === JSON.stringify(DEFAULT_PARAMS) && JSON.stringify(sim) === JSON.stringify(DEFAULT_SIM)}>Restablir el model v{MODEL_VERSION}</button>
       </div>
     </div>
   );
@@ -191,7 +202,7 @@ export function Lab() {
         </section>
       </div>
       <section className="block">
-        <header><div><h2 className="sec">Controls del model</h2><p className="q">Els canvis s'apliquen a tot el producte i queden marcats com a modificats. Els valors de referència són els del model exploratori v1.0.</p></div></header>
+        <header><div><h2 className="sec">Controls del model</h2><p className="q">Els canvis s'apliquen a tot el producte i queden marcats com a modificats. Els valors de referència són els del model exploratori v{MODEL_VERSION}.</p></div></header>
         <Controls />
       </section>
     </>

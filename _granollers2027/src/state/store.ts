@@ -36,7 +36,7 @@ const fresh = (): State => ({ v: 1, rev: 0, input: EMPTY(), params: structuredCl
 function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.v === 1 && s.input && s.params) return { ...fresh(), ...s, present: false };
+    if (s && s.v === 1 && s.input && s.params) return { ...fresh(), ...s, params: { families: { ...DEFAULT_PARAMS.families, ...s.params.families }, hypotheses: { ...DEFAULT_PARAMS.hypotheses, ...s.params.hypotheses } }, present: false };
   } catch { /* emmagatzematge no disponible */ }
   return fresh();
 }

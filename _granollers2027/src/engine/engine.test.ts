@@ -62,6 +62,7 @@ describe('Model exploratori', () => {
   neutral.hypotheses.candidateEffect = 0; neutral.hypotheses.podemInErc = 0; neutral.hypotheses.cupVotesInErc = 0;
   neutral.hypotheses.localLists = (100 * 1155) / 22519; neutral.hypotheses.priShare = (100 * 1519) / 22519;
   neutral.families.CS.runs = true; neutral.families.AC.runs = false;
+  Object.assign(neutral.hypotheses, { acFromPRI: 0, acFromJUN: 0, acFromPSC: 0, voxFromPSC: 0, voxFromOthers: 0 });
 
   it('amb el 23J i sense hipòtesis, torna exactament les municipals de 2023', () => {
     const r = project(inputFromElection('G2023'), neutral);
@@ -96,6 +97,18 @@ describe('Model exploratori', () => {
     const r = project(inputFromElection('G2023'), p);
     expect(r.seats.PRI).toBeGreaterThan(0);
     expect(r.seats.AC).toBeGreaterThan(0);
+  });
+  it("les transferències a AC i Vox conserven el total i surten d'on diuen", () => {
+    const p = JSON.parse(JSON.stringify(neutral)); p.families.AC.runs = true; p.hypotheses.acShare = 2;
+    const a = project(inputFromElection('G2023'), p);
+    Object.assign(p.hypotheses, { acFromPRI: 50, acFromJUN: 25, acFromPSC: 1, voxFromPSC: 1, voxFromOthers: 0 });
+    const b = project(inputFromElection('G2023'), p);
+    expect(b.shares.PRI!).toBeCloseTo(a.shares.PRI! / 2, 6);
+    expect(b.shares.JUN!).toBeCloseTo(a.shares.JUN! * 0.75, 6);
+    expect(a.shares.PSC! - b.shares.PSC!).toBeCloseTo(2, 6);
+    expect(b.shares.AC! - a.shares.AC!).toBeCloseTo(a.shares.PRI! / 2 + a.shares.JUN! / 4 + 1, 6);
+    const tot = (r: typeof a) => Object.values(r.shares).reduce((x, y) => x + (y ?? 0), 0);
+    expect(tot(b)).toBeCloseTo(tot(a), 6);
   });
   it('la distància a la majoria és coherent amb els escons', () => {
     const r = project(inputFromElection('G2023'), neutral);

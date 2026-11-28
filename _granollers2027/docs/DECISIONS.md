@@ -9,6 +9,7 @@ Rèplica de VILADECANS 2027 (mateix motor, interfície i sistema de publicació)
 | Publicar a thinkoclock.eu/granollers2027, xifrat amb contrasenya | GitHub Pages; xifratge al navegador (AES-256-GCM, PBKDF2 600.000 iteracions). Sense usuaris ni revocació: qui tingui la contrasenya hi té accés per sempre. La contrasenya no es desa al repositori. |
 | Codi dins de `thinkoclock-web` (repositori públic) | El codi i les dades oficials són visibles; també aquest registre i les hipòtesis. |
 | Candidatures 2027 | Es presenten PSC, ERC, Junts per Granollers, PP, Vox, Primàries Granollers, CUP-Amunt, Comuns i Aliança Catalana. Cs no. |
+| Aliança Catalana i Vox (v1.1, 28/11/2026, 22:40) | Lectura de l'equip: Aliança entrarà amb força, absorbint vot de Primàries, part de Junts al centre i fins i tot part del vot Barnusell del centre; Vox pot créixer al vot obrer. Es converteix en l'escenari per defecte (v1.1); el v1.0 es pot recuperar al Scenario Lab. |
 | Efecte Barnusell | +1 punt al PSC, pres primer d'ERC i Junts (màx. el 50% del seu vot). Alba Barnusell ja era cap de llista el 2023: el seu efecte de 2023 ja és a la base. |
 
 La recomanació de VILADECANS 2027 també s'aplica aquí: Cloudflare Pages + Access i un repositori privat abans d'ampliar el nombre d'usuaris.
@@ -52,9 +53,18 @@ La recomanació de VILADECANS 2027 també s'aplica aquí: Cloudflare Pages + Acc
 - **Monte Carlo:** σ PSC 3,0 (Viladecans 3,5); la resta de paràmetres, iguals. Llavor 20261129.
 - **Referència 23J amb els valors per defecte:** PSC 41,1%, 14 regidors (forquilla 12–15), 83% dels escenaris amb majoria. ERC 3, Junts 3, Primàries 2, PP 2, Vox 1. La CUP (4,8%) i AC (3,3%) queden per sota del 5%.
 
+## Model v1.1 · transferències a Aliança Catalana i Vox (28/11/2026)
+
+- **Mecanisme:** després de normalitzar, i abans de l'efecte Barnusell, Aliança Catalana rep el 50% del vot de Primàries, el 25% del de Junts i 1 punt del PSC, sobre una base pròpia del 2% (presa proporcionalment). Vox rep 1 punt del PSC i 0,5 punts proporcionals de la resta, a més del que marquin les generals. Si AC té candidatura a les generals introduïdes, no s'apliquen les transferències d'AC.
+- **Suport a les dades (per secció, 35 seccions):** AC al Parlament 2024 correlaciona +0,63 amb Junts (municipals 2023), +0,55 amb Primàries i −0,62 amb el PSC. Vox (Parlament 2024) correlaciona +0,76 amb el PSC municipal i −0,67 amb la participació. Les 10 seccions amb més AC sumen 2.144 vots del PSC el 2023; les 10 amb més Vox, 2.569; només una secció és a totes dues llistes.
+- **CEO, juliol de 2026 (Parlament):** AC passa del 3,8% al 15,1%; Junts, del 21,6% a l'11,8%; Vox, del 8,0% al 9,8%. Amb les transferències, AC municipal a Granollers queda al 9,1%, coherent amb un trasllat parcial de l'onada del Parlament a unes municipals.
+- **Resultat (referència 23J):** PSC 39,7%, 13 regidors (forquilla 12–14), 66% dels escenaris amb majoria, 1,8 punts de marge. ERC 3, AC 3, Junts 2, PP 2, Vox 2. Primàries (3,3%) queda fora del ple. Amb v1.0: PSC 14 i 83%.
+- **Avís:** quan s'introdueixin els resultats del 29N, el creixement general de Vox ja entra pel β (0,8). Cal revisar els punts de Vox per no comptar-lo dues vegades.
+- Geography: mapes d'Aliança (Parlament 2024) i de Vox per secció.
+
 ## Validació feta (28/11/2026)
 
-- 22 tests del motor: plens de 2015, 2019 i 2023 llista per llista; model neutre = municipals 2023 exactes; CUP mantinguda sense candidatura al 29N; Primàries i AC amb escons quan superen la barrera; simulació reproduïble; validació de CSV i JSON.
+- 23 tests del motor (v1.1, inclou les transferències a AC i Vox, que conserven el total): plens de 2015, 2019 i 2023 llista per llista; model neutre = municipals 2023 exactes; CUP mantinguda sense candidatura al 29N; Primàries i AC amb escons quan superen la barrera; simulació reproduïble; validació de CSV i JSON.
 - Revisió visual de les sis pàgines a 1440 px i 390 px.
 
 ## Pendent

@@ -24,8 +24,8 @@ function sortRows<T>(rows: T[], get: (r: T, k: string) => number | string, sort:
   return [...rows].sort((a, b) => { const x = get(a, sort.k), y = get(b, sort.k); return (x < y ? -1 : x > y ? 1 : 0) * sort.d; });
 }
 
-type Metric = 'psc' | 'bossa' | 'ret' | 'turnout' | 'pr';
-const METRICS: { id: Metric; label: string }[] = [{ id: 'psc', label: 'Vot PSC' }, { id: 'bossa', label: 'Bossa PSC' }, { id: 'ret', label: 'Retenció' }, { id: 'turnout', label: 'Participació' }, ...(PRIORITY ? [{ id: 'pr' as Metric, label: 'Prioritat' }] : [])];
+type Metric = 'psc' | 'bossa' | 'ret' | 'turnout' | 'ac' | 'vox' | 'pr';
+const METRICS: { id: Metric; label: string }[] = [{ id: 'psc', label: 'Vot PSC' }, { id: 'bossa', label: 'Bossa PSC' }, { id: 'ret', label: 'Retenció' }, { id: 'turnout', label: 'Participació' }, { id: 'ac', label: 'Aliança' }, { id: 'vox', label: 'Vox' }, ...(PRIORITY ? [{ id: 'pr' as Metric, label: 'Prioritat' }] : [])];
 
 function MapBlock() {
   const color = useColor();
@@ -38,12 +38,14 @@ function MapBlock() {
     if (m === 'bossa') return [k, { v: gv - mv, label: `Bossa: ${fmt(gv - mv)} vots`, detail: `PSC ${fmt(gv)} al 23J i ${fmt(mv)} al 28M` }];
     if (m === 'ret') return [k, { v: (100 * mv) / gv, label: `Retenció ${pct((100 * mv) / gv, 0)}`, detail: `vot municipal / vot general del PSC (2023)` }];
     if (m === 'turnout') return [k, { v: turnout(s), label: `Participació ${pct(turnout(s))} · ${EL.find((e) => e.id === el)!.label}`, detail: `${fmt(s.voters)} votants de ${fmt(s.census)}` }];
+    if (m === 'ac') { const a = SECTIONS.P2024[k]; return [k, { v: share(a, 'AC'), label: `Aliança ${pct(share(a, 'AC'))} · Parlament 24`, detail: `Junts ${pct(share(a, 'JUN'))} · Primàries 2023 ${pct(share(mu, 'PRI'))} · PSC 2023 ${pct(share(mu, 'PSC'))}` }]; }
+    if (m === 'vox') return [k, { v: share(s, 'VOX'), label: `Vox ${pct(share(s, 'VOX'))} · ${EL.find((e) => e.id === el)!.label}`, detail: `PSC ${pct(share(s, 'PSC'))} · participació ${pct(turnout(s))}` }];
     const pr = PRIORITY?.[k]?.priority;
     return [k, { v: pr ?? null, label: pr ? `Prioritat ${pr}` : 'Sense prioritat assignada' }];
   })), [m, el]);
-  const byEl = m === 'psc' || m === 'turnout';
-  const legend = { psc: '% PSC sobre vots vàlids', bossa: 'vots del PSC 23J − 28M', ret: '% del vot general del PSC retingut a les municipals', turnout: '% participació', pr: 'prioritat (1 = màxima)' }[m];
-  const note = { psc: 'On el PSC és més fort i on té més marge.', bossa: 'On hi ha més electors que voten PSC a l’Estat però no a l’Ajuntament. És el mapa de la mobilització.', ret: 'On el vot socialista aguanta millor a les municipals i on s’escapa.', turnout: 'On la participació és alta o baixa. Les zones de baixa participació són on més es nota la mobilització.', pr: 'Classificació interna de l’equip.' }[m];
+  const byEl = m === 'psc' || m === 'turnout' || m === 'vox';
+  const legend = { psc: '% PSC sobre vots vàlids', bossa: 'vots del PSC 23J − 28M', ret: '% del vot general del PSC retingut a les municipals', turnout: '% participació', ac: '% Aliança Catalana · Parlament 2024', vox: '% Vox sobre vots vàlids', pr: 'prioritat (1 = màxima)' }[m];
+  const note = { psc: 'On el PSC és més fort i on té més marge.', bossa: 'On hi ha més electors que voten PSC a l’Estat però no a l’Ajuntament. És el mapa de la mobilització.', ret: 'On el vot socialista aguanta millor a les municipals i on s’escapa.', turnout: 'On la participació és alta o baixa. Les zones de baixa participació són on més es nota la mobilització.', ac: 'On Aliança ja tenia vot el 2024: coincideix amb les seccions fortes de Junts i Primàries (correlació +0,63 i +0,55). És on el PSC del centre està més exposat.', vox: 'On Vox és més fort: seccions de vot socialista alt i participació baixa (correlació +0,76 amb el PSC municipal). És el front obrer.', pr: 'Classificació interna de l’equip.' }[m];
   return (
     <section className="block" style={{ marginTop: 10 }}>
       <header><div><h2 className="sec">Mapa per secció censal</h2><p className="q">{note}</p></div>
@@ -51,7 +53,7 @@ function MapBlock() {
           <div className="toggle" role="group" aria-label="Indicador">{METRICS.map((x) => <button key={x.id} aria-pressed={m === x.id} onClick={() => setM(x.id)}>{x.label}</button>)}</div>
           {byEl && <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div>}
         </div></header>
-      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : color('PSC')} legend={legend} reverse={m === 'pr'} />
+      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : m === 'ac' ? color('AC') : m === 'vox' ? color('VOX') : color('PSC')} legend={legend} reverse={m === 'pr'} />
       <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 35 seccions de les eleccions de 2015 a 2024). Les zones ratllades (seccions X-000) són territori sense electors. Colors en cinc classes amb el mateix nombre de seccions (quintils). Resultats: Dades Obertes de Catalunya.</p>
     </section>
   );

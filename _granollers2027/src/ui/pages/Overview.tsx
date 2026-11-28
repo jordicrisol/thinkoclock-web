@@ -23,8 +23,11 @@ export function summary(c: Computed, status: string): string[] {
       ? `Al PSC li falten <b>${pts(c.gap)} punts</b> de vot per al regidor 13: ${Math.abs(dd) < 0.05 ? 'la mateixa distància que' : `${pts(Math.abs(dd))} punts ${dd > 0 ? 'menys' : 'més'} que`} a les municipals de 2023.`
       : `El PSC supera el llindar de la majoria amb <b>${pts(-c.gap)} punts</b> de marge.`);
   }
-  const others = (Object.keys(c.proj.seats) as FamilyId[]).filter((k) => k !== 'PSC' && c.proj.seats[k]).sort((a, b) => c.proj.seats[b] - c.proj.seats[a]);
+  const others = (Object.keys(c.proj.seats) as FamilyId[]).filter((k) => k !== 'PSC' && c.proj.seats[k]).sort((a, b) => c.proj.seats[b] - c.proj.seats[a] || (c.proj.shares[b] ?? 0) - (c.proj.shares[a] ?? 0));
   if (others[0]) out.push(`La segona força seria ${short(others[0])} amb ${c.proj.seats[others[0]]} regidors (2023: ${M23_SEATS[others[0]] ?? 0}).`);
+  const enter = (Object.keys(c.proj.seats) as FamilyId[]).filter((k) => c.proj.seats[k] && !M23_SEATS[k]);
+  const leave = (Object.keys(M23_SEATS) as FamilyId[]).filter((k) => M23_SEATS[k] && !c.proj.seats[k]);
+  if (enter.length || leave.length) out.push([enter.length ? `Entraria al ple ${enter.map((k) => `${short(k)} (${c.proj.seats[k]})`).join(' i ')}.` : '', leave.length ? `En sortiria ${leave.map((k) => `${short(k)} (${pct(c.proj.shares[k] ?? 0)}, sota el 5%)`).join(' i ')}.` : ''].filter(Boolean).join(' '));
   const right = (c.proj.seats.PP ?? 0) + (c.proj.seats.VOX ?? 0);
   out.push(`PP i Vox sumarien ${right} regidors (2023: ${(M23_SEATS.PP ?? 0) + (M23_SEATS.VOX ?? 0)}).`);
   return out;
