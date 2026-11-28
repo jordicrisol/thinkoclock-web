@@ -19,6 +19,7 @@ header.band{background:var(--sea);color:#fff;padding-bottom:30px}
 .hd{background:radial-gradient(120% 90% at 85% 0%,#123a63 0%,var(--sea) 60%)!important}
 .hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:28px;align-items:end}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.fakeb{display:inline-block;margin:0 0 10px;background:#ffd34d;color:#0a2540;font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px}.fakeb[hidden]{display:none}
 .kick{margin:0 0 10px;color:#8fd3ff;font-weight:600;font-size:15px}
 .hd h1{font-weight:700;font-size:clamp(40px,7vw,64px);line-height:1}
 .hk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -94,6 +95,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <header class="band hd"><div class="wrap hgrid">
   <div class="ht">
     <p class="kick">Viladecans · generals 29N → municipals 2027</p>
+    <p id="fakeb" class="fakeb" hidden>Exemple inventat: aquests vots no són resultats reals</p>
     <h1>Del 29N<br>al ple</h1>
     <p class="lede">Introdueix els vots de les generals i mira què vol dir per al ple de 25 regidors, amb les relacions observades el 2015, 2019 i 2023.</p>
   </div>
@@ -138,6 +140,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   <div class="btns">
     <button class="btn" id="add">+ Candidatura</button>
     <button class="btn" id="load23">Prova amb el 23J 2023</button>
+    <button class="btn" id="loadfake">Exemple inventat</button>
     <button class="btn pri" id="clear">Buidar per al 29N</button>
   </div>
   <p class="note">Les dades es guarden en aquest navegador. Amb el 23J 2023 carregat surt el ple de 2023 més les hipòtesis actives (efecte Olga, Cs fora). Serveix per comprovar el càlcul; l'encert es mesura a la prova cap enrere.</p>
@@ -240,6 +243,9 @@ const BL23=2.09;
 const DEF={PSC:{b:0.1,r:0.9,on:1},ERC:{b:0.25,r:1.5,on:1},COM:{b:0.9,r:0.6,on:1},PP:{b:0.75,r:0.65,on:1},VOX:{b:0.9,r:0.95,on:1},JUN:{b:0.7,r:1.1,on:1},AC:{b:0.9,r:0.9,on:1},CUP:{b:0.8,r:0.8,on:0},CS:{b:0.7,r:0.8,on:0},ALT:{b:0,r:0,on:0}};
 const R23=[['PSC','PSC',14381],['PP','PP',5230],['Vox','VOX',3390],['Sumar / Frente Amplio','COM',5354],['ERC','ERC',2709],['Junts','JUN',937],['Podemos','COM',0],['Aliança Catalana','AC',0],['CUP','CUP',246],['PACMA','ALT',416],['Altres','ALT',353]];
 const META23={cens:49596,blanc:304,nuls:240};
+// Resultat INVENTAT per provar l'eina: no són dades reals
+const RFAKE=[['PSC','PSC',11750],['PP','PP',6520],['Vox','VOX',4890],['Sumar / Frente Amplio','COM',2930],['ERC + Podem','ERC',2930],['Junts','JUN',815],['Aliança Catalana','AC',1300],['Alhora','ALT',100],['PACMA','ALT',330],['Altres','ALT',490]];
+const METAFAKE={cens:49800,blanc:320,nuls:250};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('ca-ES'), pc=n=>n.toFixed(1).replace('.',',')+'%';
@@ -371,6 +377,7 @@ function render(){
   if(gp)t=gp.pts>0?`Al PSC li falten <b>${pts(gp.pts)} punts</b> (≈${fmt(gp.votes)} vots) per al regidor 13.`:`El PSC té <b>${pts(-gp.pts)} punts</b> de coixí sobre la majoria.`;
   if(gp&&gR){const d=gR.pts-gp.pts;t+=Math.abs(d)<0.05?' Igual que amb el 23J.':` Respecte el 23J, <b class="${d>0?'pos':'neg'}">${pts(Math.abs(d))} punts més ${d>0?'a prop':'lluny'}</b>.`}
   $('majt').innerHTML=t;
+  $('fakeb').hidden=!st.fake;
   // capçalera
   const pN=all[1].seats.PSC||0;$('hk1').textContent=pN;$('hk1s').textContent=`${pc(all[1].m.PSC||0)} · 2023: 12`;
   $('hkseats').innerHTML=Array.from({length:25},(_,i)=>`<i class="${i<pN?'on':''}${i===12?' mj':''}"></i>`).join('');
@@ -383,7 +390,7 @@ function render(){
   const bos=gPSC-mPSC;
   $('bossat').innerHTML=gPSC?(bos>0?`Uns <b>${fmt(bos)} votants</b> del PSC a les generals no el votarien a les municipals. ${gp&&gp.pts>0?`Per a la majoria n'hi ha prou de retenir-ne <b>${Math.min(100,Math.round(100*gp.votes/bos))}%</b>.`:'Amb el previst ja hi ha majoria.'}`:`El vot municipal previst ja supera el de generals: no hi ha bossa a recuperar.`):'Introdueix els vots del PSC a les generals.';
   // blocs
-  const {sh}=genShares(st.rows,st.meta,true),{sh:s23}=genShares(R23,META23,true),B=[['PSC',['PSC'],'#e2001a'],['Comuns / Sumar',['COM'],'#8b3fa3'],['ERC, Junts, CUP',['ERC','JUN','CUP'],'#f5a623'],['PP, Vox, AC',['PP','VOX','AC'],'#1d84ce']];
+  const {sh}=genShares(st.rows,st.meta,true),{sh:s23}=genShares(R23,META23,true),B=[['PSC',['PSC'],'#e2001a'],['Comuns / Sumar',['COM'],'#8b3fa3'],['ERC i Junts',['ERC','JUN','CUP'],'#f5a623'],['PP, Vox, AC',['PP','VOX','AC'],'#1d84ce']];
   const sm=(o,fs)=>fs.reduce((q,f)=>q+(o[f]||0),0);
   $('blocs').innerHTML=B.map(([l,fs,c])=>{const n=sm(sh,fs),o=sm(s23,fs),d=n-o;return `<div class="vb"><span><span class="dot" style="background:${c}"></span>${l}</span><div class="t"><i style="width:${Math.min(100,n*2).toFixed(1)}%;background:${c}"></i></div><b class="${d>0.05?'pos':d<-0.05?'neg':''}">${d>0?'+':''}${pts(d)}</b></div>`}).join('');
   const dr=sm(sh,['PP','VOX','AC'])-sm(s23,['PP','VOX','AC']);
@@ -400,13 +407,14 @@ document.addEventListener('click',e=>{
   if(t.dataset.i!==undefined&&t.closest('#tabs')){st.sc=+t.dataset.i;refresh()}
   else if(t.dataset.del!==undefined){st.rows.splice(+t.dataset.del,1);refresh()}
   else if(t.id==='add'){st.rows.push(['Nova candidatura','ALT',0]);refresh()}
-  else if(t.id==='load23'){st.rows=R23.map(r=>r.slice());st.meta={...META23};st.podem=0;st.cuperc=0;refresh()}
-  else if(t.id==='clear'){st.rows=R23.map(r=>r[0]==='CUP'?['Alhora','ALT',0]:[r[0]==='ERC'?'ERC + Podem':r[0],r[1],0]).filter(r=>r[0]!=='Podemos');st.meta={cens:'',blanc:0,nuls:0};st.podem=3;st.cuperc=148;refresh()}
+  else if(t.id==='load23'){st.rows=R23.map(r=>r.slice());st.meta={...META23};st.podem=0;st.cuperc=0;st.fake=0;refresh()}
+  else if(t.id==='loadfake'){st.rows=RFAKE.map(r=>r.slice());st.meta={...METAFAKE};st.podem=3;st.cuperc=148;st.fake=1;refresh()}
+  else if(t.id==='clear'){st.rows=R23.map(r=>r[0]==='CUP'?['Alhora','ALT',0]:[r[0]==='ERC'?'ERC + Podem':r[0],r[1],0]).filter(r=>r[0]!=='Podemos');st.meta={cens:'',blanc:0,nuls:0};st.podem=3;st.cuperc=148;st.fake=0;refresh()}
   else if(t.id==='reset'){const k=fresh();Object.assign(st,{hyp:k.hyp,cand:2,loc:4.9,partic:0.76,desv:3.5,bias:0});refresh()}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.dataset.k!==undefined){const i=+t.dataset.i,k=+t.dataset.k;st.rows[i][k]=k===2?(+t.value||0):t.value;refresh()}
+  if(t.dataset.k!==undefined){const i=+t.dataset.i,k=+t.dataset.k;st.rows[i][k]=k===2?(+t.value||0):t.value;st.fake=0;refresh()}
   else if(t.dataset.h){st.hyp[t.dataset.h][t.dataset.p]=t.type==='checkbox'?(t.checked?1:0):(+t.value||0);refresh()}
   else if(['cens','blanc','nuls'].includes(t.id)){st.meta[t.id]=+t.value||0;refresh()}
   else if(['cand','loc','partic','desv','bias','podem','cuperc'].includes(t.id)){st[t.id]=+t.value||0;refresh()}
