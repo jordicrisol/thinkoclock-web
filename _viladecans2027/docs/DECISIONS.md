@@ -7,7 +7,7 @@
 | Publicar a thinkoclock.eu/viladecans2027, «en obert com fins ara» | GitHub Pages; pàgina xifrada amb contrasenya al navegador (AES-256-GCM, PBKDF2 600.000 iteracions) | **Sí.** El brief demana autenticació real al servidor, repositori privat i revocació d'accessos. Amb GitHub Pages no és possible: no hi ha usuaris ni revocació, i qui tingui la contrasenya hi té accés per sempre. |
 | Codi dins de `thinkoclock-web` (repositori públic) | El codi font i les dades oficials són visibles a GitHub | **Sí.** El brief demana repositori privat. Les dades internes (prioritat de seccions) es mantenen fora del repositori (`private/`). La documentació metodològica, incloses les hipòtesis de l'equip, és visible al codi. |
 | No esborrar ara l'historial antic del simulador | Les 12 versions sense xifrar continuen a l'historial públic | **Sí.** El brief demana revisar aquesta exposició abans de publicar. Pendent de decisió. |
-| 29N amb el simulador v2 (thinkoclock.eu/simulador29n) | VILADECANS 2027 Release 1 queda disponible però no és l'eina principal de la nit | No |
+| 29N amb VILADECANS 2027 (espai Election Night) | El simulador v2 (thinkoclock.eu/simulador29n) es va retirar el 28/11/2026 a petició de l'equip | No |
 
 **Recomanació pendent:** migrar a Cloudflare Pages + Cloudflare Access (codi per correu, revocable per persona, gratuït fins a 50 usuaris) i a un repositori privat abans d'ampliar el nombre d'usuaris.
 
