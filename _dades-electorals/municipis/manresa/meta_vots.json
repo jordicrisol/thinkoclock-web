@@ -1,0 +1,113 @@
+{
+ "id": "ntc4-rnwr",
+ "name": "Processos electorals - Vots",
+ "description": "Recompte de vots a candidatures per tot tipus de procés electoral.",
+ "rowsUpdatedAt": 1793792223,
+ "columns": [
+  {
+   "fieldName": "index_autonumeric",
+   "name": "INDEX_AUTONUMERIC",
+   "description": "Índex autonumèric identificador de filera"
+  },
+  {
+   "fieldName": "id_eleccio",
+   "name": "ID_ELECCIO",
+   "description": "Identificador de l'elecció (Tipus+Any+Seqüencial)"
+  },
+  {
+   "fieldName": "nom_eleccio",
+   "name": "NOM_ELECCIO",
+   "description": "Nom del procés electoral"
+  },
+  {
+   "fieldName": "id_nivell_territorial",
+   "name": "ID_NIVELL_TERRITORIAL",
+   "description": "Identificador del nivell territorial (Municipi, Vegueria, Comarca...)"
+  },
+  {
+   "fieldName": "nom_nivell_territorial",
+   "name": "NOM_NIVELL_TERRITORIAL",
+   "description": "Nom del nivell territorial del registre (Municipi, Comarca...)"
+  },
+  {
+   "fieldName": "territori_codi",
+   "name": "TERRITORI_CODI",
+   "description": "Codi del territori"
+  },
+  {
+   "fieldName": "territori_nom",
+   "name": "TERRITORI_NOM",
+   "description": "Nom del territori"
+  },
+  {
+   "fieldName": "districte",
+   "name": "DISTRICTE",
+   "description": "Districte electoral"
+  },
+  {
+   "fieldName": "secci_",
+   "name": "SECCIÓ",
+   "description": "Secció electoral"
+  },
+  {
+   "fieldName": "mesa",
+   "name": "MESA",
+   "description": "Mesa electoral"
+  },
+  {
+   "fieldName": "candidatura_codi",
+   "name": "CANDIDATURA_CODI",
+   "description": "Codi de la candidatura"
+  },
+  {
+   "fieldName": "candidatura_denominacio",
+   "name": "CANDIDATURA_DENOMINACIO",
+   "description": "Denominació de la candidatura"
+  },
+  {
+   "fieldName": "candidatura_sigles",
+   "name": "CANDIDATURA_SIGLES",
+   "description": "Sigles de la candidatura"
+  },
+  {
+   "fieldName": "candidat_posicio",
+   "name": "CANDIDAT_POSICIO",
+   "description": "Posició del candidat/a a la llista"
+  },
+  {
+   "fieldName": "agrupacio_codi",
+   "name": "AGRUPACIO_CODI",
+   "description": "Codi de l'agrupació de candidatures"
+  },
+  {
+   "fieldName": "agrupacio_denominacio",
+   "name": "AGRUPACIO_DENOMINACIO",
+   "description": "Denominació de l'agrupació de candidatures"
+  },
+  {
+   "fieldName": "agrupacio_sigles",
+   "name": "AGRUPACIO_SIGLES",
+   "description": "Sigles de l'agrupació de candidatures"
+  },
+  {
+   "fieldName": "vots",
+   "name": "VOTS",
+   "description": "Vots de la candidatura"
+  },
+  {
+   "fieldName": "escons",
+   "name": "ESCONS",
+   "description": "Escons de la candidatura"
+  },
+  {
+   "fieldName": "candidatura_color",
+   "name": "CANDIDATURA_COLOR",
+   "description": "Color de la candidatura"
+  },
+  {
+   "fieldName": "candidatura_logotip",
+   "name": "CANDIDATURA_LOGOTIP",
+   "description": "Logotip de la candidatura"
+  }
+ ]
+}
