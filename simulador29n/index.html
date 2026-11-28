@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simulador municipal Viladecans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nit electoral, sala de recompte; sobri i precís
+   IDEA: el full de recompte que l'estrateg té a la taula: generals entren, ple municipal surt
+   PICTURE: hemicicle de 25 regidors per a cada escenari, viu
+   COLOUR and TYPE: tinta profunda #0a2540, vermell PSC com a acent únic, Hanken Grotesk
+   LAYOUT: escenaris i hemicicle a dalt, entrada de vots al costat, després hipòtesi i històric */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#07131f);--card:light-dark(#fff,#0d1f33);--ink:light-dark(#0b1a2a,#e8eef5);--mut:light-dark(#5a6b7d,#93a6ba);--line:light-dark(#dde3ea,#1d3550);--sea:#0a2540;--red:#e2001a;--ok:#0f8a5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sea);color:#fff;padding-bottom:28px}
+h1{font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h1 b{font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.lede{max-width:68ch;color:#c9d8e8;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{flex:1 1 0;min-height:48px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Hanken Grotesk";cursor:pointer;padding:6px 8px}
+.tabs button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tabs small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.fig{position:relative;height:clamp(190px,30vw,260px)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.big{text-align:center;margin-top:-8px}
+.big strong{font-size:clamp(40px,7vw,60px);line-height:1;color:var(--red)}
+.big span{display:block;color:var(--mut);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mut);font-size:13px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.neg{color:var(--red)}.pos{color:var(--ok)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:26px}.kpi span{font-size:13px;color:var(--mut)}
+label{font-size:14px;color:var(--mut)}
+input,select{font:16px "Hanken Grotesk";color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8fd3ff;outline-offset:1px}
+.inrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px 30px;gap:6px;align-items:center;margin-bottom:6px}
+.inrow button{min-height:44px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Hanken Grotesk";cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.flag{border-left:4px solid var(--red);padding:10px 14px;background:light-dark(#fff3f4,#2a0d12);border-radius:0 10px 10px 0;margin:14px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.scroll{overflow-x:auto}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.btab td input{min-height:36px;padding:4px 6px;width:70px;text-align:right}
+.maj{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.maj h3{margin:0 0 4px;font-size:18px}.fig.g{height:clamp(150px,24vw,190px)}.idx{font-size:clamp(34px,6vw,48px);font-weight:700;line-height:1}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.bar{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+@media(max-width:600px){table{font-size:13px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.inrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px 28px}}
+@media(prefers-reduced-motion:no-preference){circle.s{transition:fill .35s}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Del 29N al ple: <b>simulador municipal de Viladecans</b></h1>
+<p class="lede">Introdueix els vots de cada candidatura a Viladecans a les generals. L'eina els trasllada a municipals amb les relacions observades el 2015, 2019 i 2023, i dona tres resultats: pessimista, normal i optimista per al PSC.</p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<section class="card" aria-label="Resultat">
+  <div class="tabs" id="tabs"></div>
+  <div class="fig"><svg id="hemi" role="img" aria-label="Hemicicle de 25 regidors"></svg></div>
+  <div class="big"><strong id="psc">–</strong><span id="pscl">regidors PSC</span></div>
+  <div class="row3" id="kpis"></div>
+  <div class="maj"><h3>Índex de majoria absoluta</h3>
+    <div class="fig g"><svg id="gauge" role="img" aria-label="Índex de majoria absoluta"></svg></div>
+    <p style="margin:0;text-align:center"><span class="idx" id="idx">–</span><span style="color:var(--mut)"> / 100</span></p>
+    <p id="majt" style="margin:8px 0 6px;text-align:center"></p>
+    <div class="legend" style="justify-content:center"><span>● agulla: resultat introduït</span><span>○ anella: 23J 2023</span><span>gris lluny · vermell a tocar</span></div>
+  </div>
+  <div class="scroll" style="margin-top:14px"><table id="res"></table></div>
+  <p class="note" id="note"></p>
+</section>
+
+<section class="card" aria-label="Entrada de vots">
+  <h2>Vots generals a Viladecans</h2>
+  <div class="meta">
+    <div><label for="cens">Cens</label><input id="cens" type="number" inputmode="numeric"></div>
+    <div><label for="blanc">En blanc</label><input id="blanc" type="number" inputmode="numeric"></div>
+    <div><label for="nuls">Nuls</label><input id="nuls" type="number" inputmode="numeric"></div>
+  </div>
+  <div class="inrow" style="margin-bottom:2px"><label>Candidatura</label><label>Espai municipal</label><label>Vots</label><span></span></div>
+  <div id="rows"></div>
+  <div class="btns">
+    <button class="btn" id="add">+ Candidatura</button>
+    <button class="btn" id="load23">Prova amb el 23J 2023</button>
+    <button class="btn pri" id="clear">Buidar per al 29N</button>
+  </div>
+  <p class="note">Les dades es guarden en aquest navegador. Amb el 23J 2023 carregat surt el ple de 2023 ajustat amb la correcció històrica (2,5 punts del PSC a l'ERC). Serveix per comprovar el càlcul; l'encert es mesura a la prova cap enrere.</p>
+  <details><summary>Hipòtesis ajustables</summary>
+    <div class="meta" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><label for="cand">Efecte candidatura PSC (punts)</label><input id="cand" type="number" step="0.5" value="0"></div>
+      <div><label for="loc">Llistes locals (% vàlids)</label><input id="loc" type="number" step="0.1" value="4.9"></div>
+      <div><label for="partic">Participació municipal / general</label><input id="partic" type="number" step="0.01" value="0.76"></div>
+      <div><label for="desv">Marge d'error PSC (punts)</label><input id="desv" type="number" step="0.1" value="3.5"></div>
+      <div><label for="bias">Correcció biaix PSC→ERC (punts)</label><input id="bias" type="number" step="0.1" value="2.5"></div>
+    </div>
+    <div class="scroll"><table class="btab" id="btab"></table></div>
+    <p class="note">β = quina part del canvi a les generals respecte el 23J passa a les municipals. Ràtio = municipal / general, per a espais sense base municipal el 2023.</p>
+    <button class="btn" id="reset">Restablir hipòtesis</button>
+  </details>
+</section>
+</div>
+
+<div class="wrap" style="margin-top:28px">
+  <section class="card">
+    <h2>La hipòtesi: el PSC municipal no segueix la marea de les generals</h2>
+    <div class="flag">A les generals el PSC ha passat del 24% al 43% a Viladecans. A les municipals s'ha quedat sempre entre el 38% i el 40%. El vot municipal del PSC és un sòl i un sostre alhora: no s'enfonsa quan cau la marca, però tampoc capitalitza les onades de Sánchez.</div>
+    <div class="cols">
+      <div><h3 style="margin:0 0 6px">Com es trasllada cada espai</h3><table id="ratios"></table></div>
+      <div><h3 style="margin:0 0 6px">Què vol dir per a la campanya</h3>
+        <p style="margin:0 0 8px"><b>PSC:</b> un bon 29N no és un bon 2027. El 23J va donar 43% i dos mesos abans el ple va donar 38%. La diferència (uns 4.700 vots) és vot socialista de generals que a les municipals s'absté o vota ERC, comuns o PP.</p>
+        <p style="margin:0 0 8px"><b>ERC:</b> rendeix entre 1,4 i 2,3 vegades més a les municipals. És l'adversari amb més marca local i és qui rep el vot prestat del PSC.</p>
+        <p style="margin:0 0 8px"><b>Comuns:</b> perden entre el 30% i el 47% del vot de generals. Hi ha marge per disputar-lo.</p>
+        <p style="margin:0"><b>PP i Vox:</b> el PP en reté dos terços; Vox gairebé tot (2023). Una pujada de la dreta al 29N es transmet quasi sencera al ple.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <h2>Històric: generals i municipals a Viladecans (% sobre vàlids)</h2>
+    <div class="scroll"><table id="hist"></table></div>
+    <h3 style="margin:18px 0 6px">Prova cap enrere en punts (sense correcció)</h3>
+    <div class="scroll"><table id="bt"></table></div>
+    <h3 style="margin:18px 0 6px">Prova cap enrere en regidors</h3>
+    <div class="scroll"><table>
+      <tr><th>Elecció</th><th>PSC</th><th>ERC</th><th>Comuns</th><th>Cs</th><th>PP</th><th>Vox</th></tr>
+      <tr><td>M2019 predit</td><td>13</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td></tr>
+      <tr><td>M2019 real</td><td>13</td><td><b>5</b></td><td>3</td><td>4</td><td>0</td><td>0</td></tr>
+      <tr><td>M2023 predit</td><td><b>13</b></td><td>4</td><td>2</td><td>0</td><td>3</td><td>3</td></tr>
+      <tr><td>M2023 real</td><td>12</td><td><b>5</b></td><td>2</td><td>0</td><td>3</td><td>3</td></tr>
+      <tr><td>M2019 amb correcció</td><td>12</td><td>5</td><td>4</td><td>4</td><td>0</td><td>0</td></tr>
+      <tr><td>M2023 amb correcció</td><td>12</td><td>5</td><td>2</td><td>0</td><td>3</td><td>3</td></tr>
+    </table></div>
+    <div class="flag">Sense correcció, el model sobreestimava el PSC i subestimava l'ERC uns 3 punts, les dues vegades. Ara passa 2,5 punts del PSC a l'ERC: l'error baixa a ±0,7 punts i el 2023 s'encerta regidor per regidor. El 2019 queda a un regidor perquè els comuns anaven en dues llistes i el model els compta com un bloc.</div>
+    <p class="note">Comuns 2019 real: Podem (2) i Viladecans En Comú (1), en llistes separades; el model els tracta com un bloc. M2019 predit a partir de M2015: PSC i resta normalitzats sense PP, Vox i Junts municipals de 2019, que no consten. Els β estan ajustats amb aquestes mateixes eleccions, de manera que la prova és favorable al model.</p>
+    <p class="note">Base: municipal anterior + β × canvi a les generals. L'error de l'ERC mostra creixement local propi que les generals no expliquen. Fonts: Ministeri de l'Interior via El Punt Avui, 3Cat, quivoto.cat i Libertad Digital; municipals 2023 definitives. Municipals 2019: PP, Vox i Junts sense desglossament fiable, agrupats a «resta». Generals 2015 = 20D.</p>
+  </section>
+</div></main>
+
+<script>
+{
+const F={PSC:['PSC','#e2001a'],ERC:['ERC','#f5a623'],COM:['Comuns / Sumar','#8b3fa3'],PP:['PP','#1d84ce'],VOX:['Vox','#5ac035'],JUN:['Junts','#16b3a3'],AC:['Aliança Catalana','#24324a'],CUP:['CUP','#e6c200'],CS:['Cs','#ff6a2c'],ALT:['Altres generals','#9aa5b1'],LOC:['Llistes locals','#7d8793']};
+const ORDER=['CUP','COM','ERC','PSC','LOC','ALT','JUN','CS','PP','VOX','AC'];
+// Municipals 2023 (definitives, % vàlids incl. blanc) i Generals 23J 2023 (% vàlids)
+const M23={PSC:38.20,ERC:18.99,PP:10.66,VOX:9.91,COM:8.49,JUN:3.41,CS:3.39};
+const G23={PSC:43.16,COM:16.07,PP:15.70,VOX:10.17,ERC:8.13,JUN:2.81,CUP:0.74,ALT:2.31,AC:0,CS:0};
+const BL23=2.09;
+const DEF={PSC:{b:0.1,r:0.9,on:1},ERC:{b:0.5,r:1.5,on:1},COM:{b:0.9,r:0.6,on:1},PP:{b:0.75,r:0.65,on:1},VOX:{b:0.9,r:0.95,on:1},JUN:{b:0.7,r:1.1,on:1},AC:{b:0.9,r:0.9,on:1},CUP:{b:0.8,r:0.8,on:0},CS:{b:0.7,r:0.8,on:0},ALT:{b:0,r:0,on:0}};
+const R23=[['PSC','PSC',14381],['PP','PP',5230],['Vox','VOX',3390],['Sumar / Frente Amplio','COM',5354],['ERC','ERC',2709],['Junts','JUN',937],['Podemos','COM',0],['Aliança Catalana','AC',0],['CUP','CUP',246],['PACMA','ALT',416],['Altres','ALT',353]];
+const META23={cens:49596,blanc:304,nuls:240};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('ca-ES'), pc=n=>n.toFixed(1).replace('.',',')+'%';
+let st;
+function fresh(){return {v:2,rows:R23.map(r=>r.slice()),meta:{...META23},hyp:JSON.parse(JSON.stringify(DEF)),cand:0,loc:4.9,partic:0.76,desv:3.5,bias:2.5,sc:1}}
+try{st=JSON.parse(localStorage.getItem('vdc-pred'))}catch(e){}
+if(!st||!st.rows)st=fresh();
+if(st.v!==2){const k=fresh();Object.assign(st,{v:2,hyp:k.hyp,desv:3.5,bias:2.5})}
+const save=()=>{try{localStorage.setItem('vdc-pred',JSON.stringify(st))}catch(e){}};
+
+function genShares(rows,meta){
+  const tot={};let cand=0;
+  rows.forEach(([,f,v])=>{v=+v||0;tot[f]=(tot[f]||0)+v;cand+=v});
+  const valid=cand+(+meta.blanc||0);
+  const sh={};for(const f in tot)sh[f]=valid?100*tot[f]/valid:0;
+  return {sh,valid,voters:valid+(+meta.nuls||0)};
+}
+function dhondt(v,seats=25){
+  const total=Object.values(v).reduce((a,b)=>a+b,0)+v._blank;delete v._blank;
+  const c=Object.keys(v).filter(k=>k!=='LOC'&&v[k]>=0.05*total);
+  const s={};c.forEach(k=>s[k]=0);
+  for(let i=0;i<seats&&c.length;i++){let best=c[0];for(const k of c)if(v[k]/(s[k]+1)>v[best]/(s[best]+1))best=k;s[best]++}
+  return s;
+}
+function project(sc,noise,extra=0,ref){
+  const {sh,valid}=ref?genShares(R23,META23):genShares(st.rows,st.meta),H=st.hyp,m={};
+  const fams=new Set([...Object.keys(M23),...Object.keys(sh)]);
+  fams.forEach(f=>{
+    if(f==='ALT'||!H[f]||!H[f].on)return;
+    const g=sh[f]||0,d=g-(G23[f]||0);let b=H[f].b;
+    if(f==='PSC'){if(sc===0)b=d<0?Math.max(b,0.4):0;if(sc===2)b=d<0?0:Math.max(b,0.3)}
+    let v=(f in M23)?M23[f]+b*d:H[f].r*g;
+    if(noise)v+=noise(f,v);
+    if(v>0.05)m[f]=v;
+  });
+  m.LOC=+st.loc||0;const blank=BL23;
+  let s=Object.values(m).reduce((a,b)=>a+b,0);const k=(100-blank)/s;for(const f in m)m[f]*=k;
+  const bias=Math.min(+st.bias||0,m.PSC||0);
+  if(bias&&m.PSC){if(m.ERC)m.ERC+=bias;else{const o=Object.keys(m).filter(f=>f!=='PSC'),os=o.reduce((a,f)=>a+m[f],0);o.forEach(f=>m[f]+=bias*m[f]/os)}m.PSC-=bias}
+  const shift=(sc===0?-1:sc===2?1:0)*(+st.desv||0)+(+st.cand||0)+extra;
+  if(shift&&m.PSC){const others=Object.keys(m).filter(f=>f!=='PSC'),os=others.reduce((a,f)=>a+m[f],0);
+    const sh2=Math.max(-m.PSC,Math.min(shift,os));m.PSC+=sh2;others.forEach(f=>m[f]-=sh2*m[f]/os)}
+  const pr=sc===0?st.partic-0.02:sc===2?st.partic+0.02:+st.partic;
+  const mvalid=valid*pr;
+  const seats=dhondt({...m,_blank:blank});
+  return {m,seats,mvalid,blank};
+}
+const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+// soroll calibrat amb l'error històric: PSC ±σ, ERC hi va en contra
+function sim(ref){
+  let maj=0,eq=0,less=0;const N=2000,sd=+st.desv||3.5;
+  for(let i=0;i<N;i++){const e=gauss()*sd;
+    const r=project(1,(f,v)=>f==='PSC'?e:f==='ERC'?-0.6*e+gauss()*1.5:gauss()*(0.5+0.045*v),0,ref);
+    const p=r.seats.PSC||0;if(p>=13)maj++;else if(p===12)eq++;else less++}
+  return [maj/N,eq/N,less/N];
+}
+// punts de vot (i vots) que li falten o sobren al PSC per al regidor 13
+function gap(sc,ref){
+  const has=x=>(project(sc,null,x,ref).seats.PSC||0)>=13;
+  let lo=-30,hi=30;if(!has(hi))return null;
+  for(let i=0;i<30;i++){const md=(lo+hi)/2;if(has(md))hi=md;else lo=md}
+  const r=project(sc,null,0,ref);return {pts:hi,votes:hi/100*r.mvalid};
+}
+function gauge(p,pRef){
+  const s=$('gauge'),W=s.clientWidth||320,H=s.clientHeight||170,cx=W/2,cy=H-24,R=Math.min(W/2-18,H-40);
+  const pt=(t,r)=>[cx-r*Math.cos(Math.PI*t),cy-r*Math.sin(Math.PI*t)];
+  const arc=(a,b,c)=>{const [x1,y1]=pt(a,R),[x2,y2]=pt(b,R);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="${Math.max(12,R*.16).toFixed(0)}" fill="none"/>`};
+  const [nx,ny]=pt(p,R*.82),[rx,ry]=pt(pRef,R*1.13);
+  s.innerHTML=arc(0,.25,'#c9d3de')+arc(.25,.5,'#f2b8bf')+arc(.5,.75,'#ec6b78')+arc(.75,1,'#e2001a')+
+   `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)"/>`+
+   `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="5" fill="none" stroke="var(--mut)" stroke-width="2"/>`+
+   `<text x="${cx-R}" y="${cy+18}" font-size="13" fill="var(--mut)">0%</text><text x="${cx+R}" y="${cy+18}" font-size="13" fill="var(--mut)" text-anchor="end">100%</text>`;
+}
+const SC=[['Pessimista','PSC −σ'],['Normal','central'],['Optimista','PSC +σ']];
+function hemi(seats){
+  const s=$('hemi'),W=s.clientWidth||400,H=s.clientHeight||220,cx=W/2,cy=H-8,R=Math.min(W/2-10,H-16);
+  const rows=[[6,.5],[8,.72],[11,.94]],pts=[];
+  rows.forEach(([n,f])=>{for(let i=0;i<n;i++){const a=Math.PI-(Math.PI*(i+.5)/n);pts.push({a,x:cx+R*f*Math.cos(a),y:cy-R*f*Math.sin(a)})}});
+  pts.sort((p,q)=>q.a-p.a);
+  const col=[];ORDER.forEach(f=>{for(let i=0;i<(seats[f]||0);i++)col.push(F[f][1])});
+  const r=Math.max(6,R*0.075);
+  s.innerHTML=pts.map((p,i)=>`<circle class="s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col[i]||'var(--line)'}"/>`).join('')+
+   `<line x1="${cx}" y1="${cy-R*.38}" x2="${cx}" y2="${cy-R*1.02}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${cx+6}" y="${cy-R*1.02+12}" font-size="13" fill="var(--mut)">13 = majoria</text>`;
+}
+function render(){
+  $('tabs').innerHTML=SC.map((t,i)=>`<button aria-pressed="${st.sc===i}" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
+  const all=[0,1,2].map(i=>project(i)),r=all[st.sc];
+  hemi(r.seats);
+  const p=r.seats.PSC||0;$('psc').textContent=p;
+  $('pscl').textContent=`regidors PSC · ${pc(r.m.PSC||0)} · ${p>=13?'majoria absoluta':'sense majoria (cal '+(13-p)+')'}`;
+  $('kpis').innerHTML=all.map((x,i)=>`<div class="kpi"><b style="color:${i===st.sc?'var(--red)':'inherit'}">${x.seats.PSC||0}</b><span>${SC[i][0]} · ${pc(x.m.PSC||0)}</span></div>`).join('');
+  const fams=ORDER.filter(f=>r.m[f]>0).sort((a,b)=>r.m[b]-r.m[a]);
+  $('res').innerHTML=`<tr><th>Candidatura</th><th>% vàlids</th><th>Vots est.</th><th>Regidors</th><th>vs 2023</th></tr>`+
+   fams.map(f=>{const d=(r.seats[f]||0)-({PSC:12,ERC:5,PP:3,VOX:3,COM:2}[f]||0);
+    return `<tr><td><span class="dot" style="background:${F[f][1]}"></span>${F[f][0]}</td><td>${pc(r.m[f])}</td><td>${fmt(r.m[f]/100*r.mvalid)}</td><td><b>${r.seats[f]||0}</b></td><td class="${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${d||'='}</td></tr>`}).join('');
+  const [a,b,c]=sim(),[aR]=sim(true),gp=gap(1),gR=gap(1,true);
+  gauge(a,aR);$('idx').textContent=Math.round(a*100);
+  const pts=x=>x.toFixed(1).replace('.',',');
+  let t='';
+  if(gp)t=gp.pts>0?`Al PSC li falten <b>${pts(gp.pts)} punts</b> (≈${fmt(gp.votes)} vots) per al regidor 13.`:`El PSC té <b>${pts(-gp.pts)} punts</b> de coixí sobre la majoria.`;
+  if(gp&&gR){const d=gR.pts-gp.pts;t+=Math.abs(d)<0.05?' Igual que amb el 23J.':` Respecte el 23J, <b class="${d>0?'pos':'neg'}">${pts(Math.abs(d))} punts més ${d>0?'a prop':'lluny'}</b>.`}
+  $('majt').innerHTML=t;
+  $('note').textContent=`Índex = probabilitat de majoria absoluta a l'escenari normal, amb 2.000 simulacions i l'error històric (PSC ±${String(st.desv).replace('.',',')} punts). 12 regidors: ${Math.round(b*100)}% · 11 o menys: ${Math.round(c*100)}%. Participació municipal estimada: ${fmt(r.mvalid)} vots vàlids. La barrera del 5% compta el vot en blanc.`;
+  $('rows').innerHTML=st.rows.map((x,i)=>`<div class="inrow"><input aria-label="Nom" data-i="${i}" data-k="0" value="${esc(x[0])}"><select aria-label="Espai" data-i="${i}" data-k="1">${Object.keys(F).filter(f=>f!=='LOC').map(f=>`<option value="${f}"${x[1]===f?' selected':''}>${esc(F[f][0])}</option>`).join('')}</select><input aria-label="Vots" type="number" inputmode="numeric" data-i="${i}" data-k="2" value="${esc(x[2])}"><button aria-label="Treure" data-del="${i}">×</button></div>`).join('');
+  ['cens','blanc','nuls'].forEach(k=>$(k).value=st.meta[k]);
+  ['cand','loc','partic','desv','bias'].forEach(k=>$(k).value=st[k]);
+  $('btab').innerHTML=`<tr><th>Espai</th><th>β</th><th>Ràtio</th><th>Es presenta</th></tr>`+Object.keys(DEF).filter(f=>f!=='ALT').map(f=>`<tr><td><span class="dot" style="background:${F[f][1]}"></span>${F[f][0]}</td><td><input type="number" step="0.05" data-h="${f}" data-p="b" value="${st.hyp[f].b}"></td><td><input type="number" step="0.05" data-h="${f}" data-p="r" value="${st.hyp[f].r}"></td><td><input type="checkbox" style="width:24px;min-height:24px" data-h="${f}" data-p="on" ${st.hyp[f].on?'checked':''}></td></tr>`).join('');
+}
+function refresh(){save();const t=render;t()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.i!==undefined&&t.closest('#tabs')){st.sc=+t.dataset.i;refresh()}
+  else if(t.dataset.del!==undefined){st.rows.splice(+t.dataset.del,1);refresh()}
+  else if(t.id==='add'){st.rows.push(['Nova candidatura','ALT',0]);refresh()}
+  else if(t.id==='load23'){st.rows=R23.map(r=>r.slice());st.meta={...META23};refresh()}
+  else if(t.id==='clear'){st.rows=R23.map(r=>[r[0],r[1],0]);st.meta={cens:'',blanc:0,nuls:0};refresh()}
+  else if(t.id==='reset'){const k=fresh();Object.assign(st,{hyp:k.hyp,cand:0,loc:4.9,partic:0.76,desv:3.5,bias:2.5});refresh()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.k!==undefined){const i=+t.dataset.i,k=+t.dataset.k;st.rows[i][k]=k===2?(+t.value||0):t.value;refresh()}
+  else if(t.dataset.h){st.hyp[t.dataset.h][t.dataset.p]=t.type==='checkbox'?(t.checked?1:0):(+t.value||0);refresh()}
+  else if(['cens','blanc','nuls'].includes(t.id)){st.meta[t.id]=+t.value||0;refresh()}
+  else if(['cand','loc','partic','desv','bias'].includes(t.id)){st[t.id]=+t.value||0;refresh()}
+});
+// Taules estàtiques a partir de les dades
+const HG={2015:{PSC:24.46,ERC:6.31,COM:32.34,PP:11.66,VOX:null,JUN:4.78,CS:17.57},2019:{PSC:34.05,ERC:12.42,COM:20.42,PP:4.63,VOX:4.72,JUN:3.09,CS:16.66},2023:{PSC:43.16,ERC:8.13,COM:16.07,PP:15.70,VOX:10.17,JUN:2.81,CS:null}};
+const HM={2015:{PSC:37.96,ERC:10.21,COM:22.30,PP:6.71,VOX:null,JUN:4.76,CS:13.64},2019:{PSC:40.14,ERC:17.78,COM:12.92,PP:null,VOX:null,JUN:null,CS:15.14},2023:{PSC:38.20,ERC:18.99,COM:8.49,PP:10.66,VOX:9.91,JUN:3.41,CS:3.39}};
+const SEATS={2015:{PSC:11,ERC:3,COM:5,PP:2,CS:4},2019:{PSC:13,ERC:5,COM:3,CS:4},2023:{PSC:12,ERC:5,COM:2,PP:3,VOX:3}};
+const fams=['PSC','ERC','COM','PP','VOX','JUN','CS'],v=x=>x==null?'–':x.toFixed(1).replace('.',',');
+$('hist').innerHTML=`<tr><th>Espai</th>${[2015,2019,2023].map(y=>`<th>G${y}</th><th>M${y}</th><th>Reg.</th>`).join('')}</tr>`+
+ fams.map(f=>`<tr><td><span class="dot" style="background:${F[f][1]}"></span>${F[f][0]}</td>${[2015,2019,2023].map(y=>`<td>${v(HG[y][f])}</td><td><b>${v(HM[y][f])}</b></td><td>${SEATS[y][f]||0}</td>`).join('')}</tr>`).join('')+
+ `<tr><td>Participació</td><td>~73</td><td>54,1</td><td></td><td>78,9</td><td>59,7</td><td></td><td>67,7</td><td>51,6</td><td></td></tr>`;
+$('ratios').innerHTML=`<tr><th>Espai</th><th>M/G 2015</th><th>2019</th><th>2023</th></tr>`+
+ fams.slice(0,6).map(f=>`<tr><td><span class="dot" style="background:${F[f][1]}"></span>${F[f][0]}</td>${[2015,2019,2023].map(y=>`<td>${HM[y][f]!=null&&HG[y][f]?(HM[y][f]/HG[y][f]).toFixed(2).replace('.',','):'–'}</td>`).join('')}</tr>`).join('');
+const pairs=[[2015,2019],[2019,2023]];
+$('bt').innerHTML=`<tr><th>Espai</th>${pairs.map(([a,b])=>`<th>Predit M${b}</th><th>Real</th><th>Error</th>`).join('')}</tr>`+
+ ['PSC','ERC','COM'].map(f=>`<tr><td><span class="dot" style="background:${F[f][1]}"></span>${F[f][0]}</td>${pairs.map(([a,b])=>{const p=HM[a][f]+DEF[f].b*(HG[b][f]-HG[a][f]),e=p-HM[b][f];return `<td>${v(p)}</td><td>${v(HM[b][f])}</td><td class="${Math.abs(e)>2?'neg':''}">${e>0?'+':''}${v(e)}</td>`}).join('')}</tr>`).join('');
+render();
+new ResizeObserver(()=>{const r=project(st.sc);hemi(r.seats)}).observe($('hemi'));
+}
+</script></body></html>
