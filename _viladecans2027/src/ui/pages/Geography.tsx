@@ -2,6 +2,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { SECTIONS, type SectionResult } from '../../data/elections';
 import { FAMILIES, type FamilyId } from '../../data/families';
 import { useColor, fmt, pct, signed } from '../format';
+import { SectionMap, type MapValue } from '../charts/SectionMap';
 
 // Dades internes opcionals (prioritat de l'equip): només existeixen en local, fora del repositori.
 const PRIV = import.meta.glob('../../../private/sections-priority.json', { eager: true, import: 'default' }) as Record<string, Record<string, { priority: number }>>;
@@ -21,6 +22,39 @@ function SortTh({ k, l, sort, set }: { k: string; l: string; sort: Sort; set: (s
 }
 function sortRows<T>(rows: T[], get: (r: T, k: string) => number | string, sort: Sort) {
   return [...rows].sort((a, b) => { const x = get(a, sort.k), y = get(b, sort.k); return (x < y ? -1 : x > y ? 1 : 0) * sort.d; });
+}
+
+type Metric = 'psc' | 'bossa' | 'ret' | 'turnout' | 'pr';
+const METRICS: { id: Metric; label: string }[] = [{ id: 'psc', label: 'Vot PSC' }, { id: 'bossa', label: 'Bossa PSC' }, { id: 'ret', label: 'Retenció' }, { id: 'turnout', label: 'Participació' }, ...(PRIORITY ? [{ id: 'pr' as Metric, label: 'Prioritat' }] : [])];
+
+function MapBlock() {
+  const color = useColor();
+  const [m, setM] = useState<Metric>('psc');
+  const [el, setEl] = useState<ElId>('M2023');
+  const values = useMemo(() => Object.fromEntries(keys.map((k): [string, MapValue] => {
+    const g = SECTIONS.G2023[k], mu = SECTIONS.M2023[k], s = SECTIONS[el][k];
+    const gv = g.votes.PSC ?? 0, mv = mu.votes.PSC ?? 0;
+    if (m === 'psc') return [k, { v: share(s, 'PSC'), label: `PSC ${pct(share(s, 'PSC'))} · ${EL.find((e) => e.id === el)!.label}`, detail: `${fmt(s.votes.PSC ?? 0)} vots · participació ${pct(turnout(s))}` }];
+    if (m === 'bossa') return [k, { v: gv - mv, label: `Bossa: ${fmt(gv - mv)} vots`, detail: `PSC ${fmt(gv)} al 23J i ${fmt(mv)} al 28M` }];
+    if (m === 'ret') return [k, { v: (100 * mv) / gv, label: `Retenció ${pct((100 * mv) / gv, 0)}`, detail: `vot municipal / vot general del PSC (2023)` }];
+    if (m === 'turnout') return [k, { v: turnout(s), label: `Participació ${pct(turnout(s))} · ${EL.find((e) => e.id === el)!.label}`, detail: `${fmt(s.voters)} votants de ${fmt(s.census)}` }];
+    const pr = PRIORITY?.[k]?.priority;
+    return [k, { v: pr ?? null, label: pr ? `Prioritat ${pr}` : 'Sense prioritat assignada' }];
+  })), [m, el]);
+  const byEl = m === 'psc' || m === 'turnout';
+  const legend = { psc: '% PSC sobre vots vàlids', bossa: 'vots del PSC 23J − 28M', ret: '% del vot general del PSC retingut a les municipals', turnout: '% participació', pr: 'prioritat (1 = màxima)' }[m];
+  const note = { psc: 'On el PSC és més fort i on té més marge.', bossa: 'On hi ha més electors que voten PSC a l’Estat però no a l’Ajuntament. És el mapa de la mobilització.', ret: 'On el vot socialista aguanta millor a les municipals i on s’escapa.', turnout: 'On la participació és alta o baixa. Les zones de baixa participació són on més es nota la mobilització.', pr: 'Classificació interna de l’equip.' }[m];
+  return (
+    <section className="block" style={{ marginTop: 10 }}>
+      <header><div><h2 className="sec">Mapa per secció censal</h2><p className="q">{note}</p></div>
+        <div style={{ display: 'grid', gap: 8, justifyItems: 'end' }}>
+          <div className="toggle" role="group" aria-label="Indicador">{METRICS.map((x) => <button key={x.id} aria-pressed={m === x.id} onClick={() => setM(x.id)}>{x.label}</button>)}</div>
+          {byEl && <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div>}
+        </div></header>
+      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : color('PSC')} legend={legend} reverse={m === 'pr'} />
+      <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 47 seccions de les eleccions de 2023 i 2024). Les dues zones ratllades són territori sense electors. Colors en cinc classes amb el mateix nombre de seccions (quintils). Resultats: Dades Obertes de Catalunya.</p>
+    </section>
+  );
 }
 
 function Bossa() {
@@ -73,7 +107,8 @@ export function Geography() {
   return (
     <>
       <p className="eb">04 · ELECTORAL GEOGRAPHY</p>
-      <section className="block" style={{ marginTop: 10 }}>
+      <MapBlock />
+      <section className="block">
         <header><div><h2 className="sec">On és la bossa de vot socialista</h2>
           <p className="q">Per secció censal, el vot del PSC a les generals i a les municipals de 2023. Les seccions amb més bossa són on més electors voten PSC a l'Estat però no a l'Ajuntament.</p></div></header>
         <Bossa />
@@ -82,9 +117,6 @@ export function Geography() {
         <header><div><h2 className="sec">Resultats per secció censal</h2>
           <p className="q">47 seccions, resultats oficials agregats. Ordena per qualsevol columna.</p></div>
           <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div></header>
-        <div className="callout small" style={{ marginBottom: 16 }}>
-          <b>Mapa pendent.</b> Calen les geometries oficials de les seccions (ICGC o INE). De 2023 a 2024 les seccions són les mateixes (47). El 2019 n'hi havia 45: per això no es comparen seccions amb 2019. No s'ha inventat cap geometria.
-        </div>
         <div className="scroll">
           <table className="tbl" style={{ minWidth: 760 }}>
             <thead><tr><SortTh k="k" l="Secció" sort={sort} set={set} /><SortTh k="census" l="Cens" sort={sort} set={set} /><SortTh k="t" l="Particip." sort={sort} set={set} />{COLS.map((f) => <Fragment key={f}><SortTh k={f} l={FAMILIES[f].short} sort={sort} set={set} /></Fragment>)}{PRIORITY && <SortTh k="pr" l="Prioritat" sort={sort} set={set} />}</tr></thead>
@@ -97,7 +129,7 @@ export function Geography() {
             ))}</tbody>
           </table>
         </div>
-        <p className="src">Font: Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc. % sobre vots vàlids. Secció = districte-secció. {PRIORITY ? 'Prioritat: classificació interna de l’equip.' : ''}</p>
+        <p className="src">Font: Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc. % sobre vots vàlids. Secció = districte-secció. El 2019 hi havia 45 seccions amb límits diferents: no es comparen amb 2019. {PRIORITY ? 'Prioritat: classificació interna de l’equip.' : ''}</p>
       </section>
     </>
   );

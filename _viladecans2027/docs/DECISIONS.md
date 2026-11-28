@@ -47,6 +47,7 @@
 | Generals 2015–2019 de la Generalitat | Sense vot exterior. Respecte de l'Interior, diferències de menys de 0,3 punts. Coherent amb les municipals, on no hi ha vot exterior. |
 | Seccions censals | 2023 i 2024: les mateixes 47 seccions (municipals, generals, Parlament). 2019: 45 seccions, límits diferents; no es comparen per secció. |
 | Viladecans Sí Se Puede - Front Municipalista (2019) | S'assigna a llistes locals, no als comuns: va competir contra Podem i Viladecans En Comú. |
+| Mapa per seccions | Geometries de l'INE (OGC API Features), seccionat a 1 de gener de 2024: quadra amb les 47 seccions de M2023, G2023 i P2024. La capa de gener de 2023 no té 01-017 i 01-018 (creades durant el 2023). Les seccions 01-000 i 02-000 són territori sense electors. Colors per quintils, un sol to. |
 | Municipals 2019 | Completes: PP 996, Vox 747, Junts 1.179 ja no són agregats. |
 
 ## Pendent (inventari de dades i funcionalitats)
@@ -54,7 +55,7 @@
 | Element | Necessita | Release |
 |---|---|---|
 | Resultats per secció del 29N | Publicació de la Generalitat (l'agent de dades els recull) | 29N |
-| Mapa per seccions | Geometries oficials ICGC/INE i comprovar canvis de límits | R2 |
+| Mapa del 29N | Capa INE 2026 (49 seccions habitades: dues de noves respecte de 2024) i correspondència amb les de 2024 | 29N |
 | Comparador d'escenaris (desar, duplicar, comparar) | Desenvolupament | R2 |
 | Exportació PDF executiu i PNG | Desenvolupament | R2 |
 | Autenticació real i repositori privat | Decisió d'allotjament | Abans d'R2 |

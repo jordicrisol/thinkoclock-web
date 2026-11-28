@@ -28,3 +28,7 @@ Dades Obertes de Catalunya, Subdirecció General de Processos Electorals: «Proc
 ## Què no recull
 
 Geometries de les seccions censals, resultats posteriors a l'última actualització del conjunt de dades (p. ex. la nit electoral), dades sociodemogràfiques, enquestes i documents interns.
+
+## Geometries de les seccions censals
+
+`scripts/geometries.py <slug>` (s'executa sol a l'Action després dels resultats) descarrega els límits de les seccions de l'INE (OGC API Features, una col·lecció per any) per a 2023, 2024 i 2026, en WGS84, a `municipis/<slug>/geometries/`. L'INFORME.md diu si cada capa quadra amb les seccions dels resultats. Si l'INE no té un any, prova l'ICGC (servei ATOM).

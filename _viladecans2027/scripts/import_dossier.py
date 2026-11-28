@@ -60,3 +60,11 @@ for eid, key in (('M20231', 'M2023'), ('G20231', 'G2023'), ('A20241', 'P2024')):
         sec[key][k] = {'census': v.get('cens'), 'voters': v.get('votants'), 'null': v.get('nuls'), 'blank': v.get('blancs'), 'votes': fv}
 json.dump(sec, open(os.path.join(ROOT, '..', 'src', 'data', 'sections.json'), 'w'), separators=(',', ':'))
 print(len(out), 'eleccions;', 'sigles sense espai (van a Altres):', sorted(unknown))
+
+# Geometries: capa INE de l'1 de gener de 2024 (les 47 seccions de M2023, G2023 i P2024). La capa de 2023 encara no té 01-017 i 01-018.
+G = json.load(open(os.path.join(D, 'geometries', 'seccions_2024.geojson')))
+for f in G['features']:
+    f['geometry']['coordinates'] = json.loads(json.dumps(f['geometry']['coordinates']), parse_float=lambda x: round(float(x), 5))
+json.dump({'source': G['source'], 'features': [{'s': f['properties']['seccio'], 'g': f['geometry']} for f in G['features']]},
+          open(os.path.join(ROOT, '..', 'src', 'data', 'geo-seccions.json'), 'w'), separators=(',', ':'))
+print('geometries:', len(G['features']))
