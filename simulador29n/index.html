@@ -56,6 +56,16 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .btab td input{min-height:36px;padding:4px 6px;width:70px;text-align:right}
 .maj{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.maj h3{margin:0 0 4px;font-size:18px}.fig.g{height:clamp(150px,24vw,190px)}.idx{font-size:clamp(34px,6vw,48px);font-weight:700;line-height:1}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.fk{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.fk h3{margin:0 0 2px;font-size:18px}
+.frow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.frow .nm{font-weight:600;font-size:15px}.frow .tx{font-size:13px;text-align:right;line-height:1.3}.frow .tx b{font-size:15px}
+.trk{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/15 - 1px),var(--line) calc(100%/15 - 1px),var(--line) calc(100%/15))}
+.trk .bd{position:absolute;top:5px;bottom:5px;border-radius:8px;opacity:.35}
+.trk .nd{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--card)}
+.trk .rf{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);border:2px solid var(--ink);background:var(--card)}
+.trk .mj{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--red)}
+.axis{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8.5em;gap:10px;font-size:12px;color:var(--mut)}.axis div:nth-child(2){display:flex;justify-content:space-between}
+@media(max-width:600px){.frow,.axis{grid-template-columns:5.5em minmax(0,1fr) 6.2em;gap:6px}.frow .nm{font-size:13px}}
 .bar{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
 @media(max-width:600px){table{font-size:13px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.inrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px 28px}}
@@ -72,6 +82,12 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   <div class="fig"><svg id="hemi" role="img" aria-label="Hemicicle de 25 regidors"></svg></div>
   <div class="big"><strong id="psc">–</strong><span id="pscl">regidors PSC</span></div>
   <div class="row3" id="kpis"></div>
+  <div class="fk"><h3>Forquilles de regidors</h3>
+    <p class="note" style="margin:0 0 8px">La barra mostra el 80% dels resultats simulats. El punt és l'escenari normal; el rombe, el resultat de les municipals 2023.</p>
+    <div id="forks"></div>
+    <div class="axis"><div></div><div><span>0</span><span>5</span><span>10</span><span>14</span></div><div></div></div>
+    <p id="why" class="flag" style="font-size:14px"></p>
+  </div>
   <div class="maj"><h3>Índex de majoria absoluta</h3>
     <div class="fig g"><svg id="gauge" role="img" aria-label="Índex de majoria absoluta"></svg></div>
     <p style="margin:0;text-align:center"><span class="idx" id="idx">–</span><span style="color:var(--mut)"> / 100</span></p>
@@ -209,11 +225,24 @@ function project(sc,noise,extra=0,ref){
 const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
 // soroll calibrat amb l'error històric: PSC ±σ, ERC hi va en contra
 function sim(ref){
-  let maj=0,eq=0,less=0;const N=2000,sd=+st.desv||3.5;
+  let maj=0,eq=0,less=0;const N=2000,sd=+st.desv||3.5,S={},P={};
   for(let i=0;i<N;i++){const e=gauss()*sd;
     const r=project(1,(f,v)=>f==='PSC'?e:f==='ERC'?-0.6*e+gauss()*1.5:gauss()*(0.5+0.045*v),0,ref);
+    ORDER.forEach(f=>{(S[f]=S[f]||[]).push(r.seats[f]||0);(P[f]=P[f]||[]).push(r.m[f]||0)});
     const p=r.seats.PSC||0;if(p>=13)maj++;else if(p===12)eq++;else less++}
-  return [maj/N,eq/N,less/N];
+  const q=(a,x)=>{const b=a.slice().sort((u,v)=>u-v);return b[Math.min(b.length-1,Math.floor(x*b.length))]};
+  const forks={};ORDER.forEach(f=>forks[f]={s:[q(S[f],.1),q(S[f],.9)],p:[q(P[f],.1),q(P[f],.9)]});
+  return {p:[maj/N,eq/N,less/N],forks};
+}
+const M23S={PSC:12,ERC:5,PP:3,VOX:3,COM:2};
+function forksHTML(r,fk){
+  const fams=ORDER.filter(f=>f!=='LOC'&&((r.m[f]||0)>=1||M23[f]>=1)).filter(f=>f!=='CS'||st.hyp.CS.on||true).sort((a,b)=>((r.m[b]||M23[b]||0)-(r.m[a]||M23[a]||0)));
+  const x=n=>((n+0.5)/15*100).toFixed(2)+'%',p1=n=>n.toFixed(0);
+  return fams.map(f=>{const k=fk[f],ref=M23S[f]||0,on=(r.m[f]||0)>0;
+    const band=on?`<i class="bd" style="left:${(k.s[0]/15*100).toFixed(2)}%;width:${((k.s[1]-k.s[0]+1)/15*100).toFixed(2)}%;background:${F[f][1]}"></i><i class="nd" style="left:${x(r.seats[f]||0)};background:${F[f][1]}"></i>`:'';
+    const mj=f==='PSC'?`<i class="mj" style="left:${(13/15*100).toFixed(2)}%" title="majoria"></i>`:'';
+    const rng=k.s[0]===k.s[1]?k.s[0]:`${k.s[0]}–${k.s[1]}`;
+    return `<div class="frow"><div class="nm"><span class="dot" style="background:${F[f][1]}"></span>${esc(F[f][0].split(' /')[0])}</div><div class="trk">${mj}${band}<i class="rf" style="left:${x(ref)}"></i></div><div class="tx">${on?`<b>${rng}</b> reg. · ${p1(k.p[0])}–${p1(k.p[1])}%`:'no es presenta'}<br><span style="color:var(--mut)">2023: ${ref} · ${M23[f]!=null?pc(M23[f]):'–'}</span></div></div>`}).join('');
 }
 // punts de vot (i vots) que li falten o sobren al PSC per al regidor 13
 function gap(sc,ref){
@@ -254,7 +283,13 @@ function render(){
   $('res').innerHTML=`<tr><th>Candidatura</th><th>% vàlids</th><th>Vots est.</th><th>Regidors</th><th>vs 2023</th></tr>`+
    fams.map(f=>{const d=(r.seats[f]||0)-({PSC:12,ERC:5,PP:3,VOX:3,COM:2}[f]||0);
     return `<tr><td><span class="dot" style="background:${F[f][1]}"></span>${F[f][0]}</td><td>${pc(r.m[f])}</td><td>${fmt(r.m[f]/100*r.mvalid)}</td><td><b>${r.seats[f]||0}</b></td><td class="${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${d||'='}</td></tr>`}).join('');
-  const [a,b,c]=sim(),[aR]=sim(true),gp=gap(1),gR=gap(1,true);
+  const S=sim(),[a,b,c]=S.p,[aR]=sim(true).p,gp=gap(1),gR=gap(1,true);
+  $('forks').innerHTML=forksHTML(all[1],S.forks);
+  const why=[];
+  if(!st.hyp.CS.on)why.push(`Cs no es presenta i el seu 3,4% es reparteix`);
+  if(+st.bias)why.push(`s'aplica la tendència històrica de l'ERC (${String(st.bias).replace('.',',')} punts del PSC a l'ERC, que és el que el model fallava el 2019 i el 2023)`);
+  if(+st.cand)why.push(`hi ha un efecte candidatura de ${String(st.cand).replace('.',',')} punts`);
+  $('why').innerHTML=`<b>Per què el normal no és el 2023:</b> ${why.length?why.join('; ')+'.':'amb aquestes hipòtesis, només canvia pel vot de generals introduït.'} El rombe marca on érem; la barra, on el model ens situa ara. Si poses la correcció a 0 i actives Cs, amb el 23J carregat surt exactament el ple de 2023.`;
   gauge(a,aR);$('idx').textContent=Math.round(a*100);
   const pts=x=>x.toFixed(1).replace('.',',');
   let t='';
