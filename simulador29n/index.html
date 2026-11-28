@@ -99,7 +99,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   </div>
   <div class="hk">
     <div class="tile"><span class="tl">Regidors PSC · escenari normal</span><b id="hk1">–</b><span class="ts" id="hk1s"></span><div class="seats" id="hkseats"></div></div>
-    <div class="tile"><span class="tl">Índex de majoria absoluta</span><b id="hk2">–</b><span class="ts">sobre 100</span><div class="meter"><i id="hk2b"></i><em style="left:50%"></em></div></div>
+    <div class="tile"><span class="tl">Probabilitat de majoria absoluta</span><b id="hk2">–</b><span class="ts">% de les simulacions</span><div class="meter"><i id="hk2b"></i><em style="left:50%"></em></div></div>
     <div class="tile"><span class="tl">Per al regidor 13 falten</span><b id="hk3">–</b><span class="ts" id="hk3s"></span></div>
   </div>
 </div></header>
@@ -116,9 +116,9 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
     <div class="axis"><div></div><div><span>0</span><span>5</span><span>10</span><span>14</span></div><div></div></div>
     <p id="why" class="flag" style="font-size:14px"></p>
   </div>
-  <div class="maj"><h3>Índex de majoria absoluta</h3>
+  <div class="maj"><h3>Probabilitat de majoria absoluta</h3>
     <div class="fig g"><svg id="gauge" role="img" aria-label="Índex de majoria absoluta"></svg></div>
-    <p style="margin:0;text-align:center"><span class="idx" id="idx">–</span><span style="color:var(--mut)"> / 100</span></p>
+    <p style="margin:0;text-align:center"><span class="idx" id="idx">–</span></p>
     <p id="majt" style="margin:8px 0 6px;text-align:center"></p>
     <div class="legend" style="justify-content:center"><span>● agulla: resultat introduït</span><span>○ anella: 23J 2023</span><span>gris lluny · vermell a tocar</span></div>
   </div>
@@ -140,15 +140,15 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
     <button class="btn" id="load23">Prova amb el 23J 2023</button>
     <button class="btn pri" id="clear">Buidar per al 29N</button>
   </div>
-  <p class="note">Les dades es guarden en aquest navegador. Amb el 23J 2023 carregat surt el ple de 2023 ajustat amb la correcció històrica (2,5 punts del PSC a l'ERC). Serveix per comprovar el càlcul; l'encert es mesura a la prova cap enrere.</p>
+  <p class="note">Les dades es guarden en aquest navegador. Amb el 23J 2023 carregat surt el ple de 2023 més les hipòtesis actives (efecte Olga, Cs fora). Serveix per comprovar el càlcul; l'encert es mesura a la prova cap enrere.</p>
   <details><summary>Hipòtesis ajustables</summary>
     <div class="meta" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div><label for="cand">Efecte candidatura PSC (punts)</label><input id="cand" type="number" step="0.5" value="0"></div>
+      <div><label for="cand">Efecte Olga, de l'ERC i Junts (punts)</label><input id="cand" type="number" step="0.5" value="2"></div>
       <div><label for="loc">Llistes locals (% vàlids)</label><input id="loc" type="number" step="0.1" value="4.9"></div>
       <div><label for="partic">Participació municipal / general</label><input id="partic" type="number" step="0.01" value="0.76"></div>
       <div><label for="desv">Marge d'error PSC (punts)</label><input id="desv" type="number" step="0.1" value="3.5"></div>
       <div><label for="podem">Podemos dins la llista d'ERC (punts)</label><input id="podem" type="number" step="0.5" value="3"></div>
-      <div><label for="bias">Correcció biaix PSC→ERC (punts)</label><input id="bias" type="number" step="0.1" value="2.5"></div>
+      <div><label for="bias">Correcció biaix PSC→ERC (punts)</label><input id="bias" type="number" step="0.1" value="0"></div>
     </div>
     <div class="scroll"><table class="btab" id="btab"></table></div>
     <p class="note">β = quina part del canvi a les generals respecte el 23J passa a les municipals. Ràtio = municipal / general, per a espais sense base municipal el 2023.</p>
@@ -218,8 +218,8 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 </table></div>
 <h4>Model</h4>
 <p><code>M<sub>p</sub> = M2023<sub>p</sub> + β<sub>p</sub> · (G<sub>p</sub> − G23J<sub>p</sub>)</code>. Per als espais sense llista municipal el 2023 (p. ex. Aliança Catalana): <code>M<sub>p</sub> = ràtio · G<sub>p</sub></code>. Després: llistes locals fixes (4,9%), normalització al 100% dels vàlids, correcció de biaix i repartiment D'Hondt de 25 regidors, amb barrera del 5% sobre vàlids (inclòs el blanc).</p>
-<p>β normal: PSC 0,10 · Comuns 0,90 · ERC 0,50 · PP 0,75 · Vox 0,90 · Junts 0,70. Fixats a partir dels pendents observats, arrodonits cap a la prudència.</p>
-<p><b>Correcció de biaix:</b> la prova cap enrere sobreestimava el PSC i subestimava l'ERC uns 3 punts, sempre en el mateix sentit (2019 i 2023). Es transfereixen 2,5 punts del PSC a l'ERC (per sota dels 3,1 observats, per no sobreajustar). L'error de la prova baixa de ±3,2 a ±0,7 punts.</p>
+<p>β normal: PSC 0,10 · Comuns 0,90 · ERC 0,25 · PP 0,75 · Vox 0,90 · Junts 0,70. Fixats a partir dels pendents observats, arrodonits cap a la prudència. ERC: el vot municipal va créixer el 2015–2019 (10,2 → 17,8%) i es va estancar el 2019–2023 (19,0%) mentre a les generals queia del 12,4 al 8,1%; és un vot local poc lligat a les generals.</p>
+<p><b>Hipòtesi de l'equip (efecte Olga):</b> +2 punts per al PSC presos de l'ERC i Junts, proporcionalment al seu pes: vot que l'ERC captava com a vot de canvi i catalanisme de centre que l'alcaldessa ha treballat. No surt de les dades històriques; és un paràmetre estratègic declarat i es pot posar a 0. Una versió anterior aplicava una correcció de 2,5 punts del PSC a l'ERC; s'ha retirat perquè interpretava com a creixement el que era resistència del vot municipal d'ERC.</p>
 <p><b>Podemos dins la llista d'ERC (29N):</b> el vot d'ERC a les generals inclou vot de Podemos, que a les municipals torna a l'espai comuns. Abans d'aplicar el model es resta de l'ERC i se suma als comuns (per defecte 3 punts; Podemos va fer el 5,3% al Prat i el 4,6% a Catalunya a les europees 2024, amb participació baixa).</p>
 <h4>Incertesa</h4>
 <p>Escenaris: normal ± 3,5 punts per al PSC, l'error màxim observat amb marge. Forquilles i índex: 2.000 simulacions Monte Carlo amb soroll gaussià (PSC σ = 3,5; ERC correlacionat −0,6 amb el PSC i σ = 1,5; resta σ = 0,5 + 0,045 × %). Forquilla = percentils 10–90.</p>
@@ -235,18 +235,18 @@ const ORDER=['CUP','COM','ERC','PSC','LOC','ALT','JUN','CS','PP','VOX','AC'];
 const M23={PSC:38.20,ERC:18.99,PP:10.66,VOX:9.91,COM:8.49,JUN:3.41,CS:3.39};
 const G23={PSC:43.16,COM:16.07,PP:15.70,VOX:10.17,ERC:8.13,JUN:2.81,CUP:0.74,ALT:2.31,AC:0,CS:0};
 const BL23=2.09;
-const DEF={PSC:{b:0.1,r:0.9,on:1},ERC:{b:0.5,r:1.5,on:1},COM:{b:0.9,r:0.6,on:1},PP:{b:0.75,r:0.65,on:1},VOX:{b:0.9,r:0.95,on:1},JUN:{b:0.7,r:1.1,on:1},AC:{b:0.9,r:0.9,on:1},CUP:{b:0.8,r:0.8,on:0},CS:{b:0.7,r:0.8,on:0},ALT:{b:0,r:0,on:0}};
+const DEF={PSC:{b:0.1,r:0.9,on:1},ERC:{b:0.25,r:1.5,on:1},COM:{b:0.9,r:0.6,on:1},PP:{b:0.75,r:0.65,on:1},VOX:{b:0.9,r:0.95,on:1},JUN:{b:0.7,r:1.1,on:1},AC:{b:0.9,r:0.9,on:1},CUP:{b:0.8,r:0.8,on:0},CS:{b:0.7,r:0.8,on:0},ALT:{b:0,r:0,on:0}};
 const R23=[['PSC','PSC',14381],['PP','PP',5230],['Vox','VOX',3390],['Sumar / Frente Amplio','COM',5354],['ERC','ERC',2709],['Junts','JUN',937],['Podemos','COM',0],['Aliança Catalana','AC',0],['CUP','CUP',246],['PACMA','ALT',416],['Altres','ALT',353]];
 const META23={cens:49596,blanc:304,nuls:240};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('ca-ES'), pc=n=>n.toFixed(1).replace('.',',')+'%';
 let st;
-function fresh(){return {v:2,podem:0,rows:R23.map(r=>r.slice()),meta:{...META23},hyp:JSON.parse(JSON.stringify(DEF)),cand:0,loc:4.9,partic:0.76,desv:3.5,bias:2.5,sc:1}}
+function fresh(){return {v:3,podem:0,rows:R23.map(r=>r.slice()),meta:{...META23},hyp:JSON.parse(JSON.stringify(DEF)),cand:2,loc:4.9,partic:0.76,desv:3.5,bias:0,sc:1}}
 try{st=JSON.parse(localStorage.getItem('vdc-pred'))}catch(e){}
 if(!st||!st.rows)st=fresh();
 if(st.podem===undefined)st.podem=(st.rows[0]&&+st.rows[0][2]===14381)?0:3;
-if(st.v!==2){const k=fresh();Object.assign(st,{v:2,hyp:k.hyp,desv:3.5,bias:2.5})}
+if(st.v!==3){const k=fresh();Object.assign(st,{v:3,hyp:k.hyp,desv:3.5,bias:0,cand:2})}
 const save=()=>{try{localStorage.setItem('vdc-pred',JSON.stringify(st))}catch(e){}};
 
 function genShares(rows,meta,ref){
@@ -279,7 +279,11 @@ function project(sc,noise,extra=0,ref){
   let s=Object.values(m).reduce((a,b)=>a+b,0);const k=(100-blank)/s;for(const f in m)m[f]*=k;
   const bias=Math.min(+st.bias||0,m.PSC||0);
   if(bias&&m.PSC){if(m.ERC)m.ERC+=bias;else{const o=Object.keys(m).filter(f=>f!=='PSC'),os=o.reduce((a,f)=>a+m[f],0);o.forEach(f=>m[f]+=bias*m[f]/os)}m.PSC-=bias}
-  const shift=(sc===0?-1:sc===2?1:0)*(+st.desv||0)+(+st.cand||0)+extra;
+  const cand=+st.cand||0;
+  if(cand&&m.PSC){const src=['ERC','JUN'].filter(f=>m[f]),ss=src.reduce((a,f)=>a+m[f],0),t=Math.min(cand,ss*0.5);
+    if(t>0){src.forEach(f=>m[f]-=t*m[f]/ss);m.PSC+=t}
+    if(cand-t>0||cand<0){const r=cand<0?cand:cand-t,o=Object.keys(m).filter(f=>f!=='PSC'),os=o.reduce((a,f)=>a+m[f],0);o.forEach(f=>m[f]-=r*m[f]/os);m.PSC+=r}}
+  const shift=(sc===0?-1:sc===2?1:0)*(+st.desv||0)+extra;
   if(shift&&m.PSC){const others=Object.keys(m).filter(f=>f!=='PSC'),os=others.reduce((a,f)=>a+m[f],0);
     const sh2=Math.max(-m.PSC,Math.min(shift,os));m.PSC+=sh2;others.forEach(f=>m[f]-=sh2*m[f]/os)}
   const pr=sc===0?st.partic-0.02:sc===2?st.partic+0.02:+st.partic;
@@ -352,11 +356,11 @@ function render(){
   $('forks').innerHTML=forksHTML(all[1],S.forks);
   const why=[];
   if(!st.hyp.CS.on)why.push(`Cs no es presenta i el seu 3,4% es reparteix`);
-  if(+st.bias)why.push(`s'aplica la tendència històrica de l'ERC (${String(st.bias).replace('.',',')} punts del PSC a l'ERC, que és el que el model fallava el 2019 i el 2023)`);
+  if(+st.bias)why.push(`s'aplica una correcció manual a favor de l'ERC (${String(st.bias).replace('.',',')} punts del PSC a l'ERC, que és el que el model fallava el 2019 i el 2023)`);
   if(+st.podem)why.push(`es treuen ${String(st.podem).replace('.',',')} punts de l'ERC i es passen als comuns perquè Podemos va dins la llista d'ERC`);
-  if(+st.cand)why.push(`hi ha un efecte candidatura de ${String(st.cand).replace('.',',')} punts`);
-  $('why').innerHTML=`<b>Per què el normal no és el 2023:</b> ${why.length?why.join('; ')+'.':'amb aquestes hipòtesis, només canvia pel vot de generals introduït.'} El rombe marca on érem; la barra, on el model ens situa ara. Si poses la correcció a 0 i actives Cs, amb el 23J carregat surt exactament el ple de 2023.`;
-  gauge(a,aR);$('idx').textContent=Math.round(a*100);
+  if(+st.cand)why.push(`hipòtesi de l'equip: l'efecte Olga suma ${String(st.cand).replace('.',',')} punts al PSC, presos de l'ERC i Junts (vot de canvi i catalanisme de centre)`);
+  $('why').innerHTML=`<b>Per què el normal no és el 2023:</b> ${why.length?why.join('; ')+'.':'amb aquestes hipòtesis, només canvia pel vot de generals introduït.'} El rombe marca on érem; la barra, on el model ens situa ara. Si poses l'efecte Olga a 0 i actives Cs, amb el 23J carregat surt exactament el ple de 2023.`;
+  gauge(a,aR);$('idx').textContent=Math.round(a*100)+'%';
   const pts=x=>x.toFixed(1).replace('.',',');
   let t='';
   if(gp)t=gp.pts>0?`Al PSC li falten <b>${pts(gp.pts)} punts</b> (≈${fmt(gp.votes)} vots) per al regidor 13.`:`El PSC té <b>${pts(-gp.pts)} punts</b> de coixí sobre la majoria.`;
@@ -365,7 +369,7 @@ function render(){
   // capçalera
   const pN=all[1].seats.PSC||0;$('hk1').textContent=pN;$('hk1s').textContent=`${pc(all[1].m.PSC||0)} · 2023: 12`;
   $('hkseats').innerHTML=Array.from({length:25},(_,i)=>`<i class="${i<pN?'on':''}${i===12?' mj':''}"></i>`).join('');
-  $('hk2').textContent=Math.round(a*100);$('hk2b').style.width=Math.round(a*100)+'%';
+  $('hk2').textContent=Math.round(a*100)+'%';$('hk2b').style.width=Math.round(a*100)+'%';
   if(gp){$('hk3').textContent=gp.pts>0?fmt(gp.votes):'0';$('hk3s').textContent=gp.pts>0?`vots municipals · ${pts(gp.pts)} punts`:`majoria amb ${pts(-gp.pts)} punts de coixí`}
   // bossa de vot
   const gPSC=st.rows.filter(x=>x[1]==='PSC').reduce((q,x)=>q+(+x[2]||0),0),mPSC=(all[1].m.PSC||0)/100*all[1].mvalid,need=gp&&gp.pts>0?mPSC+gp.votes:mPSC,mx=Math.max(gPSC,need,1);
@@ -379,7 +383,7 @@ function render(){
   $('blocs').innerHTML=B.map(([l,fs,c])=>{const n=sm(sh,fs),o=sm(s23,fs),d=n-o;return `<div class="vb"><span><span class="dot" style="background:${c}"></span>${l}</span><div class="t"><i style="width:${Math.min(100,n*2).toFixed(1)}%;background:${c}"></i></div><b class="${d>0.05?'pos':d<-0.05?'neg':''}">${d>0?'+':''}${pts(d)}</b></div>`}).join('');
   const dr=sm(sh,['PP','VOX','AC'])-sm(s23,['PP','VOX','AC']);
   $('blocst').innerHTML=Math.abs(dr)<0.05?'Sense canvis respecte del 23J.':`La dreta ${dr>0?'puja':'baixa'} <b>${pts(Math.abs(dr))} punts</b>. A les municipals el PP en reté dos terços i Vox gairebé tot: ${dr>0?`compta amb uns ${pts(dr*0.8)} punts més de dreta al ple`:`són uns ${pts(-dr*0.8)} punts menys de dreta al ple`}.`;
-  $('note').textContent=`Índex = probabilitat de majoria absoluta a l'escenari normal, amb 2.000 simulacions i l'error històric (PSC ±${String(st.desv).replace('.',',')} punts). 12 regidors: ${Math.round(b*100)}% · 11 o menys: ${Math.round(c*100)}%. Participació municipal estimada: ${fmt(r.mvalid)} vots vàlids. La barrera del 5% compta el vot en blanc.`;
+  $('note').textContent=`Probabilitat = % de simulacions amb majoria absoluta a l'escenari normal, amb 2.000 simulacions i l'error històric (PSC ±${String(st.desv).replace('.',',')} punts). 12 regidors: ${Math.round(b*100)}% · 11 o menys: ${Math.round(c*100)}%. Participació municipal estimada: ${fmt(r.mvalid)} vots vàlids. La barrera del 5% compta el vot en blanc.`;
   $('rows').innerHTML=st.rows.map((x,i)=>`<div class="inrow"><input aria-label="Nom" data-i="${i}" data-k="0" value="${esc(x[0])}"><select aria-label="Espai" data-i="${i}" data-k="1">${Object.keys(F).filter(f=>f!=='LOC').map(f=>`<option value="${f}"${x[1]===f?' selected':''}>${esc(F[f][0])}</option>`).join('')}</select><input aria-label="Vots" type="number" inputmode="numeric" data-i="${i}" data-k="2" value="${esc(x[2])}"><button aria-label="Treure" data-del="${i}">×</button></div>`).join('');
   ['cens','blanc','nuls'].forEach(k=>$(k).value=st.meta[k]);
   ['cand','loc','partic','desv','bias','podem'].forEach(k=>$(k).value=st[k]);
@@ -393,7 +397,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='add'){st.rows.push(['Nova candidatura','ALT',0]);refresh()}
   else if(t.id==='load23'){st.rows=R23.map(r=>r.slice());st.meta={...META23};st.podem=0;refresh()}
   else if(t.id==='clear'){st.rows=R23.map(r=>[r[0]==='ERC'?'ERC + Podem':r[0],r[1],0]).filter(r=>r[0]!=='Podemos');st.meta={cens:'',blanc:0,nuls:0};st.podem=3;refresh()}
-  else if(t.id==='reset'){const k=fresh();Object.assign(st,{hyp:k.hyp,cand:0,loc:4.9,partic:0.76,desv:3.5,bias:2.5});refresh()}
+  else if(t.id==='reset'){const k=fresh();Object.assign(st,{hyp:k.hyp,cand:2,loc:4.9,partic:0.76,desv:3.5,bias:0});refresh()}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
