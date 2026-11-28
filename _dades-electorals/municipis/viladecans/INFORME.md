@@ -7,18 +7,14 @@ Generat automàticament per Think O'Clock. Dades oficials agregades; no permeten
 
 | Convocatòria | Cens | Particip. | Vàlids | 1a força | 2a força | Seccions |
 |---|---:|---:|---:|---|---|---:|
-| Referèndum Reforma Política 1976 | 21028 | 76,1% | 15956 | – | – | 0 |
 | Eleccions al Congrés 1977 | 23116 | 80,1% | 18362 | PSC 39,9% | PSUC 29,9% | 20 |
-| Referèndum Constitucional 1978 | 23519 | 74,8% | 17341 | – | – | 0 |
 | Eleccions al Congrés 1979 | 24597 | 74,4% | 17923 | PSC 40,3% | PSUC 27,0% | 19 |
 | Eleccions municipals 1979 | 24636 | 67,0% | 16419 | PSUC 38,8% | PSC 31,8% | 0 |
-| Referèndum Estatut Catalunya 1979 | 25745 | 60,1% | 15400 | – | – | 0 |
 | Eleccions al Parlament de Catalunya 1980 | 26772 | 59,4% | 15824 | PSUC 32,8% | PSC 28,4% | 20 |
 | Eleccions al Congrés 1982 | 26173 | 80,6% | 20865 | PSC 67,6% | AP-PDP-UL 8,7% | 18 |
 | Eleccions municipals 1983 | 29406 | 63,2% | 18322 | PSC 52,8% | CiU 16,8% | 0 |
 | Eleccions al Parlament de Catalunya 1984 | 30140 | 56,1% | 16660 | PSC 50,2% | CiU 25,4% | 20 |
 | Eleccions al Congrés 1986 | 31151 | 67,6% | 20880 | PSC 61,5% | CiU 14,4% | 20 |
-| Referèndum sobre l'OTAN 1986 | 31709 | 63,2% | 19985 | – | – | 20 |
 | Eleccions al Parlament Europeu 1987 | 30940 | 62,1% | 19078 | PSC 51,4% | CiU 13,8% | 24 |
 | Eleccions municipals 1987 | 30940 | 62,1% | 19083 | PSC 50,7% | IC 16,7% | 24 |
 | Eleccions al Parlament de Catalunya 1988 | 31911 | 49,9% | 15865 | PSC 48,8% | CiU 25,3% | 24 |
@@ -39,9 +35,7 @@ Generat automàticament per Think O'Clock. Dades oficials agregades; no permeten
 | Eleccions municipals 2003 | 46552 | 53,7% | 24930 | PSC-PM 45,1% | CiU 18,5% | 43 |
 | Eleccions al Parlament Europeu 2004 | 46756 | 34,1% | 15916 | PSC 59,6% | PP 18,5% | 43 |
 | Eleccions al Congrés 2004 | 46461 | 75,4% | 34923 | PSC 55,5% | PP 16,4% | 43 |
-| Referèndum sobre la Constitució Europea | 46878 | 36,9% | 17112 | – | – | 43 |
 | Eleccions al Parlament de Catalunya 2006 | 46886 | 47,7% | 22250 | PSC-CpC 40,1% | CiU 21,2% | 44 |
-| Referèndum Estatut Autonomia Catalunya | 46856 | 41,4% | 19258 | – | – | 44 |
 | Eleccions municipals 2007 | 46968 | 44,2% | 20678 | PSC-PM 44,2% | CiU 15,8% | 44 |
 | Eleccions al Congrés 2008 | 46625 | 70,2% | 32575 | PSC 58,1% | PP 18,7% | 44 |
 | Eleccions al Parlament Europeu 2009 | 46657 | 35,3% | 16395 | PSC 51,9% | PP 20,3% | 44 |
@@ -82,14 +76,8 @@ Generat automàticament per Think O'Clock. Dades oficials agregades; no permeten
 
 ## Comprovacions de coherència
 
-- Referèndum Reforma Política 1976: La suma de candidatures + blancs (852) no coincideix amb els vàlids (15956).
-- Referèndum Constitucional 1978: La suma de candidatures + blancs (504) no coincideix amb els vàlids (17341).
 - Eleccions al Congrés 1979: la suma per seccions (17243) difereix del total municipal (17869).
-- Referèndum Estatut Catalunya 1979: La suma de candidatures + blancs (611) no coincideix amb els vàlids (15400).
-- Referèndum sobre l'OTAN 1986: La suma de candidatures + blancs (522) no coincideix amb els vàlids (19985).
 - Eleccions municipals 1999: la suma per seccions (20702) difereix del total municipal (20657).
-- Referèndum sobre la Constitució Europea: La suma de candidatures + blancs (1069) no coincideix amb els vàlids (17112).
-- Referèndum Estatut Autonomia Catalunya: La suma de candidatures + blancs (899) no coincideix amb els vàlids (19258).
 - Eleccions al Congrés 2015: La suma de candidatures + blancs (35808) no coincideix amb els vàlids (35788).
 
 ## Sigles per elecció (per definir equivalències entre espais polítics)

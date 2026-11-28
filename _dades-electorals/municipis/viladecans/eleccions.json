@@ -4,21 +4,6 @@
  "font": "https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr i https://analisi.transparenciacatalunya.cat/d/irrv-2mfc",
  "eleccions": [
   {
-   "id": "R19761",
-   "nom": "Referèndum Reforma Política 1976",
-   "tipus": "Referèndum",
-   "any": 1976,
-   "candidatures": [],
-   "cens": 21028,
-   "votants": 16010,
-   "nuls": 54,
-   "blancs": 852,
-   "valids": 15956,
-   "escons_total": 0,
-   "avis": "La suma de candidatures + blancs (852) no coincideix amb els vàlids (15956).",
-   "seccions": 0
-  },
-  {
    "id": "G19771",
    "nom": "Eleccions al Congrés 1977",
    "tipus": "Congrés",
@@ -158,21 +143,6 @@
    "valids": 18362,
    "escons_total": null,
    "seccions": 20
-  },
-  {
-   "id": "R19781",
-   "nom": "Referèndum Constitucional 1978",
-   "tipus": "Referèndum",
-   "any": 1978,
-   "candidatures": [],
-   "cens": 23519,
-   "votants": 17594,
-   "nuls": 253,
-   "blancs": 504,
-   "valids": 17341,
-   "escons_total": 0,
-   "avis": "La suma de candidatures + blancs (504) no coincideix amb els vàlids (17341).",
-   "seccions": 0
   },
   {
    "id": "G19791",
@@ -441,21 +411,6 @@
    "valids": 16419,
    "escons_total": 21,
    "escons_assignats": 21,
-   "seccions": 0
-  },
-  {
-   "id": "R19791",
-   "nom": "Referèndum Estatut Catalunya 1979",
-   "tipus": "Referèndum",
-   "any": 1979,
-   "candidatures": [],
-   "cens": 25745,
-   "votants": 15460,
-   "nuls": 60,
-   "blancs": 611,
-   "valids": 15400,
-   "escons_total": 0,
-   "avis": "La suma de candidatures + blancs (611) no coincideix amb els vàlids (15400).",
    "seccions": 0
   },
   {
@@ -1085,21 +1040,6 @@
    "blancs": 90,
    "valids": 20880,
    "escons_total": null,
-   "seccions": 20
-  },
-  {
-   "id": "R19861",
-   "nom": "Referèndum sobre l'OTAN 1986",
-   "tipus": "Referèndum",
-   "any": 1986,
-   "candidatures": [],
-   "cens": 31709,
-   "votants": 20052,
-   "nuls": 67,
-   "blancs": 522,
-   "valids": 19985,
-   "escons_total": 0,
-   "avis": "La suma de candidatures + blancs (522) no coincideix amb els vàlids (19985).",
    "seccions": 20
   },
   {
@@ -4117,21 +4057,6 @@
    "seccions": 43
   },
   {
-   "id": "R20051",
-   "nom": "Referèndum sobre la Constitució Europea",
-   "tipus": "Referèndum",
-   "any": 2005,
-   "candidatures": [],
-   "cens": 46878,
-   "votants": 17318,
-   "nuls": 206,
-   "blancs": 1069,
-   "valids": 17112,
-   "escons_total": 0,
-   "avis": "La suma de candidatures + blancs (1069) no coincideix amb els vàlids (17112).",
-   "seccions": 43
-  },
-  {
    "id": "A20061",
    "nom": "Eleccions al Parlament de Catalunya 2006",
    "tipus": "Parlament de Catalunya",
@@ -4270,21 +4195,6 @@
    "blancs": 436,
    "valids": 22250,
    "escons_total": null,
-   "seccions": 44
-  },
-  {
-   "id": "R20061",
-   "nom": "Referèndum Estatut Autonomia Catalunya",
-   "tipus": "Referèndum",
-   "any": 2006,
-   "candidatures": [],
-   "cens": 46856,
-   "votants": 19396,
-   "nuls": 138,
-   "blancs": 899,
-   "valids": 19258,
-   "escons_total": 0,
-   "avis": "La suma de candidatures + blancs (899) no coincideix amb els vàlids (19258).",
    "seccions": 44
   },
   {
