@@ -22,6 +22,10 @@ jobs:
           else
             for f in _dades-electorals/peticions/*.txt; do python _dades-electorals/scripts/collect.py "$(head -n1 "$f")" || echo "ERROR $f"; done
           fi
+      - name: Geometries de les seccions censals
+        run: |
+          pip install --quiet pyshp pyproj
+          for d in _dades-electorals/municipis/*/; do [ -f "$d/seccions.json" ] && (python _dades-electorals/scripts/geometries.py "$(basename "$d")" || echo "ERROR geometries $d"); done
       - name: Desar resultats
         run: |
           git config user.name "dades-electorals-bot"; git config user.email "actions@users.noreply.github.com"
