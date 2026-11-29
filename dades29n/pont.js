@@ -62,10 +62,10 @@
     });
   }
   function toInput(d) {
-    var st = d.estat === 'definitiu' ? 'definitive' : 'provisional';
+    var st = d.origen === 'cap' ? 'empty' : d.estat === 'definitiu' ? 'definitive' : 'provisional';
     return {
       census: d.cens || undefined, blank: d.blancs || 0, null: d.nuls || 0, scrutinized: d.escrutat, status: st,
-      updatedAt: d.actualitzat, source: '29N · ' + (d.origen === 'manual' ? 'MANUAL (panell global)' : 'AUTOMÀTIC (Ministeri de l\'Interior)') + ' · v' + d.versio,
+      updatedAt: d.actualitzat, source: d.origen === 'cap' ? '29N · reiniciat' : '29N · ' + (d.origen === 'manual' ? 'MANUAL (panell global)' : 'AUTOMÀTIC (Ministeri de l\'Interior)') + ' · v' + d.versio,
       candidates: (d.candidatures || []).map(function (c, i) { return { id: 'p29n' + d.versio + '_' + i, name: c.nom, family: c.familia, votes: Math.max(0, Math.round(+c.vots || 0)) }; })
     };
   }
@@ -85,7 +85,7 @@
     var input = toInput(d);
     if (!s || s.v !== 1) s = { v: 1, rev: 0, params: { families: {}, hypotheses: {} }, log: [], theme: 'auto' };
     s.rev = (s.rev || 0) + 1; s.input = input; s.present = false;
-    s.log = [{ at: new Date().toISOString(), status: input.status, scrutinized: input.scrutinized, input: input, note: 'Dades centrals ' + (d.origen === 'manual' ? 'MANUALS' : 'AUTOMÀTIQUES') + ' · ' + pct(d.escrutat || 0) + ' · v' + d.versio }].concat(s.log || []).slice(0, 40);
+    s.log = [{ at: new Date().toISOString(), status: input.status, scrutinized: input.scrutinized, input: input, note: d.origen === 'cap' ? 'Dades centrals reiniciades (sense dades)' : 'Dades centrals ' + (d.origen === 'manual' ? 'MANUALS' : 'AUTOMÀTIQUES') + ' · ' + pct(d.escrutat || 0) + ' · v' + d.versio }].concat(s.log || []).slice(0, 40);
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { return false; }
     mem.v = idOf(d); mem.fp = fp(input); mem.pendent = false; save();
     location.reload(); return true;
@@ -93,7 +93,7 @@
   function tick(force) {
     read().then(function (d) {
       err = ''; cur = d;
-      if (!d.versio || d.origen === 'cap') { render(); return; }
+      if (!d.versio) { render(); return; }   /* versio > 0 amb origen 'cap' = reinici: el simulador torna a la plantilla buida */
       if (force) { mem.pausa = false; mem.fp = ''; mem.v = -1; }
       if (!mem.pausa) apply(d, force);
       render();
