@@ -46,13 +46,17 @@ const n = (x) => (x == null ? 0 : typeof x === 'number' ? x : typeof x === 'obje
 const HDR = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', Accept: 'application/json, text/plain, */*', 'Accept-Language': 'es-ES,es;q=0.9', 'Cache-Control': 'no-cache' };
 async function mir(pathname) {
   let last;
-  for (const b of BASES) {
+  // es proven les dues adreces del Ministeri, primer tal qual i després amb un paràmetre anti-memòria cau;
+  // una resposta buida o mig tallada (passa en moments de càrrega) compta com a error i es prova la següent
+  for (const b of BASES) for (const bust of [false, true]) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
     try {
-      const r = await fetch(b + pathname, { headers: { ...HDR, Referer: b }, signal: ctl.signal });
+      const u = b + pathname + (bust ? `?t=${Date.now()}` : '');
+      const r = await fetch(u, { headers: { ...HDR, Referer: b }, signal: ctl.signal });
       const txt = await r.text();
       if (!r.ok) { last = new Error(`HTTP ${r.status}${/cloudfront|Request blocked/i.test(txt) ? ' (bloqueig)' : ''}`); continue; }
-      return JSON.parse(txt);
+      if (!txt.trim()) { last = new Error(`resposta buida del Ministeri (HTTP ${r.status})`); continue; }
+      try { return JSON.parse(txt); } catch { last = new Error(`resposta incompleta del Ministeri (${txt.length} bytes)`); continue; }
     } catch (e) { last = e.name === 'AbortError' ? new Error('temps esgotat') : e; } finally { clearTimeout(t); }
   }
   throw last;
