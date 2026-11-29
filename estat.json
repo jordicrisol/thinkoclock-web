@@ -4,10 +4,10 @@
  "finsA": "2026-11-30T00:15:00.000Z",
  "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46297541146",
  "engegat": "2026-11-29T18:51:33.789Z",
- "ultimaLectura": "2026-11-29T19:57:35.738Z",
+ "ultimaLectura": "2026-11-29T19:59:35.747Z",
  "perMunicipi": {
   "badalona": {
-   "lectura": "2026-11-29T19:57:35.738Z",
+   "lectura": "2026-11-29T19:59:35.747Z",
    "ok": false,
    "error": "Unexpected end of JSON input",
    "escrutatMinisteri": 0,
@@ -16,7 +16,7 @@
    "motiu": "el Ministeri encara no ha publicat vots"
   },
   "roses": {
-   "lectura": "2026-11-29T19:57:35.738Z",
+   "lectura": "2026-11-29T19:59:35.747Z",
    "ok": false,
    "error": "Unexpected end of JSON input",
    "escrutatMinisteri": 0,
@@ -25,7 +25,7 @@
    "motiu": "el Ministeri encara no ha publicat vots"
   },
   "manresa": {
-   "lectura": "2026-11-29T19:57:35.738Z",
+   "lectura": "2026-11-29T19:59:35.747Z",
    "ok": false,
    "error": "Unexpected end of JSON input",
    "escrutatMinisteri": 0,
@@ -34,7 +34,7 @@
    "motiu": "el Ministeri encara no ha publicat vots"
   },
   "viladecans": {
-   "lectura": "2026-11-29T19:57:35.738Z",
+   "lectura": "2026-11-29T19:59:35.747Z",
    "ok": false,
    "error": "Unexpected end of JSON input",
    "escrutatMinisteri": 0,
@@ -43,7 +43,7 @@
    "motiu": "el Ministeri encara no ha publicat vots"
   },
   "granollers": {
-   "lectura": "2026-11-29T19:57:35.738Z",
+   "lectura": "2026-11-29T19:59:35.747Z",
    "ok": false,
    "error": "Unexpected end of JSON input",
    "escrutatMinisteri": 0,
@@ -54,6 +54,31 @@
  },
  "errors": [
   {
+   "at": "2026-11-29T19:59:35.747Z",
+   "municipi": "granollers",
+   "error": "Unexpected end of JSON input"
+  },
+  {
+   "at": "2026-11-29T19:59:35.747Z",
+   "municipi": "viladecans",
+   "error": "Unexpected end of JSON input"
+  },
+  {
+   "at": "2026-11-29T19:59:35.747Z",
+   "municipi": "manresa",
+   "error": "Unexpected end of JSON input"
+  },
+  {
+   "at": "2026-11-29T19:59:35.747Z",
+   "municipi": "roses",
+   "error": "Unexpected end of JSON input"
+  },
+  {
+   "at": "2026-11-29T19:59:35.747Z",
+   "municipi": "badalona",
+   "error": "Unexpected end of JSON input"
+  },
+  {
    "at": "2026-11-29T19:57:35.738Z",
    "municipi": "granollers",
    "error": "Unexpected end of JSON input"
@@ -100,34 +125,9 @@
   },
   {
    "at": "2026-11-29T19:39:35.669Z",
-   "municipi": "badalona",
-   "error": "Unexpected end of JSON input"
-  },
-  {
-   "at": "2026-11-29T19:37:35.656Z",
-   "municipi": "granollers",
-   "error": "Unexpected end of JSON input"
-  },
-  {
-   "at": "2026-11-29T19:37:35.656Z",
-   "municipi": "viladecans",
-   "error": "Unexpected end of JSON input"
-  },
-  {
-   "at": "2026-11-29T19:37:35.656Z",
-   "municipi": "manresa",
-   "error": "Unexpected end of JSON input"
-  },
-  {
-   "at": "2026-11-29T19:37:35.656Z",
-   "municipi": "roses",
-   "error": "Unexpected end of JSON input"
-  },
-  {
-   "at": "2026-11-29T19:37:35.656Z",
    "municipi": "badalona",
    "error": "Unexpected end of JSON input"
   }
  ],
- "properaLectura": "2026-11-29T19:59:35.738Z"
+ "properaLectura": "2026-11-29T20:01:35.747Z"
 }
