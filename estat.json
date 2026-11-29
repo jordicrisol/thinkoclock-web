@@ -4,59 +4,59 @@
  "finsA": "2026-11-30T00:15:00.000Z",
  "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46307448192",
  "engegat": "2026-11-29T20:36:46.119Z",
- "ultimaLectura": "2026-11-29T21:00:48.016Z",
+ "ultimaLectura": "2026-11-29T21:02:48.023Z",
  "perMunicipi": {
   "badalona": {
-   "lectura": "2026-11-29T21:00:48.016Z",
+   "lectura": "2026-11-29T21:02:48.023Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 68.35,
-   "envio": 39,
-   "aplicat": false,
-   "motiu": "sense canvis",
-   "desat": "2026-11-29T20:58:48.013Z"
+   "escrutatMinisteri": 72.26,
+   "envio": 40,
+   "aplicat": true,
+   "motiu": "desat",
+   "desat": "2026-11-29T21:02:48.023Z"
   },
   "roses": {
-   "lectura": "2026-11-29T21:00:48.016Z",
+   "lectura": "2026-11-29T21:02:48.023Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 42.1,
-   "envio": 39,
-   "aplicat": false,
-   "motiu": "sense canvis",
-   "desat": "2026-11-29T20:58:48.013Z"
+   "escrutatMinisteri": 47.36,
+   "envio": 40,
+   "aplicat": true,
+   "motiu": "desat",
+   "desat": "2026-11-29T21:02:48.023Z"
   },
   "manresa": {
-   "lectura": "2026-11-29T21:00:48.016Z",
+   "lectura": "2026-11-29T21:02:48.023Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 67.07,
-   "envio": 39,
-   "aplicat": false,
-   "motiu": "sense canvis",
-   "desat": "2026-11-29T20:58:48.013Z"
+   "escrutatMinisteri": 73.17,
+   "envio": 40,
+   "aplicat": true,
+   "motiu": "desat",
+   "desat": "2026-11-29T21:02:48.023Z"
   },
   "viladecans": {
-   "lectura": "2026-11-29T21:00:48.016Z",
+   "lectura": "2026-11-29T21:02:48.023Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 43.02,
-   "envio": 39,
-   "aplicat": false,
-   "motiu": "sense canvis",
-   "desat": "2026-11-29T20:58:48.013Z"
+   "escrutatMinisteri": 47.67,
+   "envio": 40,
+   "aplicat": true,
+   "motiu": "desat",
+   "desat": "2026-11-29T21:02:48.023Z"
   },
   "granollers": {
-   "lectura": "2026-11-29T21:00:48.016Z",
+   "lectura": "2026-11-29T21:02:48.023Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 51.42,
-   "envio": 38,
-   "aplicat": false,
-   "motiu": "sense canvis",
-   "desat": "2026-11-29T20:56:48.011Z"
+   "escrutatMinisteri": 55.71,
+   "envio": 40,
+   "aplicat": true,
+   "motiu": "desat",
+   "desat": "2026-11-29T21:02:48.023Z"
   }
  },
  "errors": [],
- "properaLectura": "2026-11-29T21:02:48.016Z"
+ "properaLectura": "2026-11-29T21:04:48.022Z"
 }
