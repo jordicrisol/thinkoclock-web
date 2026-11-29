@@ -4,20 +4,20 @@
  "finsA": "2026-11-30T00:15:00.000Z",
  "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46307448192",
  "engegat": "2026-11-29T20:36:46.119Z",
- "ultimaLectura": "2026-11-29T20:44:47.990Z",
+ "ultimaLectura": "2026-11-29T20:46:47.991Z",
  "perMunicipi": {
   "badalona": {
-   "lectura": "2026-11-29T20:44:47.990Z",
+   "lectura": "2026-11-29T20:46:47.991Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 45.31,
-   "envio": 34,
+   "escrutatMinisteri": 50.39,
+   "envio": 35,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:44:47.990Z"
+   "desat": "2026-11-29T20:46:47.991Z"
   },
   "roses": {
-   "lectura": "2026-11-29T20:44:47.990Z",
+   "lectura": "2026-11-29T20:46:47.991Z",
    "ok": true,
    "error": null,
    "escrutatMinisteri": 31.57,
@@ -27,36 +27,36 @@
    "desat": "2026-11-29T20:36:47.946Z"
   },
   "manresa": {
-   "lectura": "2026-11-29T20:44:47.990Z",
+   "lectura": "2026-11-29T20:46:47.991Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 46.34,
-   "envio": 34,
+   "escrutatMinisteri": 48.78,
+   "envio": 35,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:44:47.990Z"
+   "desat": "2026-11-29T20:46:47.991Z"
   },
   "viladecans": {
-   "lectura": "2026-11-29T20:44:47.990Z",
+   "lectura": "2026-11-29T20:46:47.991Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 26.74,
-   "envio": 34,
+   "escrutatMinisteri": 30.23,
+   "envio": 35,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:44:47.990Z"
+   "desat": "2026-11-29T20:46:47.991Z"
   },
   "granollers": {
-   "lectura": "2026-11-29T20:44:47.990Z",
+   "lectura": "2026-11-29T20:46:47.991Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 34.28,
-   "envio": 34,
+   "escrutatMinisteri": 38.57,
+   "envio": 35,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:44:47.990Z"
+   "desat": "2026-11-29T20:46:47.991Z"
   }
  },
  "errors": [],
- "properaLectura": "2026-11-29T20:46:47.990Z"
+ "properaLectura": "2026-11-29T20:48:47.991Z"
 }
