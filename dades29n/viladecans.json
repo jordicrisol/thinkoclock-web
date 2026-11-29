@@ -3,49 +3,52 @@
  "slug": "viladecans",
  "codiINE": "08301",
  "eleccio": "G2026-29N",
- "origen": "cap",
- "actualitzat": null,
- "versio": 0,
- "escrutat": 0,
- "cens": null,
- "votants": 0,
- "nuls": 0,
- "blancs": 0,
+ "mode": "auto",
+ "origen": "automatic",
+ "actualitzat": "2026-11-29T20:07:43.960Z",
+ "versio": 1,
+ "escrutat": 1.16,
+ "cens": 52081,
+ "censEscrutat": 494,
+ "participacio": 77.32,
+ "votants": 382,
+ "nuls": 4,
+ "blancs": 9,
  "candidatures": [
   {
    "nom": "PSC",
    "familia": "PSC",
-   "vots": 0
+   "vots": 145
   },
   {
    "nom": "PP",
    "familia": "PP",
-   "vots": 0
+   "vots": 55
   },
   {
    "nom": "Vox",
    "familia": "VOX",
-   "vots": 0
+   "vots": 58
   },
   {
    "nom": "Sumar / Frente Amplio",
    "familia": "COM",
-   "vots": 0
+   "vots": 26
   },
   {
    "nom": "ERC + Podem",
    "familia": "ERC",
-   "vots": 0
+   "vots": 56
   },
   {
    "nom": "Junts",
    "familia": "JUN",
-   "vots": 0
+   "vots": 10
   },
   {
    "nom": "Alhora",
    "familia": "ALT",
-   "vots": 0
+   "vots": 1
   },
   {
    "nom": "PACMA",
@@ -55,7 +58,83 @@
   {
    "nom": "Altres",
    "familia": "ALT",
-   "vots": 0
+   "vots": 18
   }
- ]
+ ],
+ "estat": "provisional",
+ "ministeri": {
+  "envio": 22,
+  "data": "2026-11-29T20:06:39.014+00:00",
+  "meses": 86,
+  "mesesEscrutades": 1,
+  "quadra": true,
+  "detall": [
+   {
+    "codi": "41",
+    "sigles": "PSC",
+    "vots": 145,
+    "fila": "PSC"
+   },
+   {
+    "codi": "6",
+    "sigles": "VOX",
+    "vots": 58,
+    "fila": "Vox"
+   },
+   {
+    "codi": "43",
+    "sigles": "ERC",
+    "vots": 56,
+    "fila": "ERC + Podem"
+   },
+   {
+    "codi": "46",
+    "sigles": "PP",
+    "vots": 55,
+    "fila": "PP"
+   },
+   {
+    "codi": "45",
+    "sigles": "COMUNS-FRONT AMPLI",
+    "vots": 26,
+    "fila": "Sumar / Frente Amplio"
+   },
+   {
+    "codi": "42",
+    "sigles": "JxCat",
+    "vots": 10,
+    "fila": "Junts"
+   },
+   {
+    "codi": "3",
+    "sigles": "SALF",
+    "vots": 10,
+    "fila": "Altres"
+   },
+   {
+    "codi": "47",
+    "sigles": "D21",
+    "vots": 4,
+    "fila": "Altres"
+   },
+   {
+    "codi": "2",
+    "sigles": "FO",
+    "vots": 2,
+    "fila": "Altres"
+   },
+   {
+    "codi": "44",
+    "sigles": "PCTC",
+    "vots": 2,
+    "fila": "Altres"
+   },
+   {
+    "codi": "48",
+    "sigles": "ALHORA",
+    "vots": 1,
+    "fila": "Alhora"
+   }
+  ]
+ }
 }
