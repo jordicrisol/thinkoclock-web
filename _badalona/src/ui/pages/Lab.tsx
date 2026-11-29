@@ -120,7 +120,8 @@ function Sensitivity() {
 const HYP: { k: keyof Hypotheses; label: string; origin: string; step: number; unit: string }[] = [
   { k: 'candidateEffect', label: 'Efecte Montornès (punts a ERC, presos de PSC, Comuns i Guanyem)', origin: "Decisió de l'equip (29/11/2026): 0, sense efecte addicional al de 2023", step: 0.5, unit: 'p.' },
   { k: 'ppEffect', label: 'Efecte Albiol addicional (punts al PP; negatiu = desgast)', origin: "Decisió de l'equip (29/11/2026): igual que el 2023 (55,7%)", step: 1, unit: 'p.' },
-  { k: 'gbeShare', label: 'Guanyem Badalona en Comú (% abans de les pèrdues cap a AC)', origin: 'Observat (2023: 6,11%). Marcel Vivet substitueix Dolors Sabater', step: 0.25, unit: '%' },
+  { k: 'gbeShare', label: 'Guanyem Badalona en Comú (% abans del relleu de Sabater i de les pèrdues cap a AC)', origin: 'Observat (2023: 6,11%, 5.499 vots)', step: 0.25, unit: '%' },
+  { k: 'sabaterVotes', label: 'Relleu de Sabater: vots de Guanyem que passen a ERC', origin: "Decisió de l'equip (29/11/2026): uns 2.500 vots. Marcel Vivet substitueix Dolors Sabater", step: 100, unit: 'vots' },
   { k: 'acShare', label: 'Aliança Catalana (% de vàlids)', origin: 'Es presenta (decisió de l\'equip) · Parlament 2024 a Badalona: 1,8% · valor per defecte pendent de validar', step: 0.5, unit: '%' },
   { k: 'acWJUN', label: 'Pes AC · Junts', origin: 'Correlació per seccions amb AC 2024: +0,68 (n = 149)', step: 0.05, unit: '' },
   { k: 'acWERC', label: 'Pes AC · ERC', origin: 'Correlació per seccions: +0,61', step: 0.05, unit: '' },

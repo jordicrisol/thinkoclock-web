@@ -11,6 +11,7 @@ Rèplica de VILADECANS 2027 (mateix motor, interfície i sistema de publicació;
 | Candidatures 2027 | Es presenten per separat PP (Albiol), PSC, ERC, Badalona en Comú Podem, Guanyem (Marcel Vivet), Junts (Mercè Escudero), Vox i Aliança Catalana. **ERC es presenta sola** (ERC-AM, com el 2023). No es presenten Cs ni la CUP. |
 | Efecte Montornès | **0 punts.** Montornès ja era el cap de llista el 2023: el seu efecte és a la base. |
 | Efecte Albiol | **Igual que el 2023** (0 punts addicionals). El 55,7% del PP ja és a la base. |
+| Relleu de Dolors Sabater (29/11/2026, 17:49) | Marcel Vivet substitueix Dolors Sabater a Guanyem: **uns 2.500 vots de Guanyem passen a ERC.** Model v1.1. |
 
 Recomanació, com als altres productes: Cloudflare Pages + Access i un repositori privat abans d'ampliar el nombre d'usuaris.
 
@@ -55,9 +56,17 @@ Badalona supera els 100.000 habitants: LOREG art. 179, 25 regidors + 1 per cada 
 - **Referència 23J amb els valors per defecte:** ERC 7,3%, **2 regidors** (forquilla 0–3; 0 regidors en el 12% dels escenaris per quedar sota el 5%); PP 54,8%, 18 (16–19), majoria absoluta en el 100%; PSC 4, Comuns 2, Guanyem 1; Junts (4,5%), AC (2%) i Vox (1,3%) sense regidors. PSC + ERC + Comuns + Guanyem: 9. ERC és la tercera força, a 0,4 punts dels Comuns. Per al tercer regidor li falten uns 1,6 punts.
 - **Sensibilitat clau:** amb efecte Montornès +2, ERC 3 regidors i sota el 5% només en l'1,5%. Amb Albiol −5, PP 16 i ERC sota el 5% en el 7%. Amb Albiol −10 (PP 44,8%), PP 14 i majoria absoluta en el 73%; majoria alternativa en el 23%. El PP només baixa de 14 amb uns −12 punts (≈ 43%): el vot de les llistes sota el 5% (Junts, Vox, AC, locals) li dona marge. Amb AC al 6%, ERC baixa al 6,8% i queda sota el 5% en el 17%.
 
+## Model v1.1 · relleu de Dolors Sabater (29/11/2026)
+
+- Nou paràmetre `sabaterVotes` = 2.500: vots que passen de Guanyem a ERC. Es converteixen a punts sobre els vàlids municipals estimats (amb la referència del 23J, 2,82 punts) i s'apliquen després de fixar Guanyem i abans d'Aliança. No poden superar el vot de Guanyem.
+- 2.500 vots són el 45% dels 5.499 vots de Guanyem de 2023. Dolors Sabater n'ha estat la cap de llista des del 2015 (alcaldessa 2015-2018).
+- **Referència 23J amb v1.1:** ERC 10,1%, **3 regidors** (forquilla 2–4); per sota del 5% en el 0,6% dels escenaris (abans, 12%). Guanyem 3,2%: **perd el regidor**. Ple: PP 18, PSC 4, ERC 3, Comuns 2. PSC + ERC + Comuns + Guanyem continuen sumant 9 (el regidor passa de Guanyem a ERC). ERC queda a 4,5 punts del PSC i a 3,1 per davant dels Comuns; per al quart regidor li falten uns 1,9 punts.
+- Sensibilitat: amb 1.000 vots, ERC 8,4% (2 regidors) i Guanyem 4,9%, ja sota el 5%; amb 1.500, ERC 9,0% i 3 regidors. **El 2023 Guanyem va superar la barrera per només uns 1.000 vots.**
+- L'escenari v1.0 (sense efecte Sabater) es manté com a escenari guardat al Scenario Lab.
+
 ## Validació feta (29/11/2026)
 
-- 26 tests del motor: plens de 2015, 2019 i 2023 llista per llista i per espai; Junts 2023 sota la barrera; vàlids quadrats a totes les eleccions (excepte l'avís de G2015); model neutre = municipals 2023 exactes; β; Aliança, efecte Montornès i efecte Albiol conserven el total i surten d'on diuen; ajustos del 29N només a dades introduïdes; posició d'ERC i distància al regidor següent; simulació reproduïble i indicadors coherents; validació de CSV i JSON.
+- 27 tests del motor (v1.1): plens de 2015, 2019 i 2023 llista per llista i per espai; Junts 2023 sota la barrera; vàlids quadrats a totes les eleccions (excepte l'avís de G2015); model neutre = municipals 2023 exactes; β; Aliança, efecte Montornès, efecte Albiol i relleu de Sabater conserven el total i surten d'on diuen; ajustos del 29N només a dades introduïdes; posició d'ERC i distància al regidor següent; simulació reproduïble i indicadors coherents; validació de CSV i JSON.
 - Revisió visual de les sis pàgines a 1440 px (clar) i 390 px (fosc), sense errors de JavaScript.
 
 ## Pendent
@@ -66,7 +75,7 @@ Badalona supera els 100.000 habitants: LOREG art. 179, 25 regidors + 1 per cada 
 |---|---|
 | Resultats per secció del 29N | Publicació de la Generalitat (l'agent de dades els recull) |
 | Percentatge i pesos d'Aliança Catalana | Validació de l'equip; idealment, una enquesta municipal |
-| Calibrar l'efecte Albiol i l'efecte Montornès | Enquesta municipal |
+| Calibrar l'efecte Albiol, l'efecte Montornès i el relleu de Sabater | Enquesta municipal |
 | Escenari ERC + Guanyem (coalició com el 2019) | Decisió de l'equip; ara cal fer-ho a mà (Guanyem no es presenta + pes a ERC) |
 | Prioritat de seccions | Classificació de l'equip (`private/sections-priority.json`, fora del repositori) |
 | Comparador d'escenaris, exportació PDF | Desenvolupament (R2), compartit amb els altres productes |

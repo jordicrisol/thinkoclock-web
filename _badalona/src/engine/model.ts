@@ -3,17 +3,17 @@ import { byId, familyShares, validVotes } from '../data/elections';
 import { dhondt, type DhondtResult } from './dhondt';
 
 /**
- * MODEL EXPLORATORI v1.0 · BADALONA (29/11/2026)
+ * MODEL EXPLORATORI v1.1 · BADALONA (29/11/2026)
  *   Municipal(p) = Municipal2023(p) + β(p) · [General29N(p) − General23J(p)]
  * β calibrats amb l'històric de Badalona (parells 2015, 2019 i 2023). No és una predicció estadística validada: n = 3,
  * i el 2019 ERC i Guanyem van anar en coalició (no es pot calibrar ERC amb aquell parell).
  * Després, en aquest ordre: espais que no es presenten (Cs, CUP) surten i es renormalitza; Guanyem es fixa al
- * percentatge de l'equip (no té equivalent a les generals); Aliança Catalana arriba al percentatge fixat prenent vot de
+ * percentatge de l'equip (no té equivalent a les generals); relleu de Dolors Sabater (vots de Guanyem que passen a ERC); Aliança Catalana arriba al percentatge fixat prenent vot de
  * cada espai segons el seu pes; efecte Montornès (ERC) i efecte Albiol (PP), en punts sobre la base de 2023.
  * L'efecte Albiol de 2023 (PP 55,7% a les municipals i 16,6% a les generals) ja és dins la base.
  * Ple de 27 regidors, majoria 14. Qualsevol canvi s'ha de registrar a docs/DECISIONS.md.
  */
-export const MODEL_VERSION = '1.0';
+export const MODEL_VERSION = '1.1';
 
 export interface Hypotheses {
   /** Efecte Montornès: punts que guanya (o perd) ERC, presos primer de PSC, Comuns i Guanyem (màx. el 50% del seu vot). */
@@ -24,8 +24,10 @@ export interface Hypotheses {
   podemInErc: number;
   /** Vots d'exvotants de la CUP que van a ERC al 29N i que no es compten com a creixement d'ERC. */
   cupVotesInErc: number;
-  /** % de vots vàlids de Guanyem Badalona en Comú abans de les pèrdues cap a AC (llista municipal sense equivalent general). */
+  /** % de vots vàlids de Guanyem Badalona en Comú abans del relleu de Sabater i de les pèrdues cap a AC (llista municipal sense equivalent general). */
   gbeShare: number;
+  /** Relleu de Dolors Sabater per Marcel Vivet: vots de Guanyem que passen a ERC (es converteixen a punts sobre els vàlids municipals estimats). */
+  sabaterVotes: number;
   /** % de vots vàlids d'Aliança Catalana (no es presenta a les generals). */
   acShare: number;
   /** Pes relatiu de cada espai en el vot que Aliança pren (× el seu % de vot). Orientat per les correlacions per seccions. */
@@ -54,7 +56,7 @@ export const DEFAULT_PARAMS: ModelParams = {
     GER: { beta: 0, ratio: 0, runs: false },
   },
   hypotheses: {
-    candidateEffect: 0, ppEffect: 0, podemInErc: 2.8, cupVotesInErc: 836, gbeShare: 6.11, acShare: 2,
+    candidateEffect: 0, ppEffect: 0, podemInErc: 2.8, cupVotesInErc: 836, gbeShare: 6.11, sabaterVotes: 2500, acShare: 2,
     acWJUN: 0.35, acWERC: 0.2, acWGBE: 0.15, acWPP: 0.1, acWVOX: 0.1, acWPSC: 0.03, acWCOM: 0.03,
     localLists: 1.32, turnoutRatio: 0.9,
   },
@@ -65,7 +67,8 @@ const withH = (h: Partial<Hypotheses>): ModelParams => ({ ...DEFAULT_PARAMS, hyp
 
 /** Escenaris de referència guardats (Scenario Lab). */
 export const PRESETS: { id: string; label: string; note: string; params: ModelParams }[] = [
-  { id: 'v1.0', label: 'Hipòtesis de l\'equip (v1.0, per defecte)', note: "Decisió de l'equip del 29/11/2026: tothom es presenta per separat, ERC sola, sense efecte Montornès addicional i Albiol igual que el 2023.", params: DEFAULT_PARAMS },
+  { id: 'v1.1', label: 'Hipòtesis de l\'equip (v1.1, per defecte)', note: "Decisions de l'equip del 29/11/2026: tothom es presenta per separat, ERC sola, sense efecte Montornès addicional, Albiol igual que el 2023 i 2.500 vots de Guanyem a ERC pel relleu de Dolors Sabater.", params: DEFAULT_PARAMS },
+  { id: 'v1.0', label: 'Sense efecte Sabater (v1.0)', note: 'Les hipòtesis inicials: Guanyem conserva el vot de 2023.', params: withH({ sabaterVotes: 0 }) },
   { id: 'erc2', label: 'Efecte Montornès +2', note: 'ERC guanya 2 punts, presos primer de PSC, Comuns i Guanyem.', params: withH({ candidateEffect: 2 }) },
   { id: 'albiol-5', label: 'Desgast d\'Albiol (−5)', note: 'El PP perd 5 punts respecte de la base de 2023 (p. ex. per compatibilitzar l\'alcaldia amb el Congrés).', params: withH({ ppEffect: -5 }) },
   { id: 'albiol-10', label: 'Desgast d\'Albiol fort (−10)', note: 'El PP perd 10 punts: per sota del 2019 en proporció al vot general.', params: withH({ ppEffect: -10 }) },
@@ -169,6 +172,12 @@ export function project(input: GeneralInput, params: ModelParams = DEFAULT_PARAM
   let k = (100 - blank) / total;
   for (const f in m) m[f as FamilyId]! *= k;
   steps.push({ label: 'Cs i CUP', v: m[FOCUS] ?? 0 });
+  // 4b. Relleu de Dolors Sabater: vots de Guanyem que passen a ERC (punts sobre els vàlids municipals estimats)
+  if (H.sabaterVotes > 0 && m.GBE && P[FOCUS as ParamFamily].runs) {
+    const x = Math.min((100 * H.sabaterVotes) / (valid * H.turnoutRatio), m.GBE);
+    m.GBE -= x; m[FOCUS] = (m[FOCUS] ?? 0) + x;
+  }
+  steps.push({ label: 'Relleu Sabater', v: m[FOCUS] ?? 0 });
   // 5. Aliança Catalana fins al % fixat: pren de cada espai segons pes × vot
   if (P.AC.runs && !acInGeneral) {
     const target = Math.max(0, H.acShare + acNoise), need = target - (m.AC ?? 0);

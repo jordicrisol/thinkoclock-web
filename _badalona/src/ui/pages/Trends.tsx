@@ -100,7 +100,7 @@ export function Trends() {
           <p className="q">El 2015, ERC va fer un 11,0% a les municipals i un 9,8% a les generals. El 2023, un 7,6% a les municipals i un 9,7% a les generals del 23J (2.667 vots més dos mesos després): el vot d'Albiol (PP 55,7% municipal, 16,6% general) també arrossega votants d'altres espais. El 2019 ERC va anar amb Guanyem (24,5%). Línia de punts gruixuda: resultat introduït del 29N i estimació 2027 amb la forquilla. Línia daurada: barrera del 5%.</p></div>
           <div className="legend"><span><i style={{ background: 'var(--ink2)' }} />Generals</span><span><i style={{ background: color(FOCUS) }} />Municipals</span></div></header>
         <GenMun />
-        <p className="src">Font: Dades Obertes de Catalunya (Generalitat), sense vot exterior. Generals 2015 = 20D; 2019 = 28A (la més propera a les municipals de maig). Municipals 2019: coalició no desglossable (quadre buit). Estimació: model exploratori v1.0.</p>
+        <p className="src">Font: Dades Obertes de Catalunya (Generalitat), sense vot exterior. Generals 2015 = 20D; 2019 = 28A (la més propera a les municipals de maig). Municipals 2019: coalició no desglossable (quadre buit). Estimació: model exploratori v1.1.</p>
       </section>
 
       <section className="block">
