@@ -27,10 +27,12 @@
   }
   function show(html, color) {
     var b = ensureBar(); if (!b) return;
+    html += '<button data-a="informe" ' + btn + ' title="Informe en PDF amb totes les pàgines, en disseny clar">Informe PDF</button>';
     if (document.body.classList.contains('present')) { b.style.display = 'none'; return; }
     b.style.display = 'flex'; b.style.borderColor = color || 'rgba(255,255,255,.25)'; b.innerHTML = html;
     var r = b.querySelector('[data-a="reprendre"]'); if (r) r.onclick = function () { mem.pausa = false; mem.fp = ''; save(); tick(true); };
     var p = b.querySelector('[data-a="pausa"]'); if (p) p.onclick = function () { mem.pausa = true; save(); render(); };
+    var inf = b.querySelector('[data-a="informe"]'); if (inf) inf.onclick = function () { informe(); };
   }
   var btn = 'style="font:inherit;font-weight:700;background:#f0eee9;color:#111213;border:0;border-radius:6px;padding:3px 9px;cursor:pointer"';
   var cur = null, err = '';
@@ -42,6 +44,77 @@
     if (mem.pausa) show(base + '<span style="color:#ffcf6b">· en pausa: el simulador mostra dades entrades aquí</span><button data-a="reprendre" ' + btn + '>Tornar a les dades centrals</button>', '#e0a100');
     else if (mem.pendent) show(base + '<span style="color:#9fd3ff">· versió nova: es carregarà en deixar d\'escriure</span>', '#5b9bf0');
     else show(base + (err ? '<span style="color:#ffcf6b">· última lectura fallida (' + err + ')</span>' : '') + '<button data-a="pausa" ' + btn + ' title="Deixar de seguir les dades centrals i treballar a mà en aquest simulador">Pausa</button>', cur.origen === 'manual' ? '#c9a84c' : '#2f8f4e');
+  }
+
+  /* --- informe PDF: totes les pàgines del simulador, en disseny clar, per imprimir o desar com a PDF --- */
+  var printing = false;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function copyState(src, dst) {
+    var a = src.querySelectorAll('input,select,textarea'), b = dst.querySelectorAll('input,select,textarea');
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      if (a[i].tagName === 'SELECT') { for (var j = 0; j < a[i].options.length; j++) { if (a[i].options[j].selected) b[i].options[j].setAttribute('selected', ''); else b[i].options[j].removeAttribute('selected'); } }
+      else if (a[i].type === 'checkbox' || a[i].type === 'radio') { if (a[i].checked) b[i].setAttribute('checked', ''); else b[i].removeAttribute('checked'); }
+      else if (a[i].tagName === 'TEXTAREA') b[i].textContent = a[i].value; else b[i].setAttribute('value', a[i].value);
+    }
+    var ca = src.querySelectorAll('canvas'), cb = dst.querySelectorAll('canvas');
+    for (var k = 0; k < ca.length && k < cb.length; k++) { try { var img = document.createElement('img'); img.src = ca[k].toDataURL('image/png'); img.style.maxWidth = '100%'; cb[k].parentNode.replaceChild(img, cb[k]); } catch (e) {} }
+  }
+  function informe() {
+    if (printing) return; printing = true;
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]')).map(function (a) { return { id: a.getAttribute('href').slice(1), label: a.textContent.trim() }; });
+    if (!links.length) { printing = false; alert('No trobo les pàgines del simulador.'); return; }
+    var prevHash = location.hash, prevTheme = document.documentElement.dataset.theme, prevTitle = document.title;
+    var brand = (document.querySelector('.brand b') || {}).textContent || document.title;
+    var ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(17,18,19,.82);color:#f0eee9;display:grid;place-items:center;font:600 18px "Source Sans 3",Arial,sans-serif';
+    document.body.appendChild(ov);
+    var box = document.createElement('div'); box.id = 'pont29n-print';
+    var st = document.getElementById('pont29n-print-css');
+    if (!st) { st = document.createElement('style'); st.id = 'pont29n-print-css'; document.head.appendChild(st); }
+    st.textContent = '@media screen{#pont29n-print{display:none}}' +
+      '@media print{@page{size:A4;margin:11mm}html,body{background:#fff!important}body>*:not(#pont29n-print){display:none!important}#pont29n-print{display:block!important}' +
+      '#pont29n-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pont29n-print .pont-sec{break-before:page;page-break-before:always}#pont29n-print .pont-sec.first{break-before:auto;page-break-before:auto}' +
+      '#pont29n-print button,#pont29n-print .btns,#pont29n-print input[type=file]{display:none!important}#pont29n-print [style*="sticky"],#pont29n-print .sticky{position:static!important}' +
+      '#pont29n-print figure,#pont29n-print svg,#pont29n-print tr{break-inside:avoid}' +
+      '.pont-cover{border-bottom:2px solid #111;padding:0 0 14px;margin:0 0 18px;font-family:"Source Sans 3",Arial,sans-serif}.pont-cover h1{font:700 30px "Playfair Display",Georgia,serif;margin:6px 0}.pont-cover p{margin:2px 0;color:#444;font-size:13px}' +
+      '.pont-h{font:700 11px "Space Grotesk",Arial,sans-serif;letter-spacing:.12em;color:#6b6862;border-bottom:1px solid #d9d5cc;padding-bottom:6px;margin:0 0 12px}}';
+    var now = new Date(), hh = now.toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
+    var dades = cur && cur.versio && cur.origen !== 'cap' ? ('Dades del 29N: ' + (cur.origen === 'manual' ? 'entrades manualment' : 'automàtiques (Ministeri de l\'Interior)') + ' · ' + pct(cur.escrutat || 0) + ' escrutat · actualitzades a les ' + hhmm(cur.actualitzat)) : 'Sense dades del 29N: el simulador mostra la referència del 23J.';
+    box.innerHTML = '<div class="pont-cover"><p style="font:700 13px Space Grotesk,Arial,sans-serif;letter-spacing:.04em;color:#111">THINK | O\'CLOCK</p><h1>' + brand + ' · Informe de la nit electoral 29N</h1><p>' + dades + '</p><p>Generat el ' + now.toLocaleDateString('ca-ES', { timeZone: 'Europe/Madrid' }) + ' a les ' + hh + ' · Model exploratori: estimacions orientatives, no prediccions.</p></div>';
+    document.documentElement.dataset.theme = 'light';
+    var i = 0;
+    (function next() {
+      if (i >= links.length) return finish();
+      var L = links[i]; ov.textContent = 'Preparant l\'informe… ' + (i + 1) + ' / ' + links.length + ' · ' + L.label;
+      var before = document.querySelector('.page');
+      if (location.hash !== '#' + L.id) location.hash = L.id;
+      var t0 = Date.now();
+      (function poll() {
+        var pg = document.querySelector('.page');
+        if ((pg && pg !== before) || Date.now() - t0 > 2500 || (pg && i === 0 && location.hash === prevHash && prevHash === '#' + L.id)) {
+          wait(700).then(function () {
+            pg = document.querySelector('.page');
+            if (pg) {
+              var sec = document.createElement('section'); sec.className = 'pont-sec' + (i === 0 ? ' first' : '');
+              sec.innerHTML = '<p class="pont-h">' + L.label.replace(/^(\d\d)/, '$1 · ') + '</p>';
+              var wrap = document.createElement('main'); wrap.className = (pg.parentNode && pg.parentNode.className) || 'wrap';
+              var c = pg.cloneNode(true); copyState(pg, c); wrap.appendChild(c); sec.appendChild(wrap); box.appendChild(sec);
+            }
+            i++; next();
+          });
+        } else setTimeout(poll, 100);
+      })();
+    })();
+    function finish() {
+      document.body.appendChild(box);
+      if (prevHash !== location.hash) location.hash = prevHash ? prevHash.slice(1) : 'overview';
+      ov.textContent = 'Obrint el diàleg d\'impressió: tria «Desa com a PDF».';
+      document.title = brand + ' - Informe 29N - ' + hh.replace(':', 'h');
+      var done = false;
+      function cleanup() { if (done) return; done = true; box.remove(); ov.remove(); document.documentElement.dataset.theme = prevTheme || ''; document.title = prevTitle; printing = false; }
+      addEventListener('afterprint', function h() { removeEventListener('afterprint', h); setTimeout(cleanup, 300); });
+      setTimeout(function () { ov.remove(); window.print(); setTimeout(cleanup, 60000); }, 400);
+    }
   }
 
   /* --- lectura del fitxer --- */
@@ -71,6 +144,7 @@
   }
   function idOf(d) { return d.versio + '|' + d.actualitzat; }
   function busy() {
+    if (printing) return true;
     var a = document.activeElement;
     if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return true;
     if (document.body && document.body.classList.contains('present')) return true;

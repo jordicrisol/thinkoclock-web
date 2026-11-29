@@ -43,7 +43,7 @@ async function open(pw){
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.salt),iterations:D.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.iv)},key,u(D.ct)));
   try{sessionStorage.setItem('b2027-pw',pw)}catch(e){}
-  /*pont29n*/document.open();document.write(html.replace(/<head[^>]*>/i,function(h){return h+'<script src="/dades29n/pont.js?v=1" data-mun="badalona" data-key="badalona2027.v1"><\\/script>'}));document.close();
+  /*pont29n*/document.open();document.write(html.replace(/<head[^>]*>/i,function(h){return h+'<script src="/dades29n/pont.js?v=2" data-mun="badalona" data-key="badalona2027.v1"><\\/script>'}));document.close();
 }
 const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
 f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';go.disabled=true;go.textContent='Obrint…';
