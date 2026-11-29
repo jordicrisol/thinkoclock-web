@@ -5,50 +5,50 @@
  "eleccio": "G2026-29N",
  "mode": "auto",
  "origen": "automatic",
- "actualitzat": "2026-11-29T20:13:43.995Z",
- "versio": 2,
- "escrutat": 2.32,
+ "actualitzat": "2026-11-29T20:36:47.946Z",
+ "versio": 3,
+ "escrutat": 17.44,
  "cens": 52081,
- "censEscrutat": 1188,
- "participacio": 78.7,
- "votants": 935,
- "nuls": 9,
- "blancs": 19,
+ "censEscrutat": 8251,
+ "participacio": 80.81,
+ "votants": 6668,
+ "nuls": 57,
+ "blancs": 96,
  "candidatures": [
   {
    "nom": "PSC",
    "familia": "PSC",
-   "vots": 320
+   "vots": 2144
   },
   {
    "nom": "PP",
    "familia": "PP",
-   "vots": 170
+   "vots": 1298
   },
   {
    "nom": "Vox",
    "familia": "VOX",
-   "vots": 128
+   "vots": 889
   },
   {
    "nom": "Sumar / Frente Amplio",
    "familia": "COM",
-   "vots": 74
+   "vots": 550
   },
   {
    "nom": "ERC + Podem",
    "familia": "ERC",
-   "vots": 167
+   "vots": 1171
   },
   {
    "nom": "Junts",
    "familia": "JUN",
-   "vots": 13
+   "vots": 208
   },
   {
    "nom": "Alhora",
    "familia": "ALT",
-   "vots": 2
+   "vots": 25
   },
   {
    "nom": "PACMA",
@@ -58,82 +58,82 @@
   {
    "nom": "Altres",
    "familia": "ALT",
-   "vots": 33
+   "vots": 230
   }
  ],
  "estat": "provisional",
  "ministeri": {
-  "envio": 24,
-  "data": "2026-11-29T20:12:39.011+00:00",
+  "envio": 31,
+  "data": "2026-11-29T20:33:39.013+00:00",
   "meses": 86,
-  "mesesEscrutades": 2,
+  "mesesEscrutades": 15,
   "quadra": true,
   "detall": [
    {
     "codi": "41",
     "sigles": "PSC",
-    "vots": 320,
+    "vots": 2144,
     "fila": "PSC"
    },
    {
     "codi": "46",
     "sigles": "PP",
-    "vots": 170,
+    "vots": 1298,
     "fila": "PP"
    },
    {
     "codi": "43",
     "sigles": "ERC",
-    "vots": 167,
+    "vots": 1171,
     "fila": "ERC + Podem"
    },
    {
     "codi": "6",
     "sigles": "VOX",
-    "vots": 128,
+    "vots": 889,
     "fila": "Vox"
    },
    {
     "codi": "45",
     "sigles": "COMUNS-FRONT AMPLI",
-    "vots": 74,
+    "vots": 550,
     "fila": "Sumar / Frente Amplio"
-   },
-   {
-    "codi": "3",
-    "sigles": "SALF",
-    "vots": 22,
-    "fila": "Altres"
    },
    {
     "codi": "42",
     "sigles": "JxCat",
-    "vots": 13,
+    "vots": 208,
     "fila": "Junts"
+   },
+   {
+    "codi": "3",
+    "sigles": "SALF",
+    "vots": 162,
+    "fila": "Altres"
    },
    {
     "codi": "2",
     "sigles": "FO",
-    "vots": 5,
-    "fila": "Altres"
-   },
-   {
-    "codi": "47",
-    "sigles": "D21",
-    "vots": 4,
-    "fila": "Altres"
-   },
-   {
-    "codi": "44",
-    "sigles": "PCTC",
-    "vots": 2,
+    "vots": 37,
     "fila": "Altres"
    },
    {
     "codi": "48",
     "sigles": "ALHORA",
-    "vots": 2,
+    "vots": 25,
     "fila": "Alhora"
+   },
+   {
+    "codi": "47",
+    "sigles": "D21",
+    "vots": 21,
+    "fila": "Altres"
+   },
+   {
+    "codi": "44",
+    "sigles": "PCTC",
+    "vots": 10,
+    "fila": "Altres"
    }
   ]
  }
