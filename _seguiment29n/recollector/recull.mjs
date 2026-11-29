@@ -50,34 +50,40 @@ const HDR = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebK
 let useBrowser = !!process.env.MIR_NAVEGADOR, browser = null, page = null, visible = !!process.env.MIR_VISIBLE, browserFails = 0;
 const EXES = [process.env.MIR_EXE, 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome'].filter(Boolean);
+let apiPage = null;
+function withTimeout(p, ms, what) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`temps esgotat (${what})`)), ms))]); }
 async function openBrowser() {
-  if (browser) { try { await browser.close(); } catch {} }
+  if (browser) { try { await withTimeout(browser.close(), 10000, 'tancar navegador'); } catch {} }
+  browser = page = apiPage = null;
   const pp = (await import('puppeteer-core')).default;
   const exe = EXES.find((e) => fs.existsSync(e)); if (!exe) throw new Error('no trobo Edge ni Chrome al runner');
-  browser = await pp.launch({ executablePath: exe, headless: visible ? false : 'new', defaultViewport: { width: 1280, height: 900 },
+  browser = await pp.launch({ executablePath: exe, headless: visible ? false : 'new', defaultViewport: { width: 1280, height: 900 }, protocolTimeout: 60000,
     args: ['--no-first-run', '--no-default-browser-check', '--disable-blink-features=AutomationControlled', '--window-size=1280,900'] });
-  page = await browser.newPage();
-  await page.setUserAgent(HDR['User-Agent'].replace('Chrome/131.0', 'Chrome/131.0.0.0') + ' Edg/131.0.0.0');
+  const ua = HDR['User-Agent'].replace('Chrome/131.0', 'Chrome/131.0.0.0') + ' Edg/131.0.0.0';
+  page = await browser.newPage(); await page.setUserAgent(ua);
   await page.evaluateOnNewDocument(() => { Object.defineProperty(navigator, 'webdriver', { get: () => undefined }); });
-  await page.goto(BASES[0], { waitUntil: 'networkidle2', timeout: 60000 }).catch(() => {});
-  await sleep(4000);
+  await solve();
+  apiPage = await browser.newPage(); await apiPage.setUserAgent(ua); await apiPage.setCacheEnabled(false);
   log(`navegador obert (${visible ? 'visible' : 'ocult'}): ${exe}`);
 }
+/** Carrega la web de resultats perquè el navegador resolgui la comprovació anti-robots (galeta compartida). */
+async function solve() { try { await page.goto(BASES[0], { waitUntil: 'networkidle2', timeout: 45000 }); } catch {} await sleep(4000); }
 async function mirBrowser(pathname) {
   for (let i = 0; i < 3; i++) {
-    if (!page) await openBrowser();
     let r;
     try {
-      r = await page.evaluate(async (u) => { const x = await fetch(u, { cache: 'no-store', credentials: 'include', headers: { Accept: 'application/json, text/plain, */*' } }); return { s: x.status, t: await x.text() }; }, BASES[0] + pathname);
+      if (!apiPage) await withTimeout(openBrowser(), 90000, 'obrir navegador');
+      // petició directa a l'adreça de dades en una pestanya pròpia (la web de resultats pot recarregar-se sola)
+      const resp = await apiPage.goto(BASES[0] + pathname, { waitUntil: 'domcontentloaded', timeout: 25000 });
+      r = { s: resp ? resp.status() : 0, t: resp ? await withTimeout(resp.text(), 15000, 'llegir resposta') : '' };
     } catch (e) { r = { s: 0, t: '', e: e.message }; }
     if (r.s === 200 && r.t.trim()) { try { const j = JSON.parse(r.t); browserFails = 0; return j; } catch { /* incompleta */ } }
-    // comprovació anti-robots pendent: es torna a carregar la web perquè el navegador la resolgui
-    log(`navegador: resposta ${r.s} ${r.t.length}B${r.e ? ' ' + r.e : ''}; recarrego la web`);
-    try { await page.goto(BASES[0], { waitUntil: 'networkidle2', timeout: 60000 }); } catch { page = null; }
-    await sleep(5000);
+    log(`navegador: resposta ${r.s} ${r.t.length}B${r.e ? ' ' + r.e : ''}; torno a passar la comprovació`);
+    if (r.e && /Target closed|Session closed|detached|Protocol error|temps esgotat \(obrir/.test(r.e)) apiPage = null;
+    else { try { await withTimeout(solve(), 60000, 'comprovació'); } catch { apiPage = null; } }
   }
   browserFails++;
-  if (browserFails >= 2 && !visible) { visible = true; page = null; log('el navegador ocult no passa la protecció: n\'obro un de visible'); }
+  if (browserFails >= 3 && !visible) { visible = true; apiPage = null; log('el navegador ocult no passa la protecció: n\'obro un de visible'); }
   throw new Error('la protecció anti-robots del Ministeri no deixa llegir (navegador)');
 }
 async function mir(pathname) {
@@ -220,7 +226,7 @@ while (Date.now() < inici.getTime()) { await sleep(Math.min(60000, inici.getTime
 state.fase = 'llegint';
 while (Date.now() < finsA.getTime()) {
   const t0 = Date.now();
-  try { await cycle(state); } catch (e) { log('ERROR cicle', e.message); }
+  try { await withTimeout(cycle(state), 240000, 'cicle'); } catch (e) { log('ERROR cicle', e.message); state.errors = [{ at: new Date().toISOString(), municipi: '*', error: e.message }, ...(state.errors || [])].slice(0, 15); if (/cicle/.test(e.message)) apiPage = null; }
   state.properaLectura = new Date(t0 + CADA).toISOString();
   await writeStatus(state);
   await sleep(Math.max(5000, t0 + CADA - Date.now()));
