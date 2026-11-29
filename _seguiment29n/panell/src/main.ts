@@ -12,7 +12,7 @@ interface Cand { nom: string; familia: string; vots: number }
 interface Dades {
   municipi: string; slug: string; codiINE: string; eleccio: string; origen: 'cap' | 'manual' | 'automatic';
   actualitzat: string | null; versio: number; escrutat: number; cens: number | null; votants: number; nuls: number; blancs: number;
-  candidatures: Cand[]; estat?: string;
+  candidatures: Cand[]; estat?: string; mode?: 'auto' | 'manual';
 }
 type Mun = (typeof CFG.municipis)[number];
 const MUNS: Mun[] = CFG.municipis;
@@ -28,6 +28,9 @@ const token = () => { try { return localStorage.getItem(TK) || ''; } catch { ret
 const cur: Record<string, Dades> = {};
 const pub: Record<string, number> = {};   // versió que serveix GitHub Pages (el que llegeixen els simuladors)
 let lastRead: string | null = null, readErr = '';
+interface Recol { fase: string; inici: string; finsA: string; runUrl?: string; ultimaLectura: string | null; properaLectura?: string | null; perMunicipi: Record<string, { ok: boolean; error?: string | null; escrutatMinisteri?: number; motiu?: string; lectura?: string }>; errors: { at: string; municipi: string; error: string }[] }
+let finsSel = '03:00';
+let recol: Recol | null = null, recolErr = '', run: { status: string; conclusion: string | null; html_url: string; created_at: string } | null = null;
 
 function localCopies(): Record<string, Dades> { try { return JSON.parse(localStorage.getItem(LOCAL) || '{}') || {}; } catch { return {}; } }
 function newest(a: Dades | null, b: Dades | null) { if (!a) return b; if (!b) return a; return String(b.actualitzat || '').localeCompare(String(a.actualitzat || '')) > 0 ? b : a; }
@@ -55,6 +58,17 @@ async function refresh() {
     if (best) cur[m.slug] = best;
   }));
   readErr = errs.join(' · '); lastRead = new Date().toISOString();
+  try {
+    if (token()) {
+      const j = await gh(`/repos/${REPO}/contents/estat.json?ref=estat-29n`);
+      recol = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), (c) => c.charCodeAt(0))));
+      try { const r = await gh(`/repos/${REPO}/actions/workflows/recollector-29n.yml/runs?per_page=1`); run = r.workflow_runs?.[0] || null; } catch { run = null; }
+    } else {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/estat-29n/estat.json?t=${Date.now()}`, { cache: 'no-store' });
+      recol = r.ok ? await r.json() : null;
+    }
+    recolErr = '';
+  } catch (e: any) { recolErr = e.status === 404 ? 'encara no s\'ha engegat' : (e as Error).message; }
   renderCards(); renderStatus();
 }
 
@@ -99,12 +113,17 @@ function card(m: Mun) {
   }
   const badge = d.origen === 'manual' ? '<b class="tag man">MANUAL</b>' : d.origen === 'automatic' ? '<b class="tag aut">AUTOMÀTIC</b>' : '<b class="tag off">SENSE DADES</b>';
   const pubOk = pub[m.slug] === d.versio;
+  const manual = d.mode === 'manual';
+  const ministeri = recol?.perMunicipi?.[m.slug];
+  const modeBox = `<div class="mode ${manual ? 'm' : 'a'}"><span><b>Mode ${manual ? 'MANUAL' : 'AUTOMÀTIC'}</b> · ${manual ? 'el recol·lector no sobreescriu aquest municipi' : 'el recol·lector hi escriu les dades del Ministeri'}${ministeri ? ` · Ministeri: ${ministeri.ok ? pc(ministeri.escrutatMinisteri, 2) + ' escrutat' : '<span class="warn">error</span>'}` : ''}</span>
+    <button class="btn ghost small" data-mode="${m.slug}" data-to="${manual ? 'auto' : 'manual'}">${manual ? 'Tornar a automàtic' : 'Passar a manual'}</button></div>`;
   return `<article class="card" id="card-${m.slug}">
     <header><h3>${m.nom}</h3>${badge}</header>
     <div class="kpi"><div><span class="k">Escrutat</span><b>${has ? pc(d.escrutat, 2) : '–'}</b></div>
       <div><span class="k">Participació</span><b>${has ? pc(part) : '–'}</b><span class="mute small">23J ${pc(part23)}</span></div>
       <div><span class="k">Actualitzat</span><b>${has ? hm(d.actualitzat) : '–'}</b><span class="small ${pubOk ? 'mute' : 'warn'}">v${d.versio}${has ? (pubOk ? ' · als simuladors' : token() ? ' · publicant-se (1–2 min)…' : ' · només en aquest navegador') : ''}</span></div></div>
     <table><thead><tr><th>Espai</th><th class="n">Vots</th><th class="n">29N</th><th class="n">23J</th><th class="n">Δ pp</th></tr></thead><tbody>${rows}</tbody></table>
+    ${modeBox}
     <p class="eb">Projecció de regidors (model del simulador)</p>${seats}
     <p class="small"><a href="${m.url}" target="_blank" rel="noopener">Obrir el simulador →</a></p>
   </article>`;
@@ -115,8 +134,39 @@ function renderStatus() {
   const t = token();
   $('#status').innerHTML = `
     <div><span class="k">Última lectura</span><b>${hm(lastRead)}</b>${readErr ? `<span class="warn small">${esc(readErr)}</span>` : '<span class="mute small">sense errors</span>'}</div>
-    <div><span class="k">Recol·lector automàtic</span><b>Desactivat</b><span class="mute small">Nit en mode manual: les dades entren des d'aquest panell.</span></div>
-    <div><span class="k">Connexió a GitHub</span><b>${t ? 'Token desat' : 'Sense token'}</b><span class="small ${t ? 'mute' : 'warn'}">${t ? 'Les dades es comparteixen amb tots els dispositius.' : 'Les dades només arriben als simuladors oberts en aquest navegador.'}</span></div>`;
+    ${recolBox()}
+    <div><span class="k">Connexió a GitHub</span><b>${t ? 'Token desat' : 'Sense token'}</b><span class="small ${t ? 'mute' : 'warn'}">${t ? 'Desar, canviar de mode i engegar el recol·lector.' : 'Les dades només arriben als simuladors oberts en aquest navegador.'}</span></div>`;
+}
+
+function recolBox() {
+  const FASE: Record<string, string> = { esperant: 'Engegat, esperant les 19:45', llegint: 'Llegint cada 2 minuts', aturat: 'Aturat (hora final)', prova: 'Prova feta' };
+  const errs = (recol?.errors || []).filter((e) => recol?.ultimaLectura && e.at === recol.ultimaLectura);
+  const stale = recol?.fase === 'llegint' && recol.ultimaLectura && Date.now() - Date.parse(recol.ultimaLectura) > 6 * 60000;
+  const runTxt = run ? ` · Action: ${run.status === 'completed' ? (run.conclusion === 'success' ? 'acabada' : 'acabada amb error') : run.status === 'in_progress' ? 'en marxa' : 'en cua (el runner està encès?)'}` : '';
+  return `<div class="wide"><span class="k">Recol·lector automàtic (Ministeri de l'Interior)</span>
+    <b>${recol ? FASE[recol.fase] || recol.fase : 'Sense estat'}${stale ? ' <span class="warn">· sense lectures fa més de 6 min</span>' : ''}</b>
+    <span class="small ${errs.length || recolErr || stale ? 'warn' : 'mute'}">${recol ? `Última lectura: ${hm(recol.ultimaLectura)}${recol.properaLectura ? ` · propera: ${hm(recol.properaLectura)}` : ''} · fins a les ${hm(recol.finsA)}${runTxt}` : esc(recolErr || '')}</span>
+    ${errs.length ? `<span class="small warn">Errors: ${errs.map((e) => `${esc(e.municipi)}: ${esc(e.error)}`).join(' · ')}</span>` : recol?.ultimaLectura ? '<span class="small ok">Última lectura sense errors</span>' : ''}
+    <div class="row2"><label class="small" for="finsA">Engegar o allargar fins a</label><select id="finsA">${['01:15', '02:00', '03:00', '04:00', '06:00'].map((h) => `<option${h === finsSel ? ' selected' : ''}>${h}</option>`).join('')}</select>
+      <button class="btn ghost small" id="restart">Engega el recol·lector</button></div><span id="restartMsg" class="small"></span></div>`;
+}
+async function restart() {
+  const m = $('#restartMsg');
+  if (!token()) { m.innerHTML = '<span class="warn">Cal el token (amb permís Actions: Read and write).</span>'; return; }
+  const fins = ($('#finsA') as HTMLSelectElement).value;
+  try {
+    if (run && (run.status === 'in_progress' || run.status === 'queued') && !confirm(`Ja hi ha un recol·lector ${run.status === 'queued' ? 'en cua' : 'en marxa'}. El nou començarà quan acabi l'actual. Vols posar-lo a la cua igualment?`)) return;
+    await gh(`/repos/${REPO}/actions/workflows/recollector-29n.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: BRANCH, inputs: { fins_a: fins } }) });
+    m.innerHTML = `<span class="ok">Engegat fins a les ${fins}. Apareixerà en marxa en menys d'un minut.</span>`;
+  } catch (e: any) { m.innerHTML = `<span class="warn">${e.status === 403 ? 'El token no té permís Actions: Read and write.' : esc(e.message)}</span>`; }
+}
+async function setMode(slug: string, to: 'auto' | 'manual') {
+  if (!token()) { alert('Per canviar el mode cal el token.'); return; }
+  try {
+    const d = await readApi(slug); d.mode = to;
+    await commitFiles([{ path: `dades29n/${slug}.json`, content: JSON.stringify(d, null, 1) + '\n' }], `29N: ${d.municipi} passa a mode ${to === 'auto' ? 'automàtic' : 'manual'}`);
+    cur[slug] = d; renderCards();
+  } catch (e) { alert('No s\'ha pogut canviar el mode: ' + (e as Error).message); }
 }
 
 /* -------------------------------------------------------- entrada manual */
@@ -195,7 +245,7 @@ async function saveAll() {
       if (token()) { try { prev = await readApi(slug); } catch { /* es fa servir l'última lectura */ } }
       const { r, e } = validate(fs, prev);
       if (e.length) throw new Error(`${r.m.nom}: ${e.join(' ')}`);
-      out.push({ municipi: r.m.nom, slug, codiINE: r.m.ine, eleccio: CFG.eleccio, origen: 'manual', actualitzat: now, versio: Math.max(prev?.versio || 0, cur[slug]?.versio || 0) + 1,
+      out.push({ municipi: r.m.nom, slug, codiINE: r.m.ine, eleccio: CFG.eleccio, mode: 'manual', origen: 'manual', actualitzat: now, versio: Math.max(prev?.versio || 0, cur[slug]?.versio || 0) + 1,
         escrutat: r.escrutat!, cens: r.cens, votants: r.votants!, nuls: r.nuls, blancs: r.blancs, candidatures: r.cands, estat: r.escrutat! >= 100 ? 'provisional-100' : 'provisional' });
     }
     // còpia local: els simuladors oberts en aquest navegador l'agafen al minut següent, amb token o sense
@@ -243,6 +293,12 @@ document.body.innerHTML = `
 </section>
 <footer class="small mute">Només resultats públics del 29N. La projecció fa servir el model per defecte de cada simulador.</footer>`;
 renderToken();
+document.addEventListener('change', (e) => { const t = e.target as HTMLElement; if (t.id === 'finsA') finsSel = (t as HTMLSelectElement).value; });
+document.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+  if (b.id === 'restart') restart();
+  if (b.dataset.mode) setMode(b.dataset.mode, b.dataset.to as 'auto' | 'manual');
+});
 $('#save').addEventListener('click', saveAll);
 $('#reload').addEventListener('click', async () => { await refresh(); renderForm(); });
 refresh().then(renderForm);

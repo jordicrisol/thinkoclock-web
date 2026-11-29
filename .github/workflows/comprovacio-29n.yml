@@ -7,9 +7,20 @@ on:
     - cron: '50 17 29 11 *'   # 18:50 hora de Madrid (per si GitHub s'endarrereix)
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   issues: write
 jobs:
+  runner:
+    # Prova real des del runner del teu ordinador: arriba al Ministeri i escriu l'estat (no toca les dades si encara no hi ha vots).
+    runs-on: [self-hosted, 29n]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - shell: cmd
+        env: { GITHUB_TOKEN: '${{ github.token }}', UNA_VEGADA: '1', RUN_URL: '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}' }
+        run: node _seguiment29n/recollector/recull.mjs
   comprova:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -17,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Comprovacions
         id: c
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           set +e
           S=https://thinkoclock.eu; E=""; OK=""
@@ -30,6 +42,16 @@ jobs:
             D=$(get $S/dades29n/$s.json); if echo "$D" | jq -e '.slug and (.versio|type=="number") and (.candidatures|length>0)' >/dev/null 2>&1; then ok "Dades de $s ($(echo "$D" | jq -r '"v\(.versio), \(.origen), \(.escrutat)%"'))"; else err "Fitxer de dades de $s il·legible ($S/dades29n/$s.json)"; fi
             get $S/$p/ | grep -q "data-mun=\"$s\"" && ok "Simulador $p connectat" || err "El simulador $S/$p/ no té el pont del 29N"
           done
+          # runner i Ministeri: s'espera fins a 8 minuts que el runner escrigui una lectura nova
+          T0=$(date -u -d '-12 min' +%Y-%m-%dT%H:%M:%S); RUNOK=""
+          for i in $(seq 1 16); do
+            J=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/${{ github.repository }}/contents/estat.json?ref=estat-29n")
+            L=$(echo "$J" | jq -r '.ultimaLectura // ""'); if [[ "$L" > "$T0" ]]; then RUNOK=1; break; fi; sleep 30
+          done
+          if [ -n "$RUNOK" ]; then
+            BAD=$(echo "$J" | jq -r '.perMunicipi | to_entries[] | select(.value.ok != true) | "\(.key): \(.value.error)"')
+            if [ -z "$BAD" ]; then ok "Runner encès i Ministeri accessible per als 5 municipis"; else err "El runner no pot llegir el Ministeri: $BAD"; fi
+          else err "El runner del teu ordinador no respon (no ha fet cap lectura en 8 minuts). Comprova que l'ordinador està encès i que la finestra de PowerShell diu «Listening for Jobs»."; fi
           printf '## Comprovació 29N\n%b%b\n' "$E" "$OK" >> $GITHUB_STEP_SUMMARY
           printf '%b\n' "$E" > errors.txt; printf '%b\n' "$OK" > oks.txt; printf '%b%b\n' "$E" "$OK"
           [ -z "$E" ]

@@ -27,10 +27,10 @@ Només fa servir resultats públics de l'escrutini provisional del 29N. No hi ha
 | Configuració | `_seguiment29n/municipis.json` | Municipis, carpetes, claus i candidatures del 29N |
 | Connexió dels simuladors | `_seguiment29n/scripts/connecta-simuladors.mjs` | Injecta el pont a les pàgines d'accés i als `publish.mjs` (idempotent) |
 | Publicació del panell | `.github/workflows/panell-29n.yml` | Xifra el panell amb el secret `PANELL_29N_PW`. El 29/11 es comprova cada 10 minuts |
-| Comprovació | `.github/workflows/comprovacio-29n.yml` | 18:35 i 18:50: comprova panell, dades i simuladors. Si falla, obre una incidència |
+| Comprovació | `.github/workflows/comprovacio-29n.yml` | 18:35 i 18:50: comprova el runner, l'accés al Ministeri, el panell, les dades i els simuladors. Si falla, obre una incidència |
 | Redirecció | `404.html` | /simulador29N i altres variants de majúscules |
 
-**Recol·lector automàtic:** desactivat per decisió del 29/11. El Ministeri bloqueja les connexions de fora d'Espanya, i els servidors de GitHub són als EUA. Per activar-lo en una altra elecció caldria un *self-hosted runner* a Espanya.
+**Recol·lector automàtic:** `_seguiment29n/recollector/recull.mjs` amb `.github/workflows/recollector-29n.yml`. El Ministeri bloqueja els servidors de fora d'Espanya, i per això el recol·lector s'executa en un *self-hosted runner* a l'ordinador del Jordi (etiqueta `29n`, Windows). S'engega a les 19:15 (amb reserves a les 19:25 i les 19:40), llegeix cada 2 minuts de 19:45 a 01:15 i desa un sol commit per lectura, només quan hi ha canvis. Dades del Ministeri: `backend-difu/scope/data/getScopeData/<scopeId>/1/2/1/0`, on scopeId és l'hexadecimal de `<codi INE>90`. Format verificat el 29/11 des del runner. L'estat (última lectura, errors) va a la branca `estat-29n` per no publicar Pages a cada lectura. Els municipis en mode manual no se sobreescriuen, i si el Ministeri dona un % escrutat més baix que l'últim desat, la lectura s'ignora. El panell permet canviar el mode i engegar o allargar el recol·lector (el token també necessita Actions: Read and write).
 
 **Projecció de regidors:** el panell incorpora el motor de cada simulador (`src/engine/model.ts` amb `DEFAULT_PARAMS`). Si dins d'un simulador s'han canviat els paràmetres, aquell navegador pot mostrar una projecció diferent.
 

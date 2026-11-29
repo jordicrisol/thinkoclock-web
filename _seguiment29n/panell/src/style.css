@@ -29,3 +29,5 @@ input[type=password]{text-align:left}
 .savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tok{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}.row2{display:flex;gap:8px;margin-top:6px}
 footer{margin-top:30px}
+.status .wide{grid-column:1/-1}.mode{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0;padding:8px 10px;border-radius:9px;font-size:13.5px}.mode.a{background:color-mix(in srgb,var(--ok) 12%,transparent)}.mode.m{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+select{font:15px 'Source Sans 3',Arial,sans-serif;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
