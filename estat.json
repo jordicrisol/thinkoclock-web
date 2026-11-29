@@ -1,68 +1,10 @@
 {
- "fase": "llegint",
+ "fase": "esperant",
  "inici": "2026-11-29T18:45:00.000Z",
  "finsA": "2026-11-30T00:15:00.000Z",
- "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46304035819",
- "engegat": "2026-11-29T20:00:57.489Z",
- "ultimaLectura": "2026-11-29T20:00:59.230Z",
- "perMunicipi": {
-  "badalona": {
-   "lectura": "2026-11-29T20:00:59.230Z",
-   "ok": false,
-   "error": "resposta buida del Ministeri (HTTP 202)",
-   "aplicat": false
-  },
-  "roses": {
-   "lectura": "2026-11-29T20:00:59.230Z",
-   "ok": false,
-   "error": "resposta buida del Ministeri (HTTP 202)",
-   "aplicat": false
-  },
-  "manresa": {
-   "lectura": "2026-11-29T20:00:59.230Z",
-   "ok": false,
-   "error": "resposta buida del Ministeri (HTTP 202)",
-   "aplicat": false
-  },
-  "viladecans": {
-   "lectura": "2026-11-29T20:00:59.230Z",
-   "ok": false,
-   "error": "resposta buida del Ministeri (HTTP 202)",
-   "aplicat": false
-  },
-  "granollers": {
-   "lectura": "2026-11-29T20:00:59.230Z",
-   "ok": false,
-   "error": "resposta buida del Ministeri (HTTP 202)",
-   "aplicat": false
-  }
- },
- "errors": [
-  {
-   "at": "2026-11-29T20:00:59.230Z",
-   "municipi": "granollers",
-   "error": "resposta buida del Ministeri (HTTP 202)"
-  },
-  {
-   "at": "2026-11-29T20:00:59.230Z",
-   "municipi": "viladecans",
-   "error": "resposta buida del Ministeri (HTTP 202)"
-  },
-  {
-   "at": "2026-11-29T20:00:59.230Z",
-   "municipi": "manresa",
-   "error": "resposta buida del Ministeri (HTTP 202)"
-  },
-  {
-   "at": "2026-11-29T20:00:59.230Z",
-   "municipi": "roses",
-   "error": "resposta buida del Ministeri (HTTP 202)"
-  },
-  {
-   "at": "2026-11-29T20:00:59.230Z",
-   "municipi": "badalona",
-   "error": "resposta buida del Ministeri (HTTP 202)"
-  }
- ],
- "properaLectura": "2026-11-29T20:02:59.230Z"
+ "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46304260489",
+ "engegat": "2026-11-29T20:03:42.321Z",
+ "ultimaLectura": null,
+ "perMunicipi": {},
+ "errors": []
 }
