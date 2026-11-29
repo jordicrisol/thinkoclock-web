@@ -23,7 +23,7 @@ Només fa servir resultats públics de l'escrutini provisional del 29N. No hi ha
 |---|---|---|
 | Dades per municipi | `dades29n/<slug>.json` (públic) | Cens, votants, nuls, blancs, vots per candidatura, % escrutat, hora, versió i origen |
 | Pont dels simuladors | `dades29n/pont.js` | Lectura cada minut i barra d'estat a cada simulador |
-| Panell | `_seguiment29n/panell/` → `simulador29n/index.html` (xifrat) | Fitxes, comparació amb el 23J, projecció de regidors, entrada manual |
+| Panell | `_seguiment29n/panell/` → `simulador29n/index.html` (xifrat) | Fitxes, comparació amb el 23J, projecció de regidors, entrada manual, PDF per municipi (botó «PDF per enviar»: al mòbil obre el menú de compartir; només inclou aquell municipi) |
 | Configuració | `_seguiment29n/municipis.json` | Municipis, carpetes, claus i candidatures del 29N |
 | Connexió dels simuladors | `_seguiment29n/scripts/connecta-simuladors.mjs` | Injecta el pont a les pàgines d'accés i als `publish.mjs` (idempotent) |
 | Publicació del panell | `.github/workflows/panell-29n.yml` | Xifra el panell amb el secret `PANELL_29N_PW`. El 29/11 es comprova cada 10 minuts |

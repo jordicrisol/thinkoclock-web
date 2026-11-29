@@ -4,7 +4,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { webcrypto as c 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const pw = process.env.PANELL_29N_PW; if (!pw) { console.error('ERROR: falta el secret PANELL_29N_PW'); process.exit(2); }
 const out = process.env.OUT || path.join(here, '../../simulador29n/index.html');
-const r = await esbuild.build({ entryPoints: [path.join(here, 'src/main.ts')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020',
+const r = await esbuild.build({ entryPoints: [path.join(here, 'src/main.ts')], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', external: ['html2canvas', 'dompurify', 'canvg'],
   define: { __API__: JSON.stringify(process.env.PANELL_API || '') }, loader: { '.json': 'json' } });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const css = fs.readFileSync(path.join(here, 'src/style.css'), 'utf8');

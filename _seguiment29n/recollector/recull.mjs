@@ -97,6 +97,7 @@ async function readMunicipi(m) {
     escrutat: Math.round(pct * 100) / 100, mesesEscrutades: n(e.mesasEscrutadas), meses: s.numMesas,
     cens: n(s.censoNoche) || n(s.censoINE), votants: n(e.votosTotales), nuls: n(e.votosNulos), blancs: n(e.votosBlancos),
     vots_candidatures: n(e.votosPartidos), candidatures: rows, detall,
+    participacio: n(e.participacion) || null, censEscrutat: n(e.censoNocheEscrutado) || null,
   };
 }
 
@@ -149,7 +150,7 @@ async function cycle(state) {
       if (cur && cur.mode === 'manual') { st.aplicat = false; st.motiu = 'mode manual: no es sobreescriu'; continue; }
       if (cur && cur.origen === 'automatic' && r.escrutat < (cur.escrutat || 0)) { st.aplicat = false; st.motiu = `el Ministeri dona menys % escrutat (${r.escrutat}) que l'últim desat (${cur.escrutat}); s'ignora`; continue; }
       const d = { municipi: m.nom, slug: m.slug, codiINE: m.ine, eleccio: CFG.eleccio, mode: 'auto', origen: 'automatic', actualitzat: now, versio: (cur?.versio || 0) + 1,
-        escrutat: r.escrutat, cens: r.cens, votants: r.votants, nuls: r.nuls, blancs: r.blancs, candidatures: r.candidatures, estat: 'provisional',
+        escrutat: r.escrutat, cens: r.cens, censEscrutat: r.censEscrutat, participacio: r.participacio, votants: r.votants, nuls: r.nuls, blancs: r.blancs, candidatures: r.candidatures, estat: 'provisional',
         ministeri: { envio: r.envio, data: r.dataMinisteri, meses: r.meses, mesesEscrutades: r.mesesEscrutades, quadra, detall: r.detall } };
       if (cur && cur.origen === 'automatic' && sig(cur) === sig(d)) { st.aplicat = false; st.motiu = 'sense canvis'; continue; }
       files.push({ path: `dades29n/${m.slug}.json`, content: JSON.stringify(d, null, 1) + '\n' });

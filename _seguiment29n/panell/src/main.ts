@@ -1,6 +1,7 @@
 // Panell global 29N · Think O'Clock. Només resultats públics. Cap contrasenya ni token al codi.
 import CFG from '../../municipis.json';
 import { MOTORS } from './motors';
+import { makePdf, sharePdf } from './pdf';
 
 declare const __API__: string;
 const API = __API__ || 'https://api.github.com';
@@ -12,7 +13,7 @@ interface Cand { nom: string; familia: string; vots: number }
 interface Dades {
   municipi: string; slug: string; codiINE: string; eleccio: string; origen: 'cap' | 'manual' | 'automatic';
   actualitzat: string | null; versio: number; escrutat: number; cens: number | null; votants: number; nuls: number; blancs: number;
-  candidatures: Cand[]; estat?: string; mode?: 'auto' | 'manual';
+  candidatures: Cand[]; estat?: string; mode?: 'auto' | 'manual'; participacio?: number | null; censEscrutat?: number | null;
 }
 type Mun = (typeof CFG.municipis)[number];
 const MUNS: Mun[] = CFG.municipis;
@@ -73,6 +74,13 @@ async function refresh() {
 }
 
 /* ------------------------------------------------------------- càlculs */
+/** Participació sobre el cens de les meses escrutades (la que dona el Ministeri). Amb dades manuals parcials no se sap: es marca. */
+function partic(d: Dades): { v: number | null; nota: string } {
+  if (d.participacio) return { v: d.participacio, nota: '' };
+  if (d.censEscrutat) return { v: (100 * d.votants) / d.censEscrutat, nota: '' };
+  if (!d.cens || !d.votants) return { v: null, nota: '' };
+  return { v: (100 * d.votants) / d.cens, nota: (d.escrutat || 0) < 99.5 ? 'sobre el cens total' : '' };
+}
 function shares(d: Dades) {
   const by: Record<string, number> = {}; let cand = 0;
   for (const c of d.candidatures) { by[c.familia] = (by[c.familia] || 0) + (c.vots || 0); cand += c.vots || 0; }
@@ -95,7 +103,7 @@ function card(m: Mun) {
   if (!d) return `<article class="card"><h3>${m.nom}</h3><p class="mute">Sense lectura del fitxer de dades.</p></article>`;
   const has = d.origen !== 'cap' && d.candidatures.some((c) => c.vots > 0);
   const { by, sh } = shares(d);
-  const part = d.cens ? (100 * d.votants) / d.cens : null;
+  const pp = partic(d), part = pp.v;
   const g = M.g23, part23 = g.census && g.voters ? (100 * g.voters) / g.census : null;
   const fams = Array.from(new Set([...d.candidatures.map((c) => c.familia)]));
   const rows = fams.map((f) => {
@@ -120,12 +128,12 @@ function card(m: Mun) {
   return `<article class="card" id="card-${m.slug}">
     <header><h3>${m.nom}</h3>${badge}</header>
     <div class="kpi"><div><span class="k">Escrutat</span><b>${has ? pc(d.escrutat, 2) : '–'}</b></div>
-      <div><span class="k">Participació</span><b>${has ? pc(part) : '–'}</b><span class="mute small">23J ${pc(part23)}</span></div>
+      <div><span class="k">Participació</span><b>${has ? pc(part) : '–'}</b><span class="mute small">${has && pp.nota ? pp.nota + ' · ' : ''}23J ${pc(part23)}</span></div>
       <div><span class="k">Actualitzat</span><b>${has ? hm(d.actualitzat) : '–'}</b><span class="small ${pubOk ? 'mute' : 'warn'}">v${d.versio}${has ? (pubOk ? ' · als simuladors' : token() ? ' · publicant-se (1–2 min)…' : ' · només en aquest navegador') : ''}</span></div></div>
     <table><thead><tr><th>Espai</th><th class="n">Vots</th><th class="n">29N</th><th class="n">23J</th><th class="n">Δ pp</th></tr></thead><tbody>${rows}</tbody></table>
     ${modeBox}
     <p class="eb">Projecció de regidors (model del simulador)</p>${seats}
-    <p class="small"><a href="${m.url}" target="_blank" rel="noopener">Obrir el simulador →</a></p>
+    <div class="cardfoot"><button class="btn solid small" data-pdf="${m.slug}" ${has ? '' : 'disabled'}>PDF per enviar</button><a class="small" href="${m.url}" target="_blank" rel="noopener">Obrir el simulador →</a></div>
   </article>`;
 }
 
@@ -159,6 +167,20 @@ async function restart() {
     await gh(`/repos/${REPO}/actions/workflows/recollector-29n.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: BRANCH, inputs: { fins_a: fins } }) });
     m.innerHTML = `<span class="ok">Engegat fins a les ${fins}. Apareixerà en marxa en menys d'un minut.</span>`;
   } catch (e: any) { m.innerHTML = `<span class="warn">${e.status === 403 ? 'El token no té permís Actions: Read and write.' : esc(e.message)}</span>`; }
+}
+async function pdfFor(slug: string) {
+  const m = MUNS.find((x) => x.slug === slug)!, d = cur[slug], M = MOTORS[slug]; if (!d) return;
+  const { by, sh } = shares(d), g = M.g23;
+  const fams = Array.from(new Set(d.candidatures.map((c) => c.familia)));
+  const F = (f: string) => M.families[f] || ({ short: f, color: '#999999' } as any);
+  const p = projection(slug, d);
+  let seats = null, ple = null, maj = null;
+  if (p) { const order = M.seatOrder.filter((f) => p.seats[f]); ple = Object.values(p.seats).reduce((a, b) => a + b, 0); maj = Math.floor(ple / 2) + 1; seats = order.map((f) => ({ short: F(f).short, color: F(f).color, n: p.seats[f] })); }
+  const pdf = makePdf({ municipi: m.nom, actualitzat: d.actualitzat, origen: d.origen, escrutat: d.escrutat, participacio: partic(d).v, participacioNota: partic(d).nota,
+    participacio23: g.census && g.voters ? (100 * g.voters) / g.census : null, cens: d.cens, votants: d.votants, nuls: d.nuls, blancs: d.blancs,
+    rows: fams.map((f) => ({ short: F(f).short, color: F(f).color, vots: by[f] ?? 0, pct: sh[f] ?? 0, pct23: g.shares[f] ?? 0, dif: (sh[f] ?? 0) - (g.shares[f] ?? 0) })),
+    seats, ple, majoria: maj, focus: F(M.focus).short });
+  await sharePdf(pdf, `${m.nom} · 29N`);
 }
 async function setMode(slug: string, to: 'auto' | 'manual') {
   if (!token()) { alert('Per canviar el mode cal el token.'); return; }
@@ -297,6 +319,7 @@ document.addEventListener('change', (e) => { const t = e.target as HTMLElement; 
 document.addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest('button'); if (!b) return;
   if (b.id === 'restart') restart();
+  if (b.dataset.pdf) pdfFor(b.dataset.pdf);
   if (b.dataset.mode) setMode(b.dataset.mode, b.dataset.to as 'auto' | 'manual');
 });
 $('#save').addEventListener('click', saveAll);
