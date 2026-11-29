@@ -1,11 +1,9 @@
-name: Comprovació 29N (19:00)
+name: Verificació temporal 29N
 # Comprova que el panell i els 5 simuladors estan a punt. Si alguna cosa falla, obre una incidència (avís per correu)
 # i el workflow acaba en vermell.
 on:
-  schedule:
-    - cron: '35 17 29 11 *'   # 18:35 hora de Madrid
-    - cron: '50 17 29 11 *'   # 18:50 hora de Madrid (per si GitHub s'endarrereix)
-  workflow_dispatch:
+  push:
+    branches: [verif-29n]
 permissions:
   contents: read
   issues: write
@@ -30,12 +28,6 @@ jobs:
             D=$(get $S/dades29n/$s.json); if echo "$D" | jq -e '.slug and (.versio|type=="number") and (.candidatures|length>0)' >/dev/null 2>&1; then ok "Dades de $s ($(echo "$D" | jq -r '"v\(.versio), \(.origen), \(.escrutat)%"'))"; else err "Fitxer de dades de $s il·legible ($S/dades29n/$s.json)"; fi
             get $S/$p/ | grep -q "data-mun=\"$s\"" && ok "Simulador $p connectat" || err "El simulador $S/$p/ no té el pont del 29N"
           done
-          printf "## Comprovació 29N\n$E$OK\n" >> $GITHUB_STEP_SUMMARY
+          printf "$E$OK\n"; printf "## Comprovació 29N\n$E$OK\n" >> $GITHUB_STEP_SUMMARY
           printf "$E" > errors.txt; printf "$OK" > oks.txt
           [ -z "$E" ]
-      - name: Avisar si falla
-        if: failure()
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          { echo "La comprovació automàtica de la nit electoral ha trobat problemes:"; cat errors.txt; echo; echo "Correcte:"; cat oks.txt; echo; echo "Execució: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > cos.md
-          gh issue create --title "⚠️ 29N: la comprovació automàtica ha trobat problemes ($(TZ=Europe/Madrid date +%H:%M))" --body-file cos.md --assignee jordicrisol || gh issue create --title "⚠️ 29N: la comprovació automàtica ha trobat problemes" --body-file cos.md
