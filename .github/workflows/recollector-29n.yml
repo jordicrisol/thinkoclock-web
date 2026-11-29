@@ -21,6 +21,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
+      - name: Instal·lar el control del navegador (per a la protecció anti-robots del Ministeri)
+        shell: cmd
+        run: cd _seguiment29n\recollector && npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@23
       - name: Llegir el Ministeri cada 2 minuts
         shell: cmd
         env:

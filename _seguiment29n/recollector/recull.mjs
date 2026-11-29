@@ -44,16 +44,52 @@ function nightTime(hhmm, ref = new Date()) {
 const scopeId = (c, l) => Number(String(c) + l).toString(16).padStart(24, '0');
 const n = (x) => (x == null ? 0 : typeof x === 'number' ? x : typeof x === 'object' ? n(x.pro != null ? x.pro : x.def) : +String(x).replace(',', '.') || 0);
 const HDR = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', Accept: 'application/json, text/plain, */*', 'Accept-Language': 'es-ES,es;q=0.9', 'Cache-Control': 'no-cache' };
+/* El 29/11 a les 21:00 el Ministeri va activar una protecció anti-robots (AWS WAF: HTTP 202 buit).
+   Quan passa, es llegeix a través d'un navegador real del runner (Edge o Chrome) que resol la comprovació
+   i fa les peticions des de la mateixa web de resultats. */
+let useBrowser = !!process.env.MIR_NAVEGADOR, browser = null, page = null, visible = !!process.env.MIR_VISIBLE, browserFails = 0;
+const EXES = [process.env.MIR_EXE, 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome'].filter(Boolean);
+async function openBrowser() {
+  if (browser) { try { await browser.close(); } catch {} }
+  const pp = (await import('puppeteer-core')).default;
+  const exe = EXES.find((e) => fs.existsSync(e)); if (!exe) throw new Error('no trobo Edge ni Chrome al runner');
+  browser = await pp.launch({ executablePath: exe, headless: visible ? false : 'new', defaultViewport: { width: 1280, height: 900 },
+    args: ['--no-first-run', '--no-default-browser-check', '--disable-blink-features=AutomationControlled', '--window-size=1280,900'] });
+  page = await browser.newPage();
+  await page.setUserAgent(HDR['User-Agent'].replace('Chrome/131.0', 'Chrome/131.0.0.0') + ' Edg/131.0.0.0');
+  await page.evaluateOnNewDocument(() => { Object.defineProperty(navigator, 'webdriver', { get: () => undefined }); });
+  await page.goto(BASES[0], { waitUntil: 'networkidle2', timeout: 60000 }).catch(() => {});
+  await sleep(4000);
+  log(`navegador obert (${visible ? 'visible' : 'ocult'}): ${exe}`);
+}
+async function mirBrowser(pathname) {
+  for (let i = 0; i < 3; i++) {
+    if (!page) await openBrowser();
+    let r;
+    try {
+      r = await page.evaluate(async (u) => { const x = await fetch(u, { cache: 'no-store', credentials: 'include', headers: { Accept: 'application/json, text/plain, */*' } }); return { s: x.status, t: await x.text() }; }, BASES[0] + pathname);
+    } catch (e) { r = { s: 0, t: '', e: e.message }; }
+    if (r.s === 200 && r.t.trim()) { try { const j = JSON.parse(r.t); browserFails = 0; return j; } catch { /* incompleta */ } }
+    // comprovació anti-robots pendent: es torna a carregar la web perquè el navegador la resolgui
+    log(`navegador: resposta ${r.s} ${r.t.length}B${r.e ? ' ' + r.e : ''}; recarrego la web`);
+    try { await page.goto(BASES[0], { waitUntil: 'networkidle2', timeout: 60000 }); } catch { page = null; }
+    await sleep(5000);
+  }
+  browserFails++;
+  if (browserFails >= 2 && !visible) { visible = true; page = null; log('el navegador ocult no passa la protecció: n\'obro un de visible'); }
+  throw new Error('la protecció anti-robots del Ministeri no deixa llegir (navegador)');
+}
 async function mir(pathname) {
+  if (useBrowser) return mirBrowser(pathname);
   let last;
-  // es proven les dues adreces del Ministeri, primer tal qual i després amb un paràmetre anti-memòria cau;
-  // una resposta buida o mig tallada (passa en moments de càrrega) compta com a error i es prova la següent
   for (const b of BASES) for (const bust of [false, true]) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
     try {
       const u = b + pathname + (bust ? `?t=${Date.now()}` : '');
       const r = await fetch(u, { headers: { ...HDR, Referer: b }, signal: ctl.signal });
       const txt = await r.text();
+      if (r.status === 202 && !txt.trim()) { log('protecció anti-robots detectada (HTTP 202): passo a llegir amb el navegador'); useBrowser = true; return mirBrowser(pathname); }
       if (!r.ok) { last = new Error(`HTTP ${r.status}${/cloudfront|Request blocked/i.test(txt) ? ' (bloqueig)' : ''}`); continue; }
       if (!txt.trim()) { last = new Error(`resposta buida del Ministeri (HTTP ${r.status})`); continue; }
       try { return JSON.parse(txt); } catch { last = new Error(`resposta incompleta del Ministeri (${txt.length} bytes)`); continue; }
