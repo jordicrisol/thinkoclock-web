@@ -30,8 +30,8 @@ jobs:
             D=$(get $S/dades29n/$s.json); if echo "$D" | jq -e '.slug and (.versio|type=="number") and (.candidatures|length>0)' >/dev/null 2>&1; then ok "Dades de $s ($(echo "$D" | jq -r '"v\(.versio), \(.origen), \(.escrutat)%"'))"; else err "Fitxer de dades de $s il·legible ($S/dades29n/$s.json)"; fi
             get $S/$p/ | grep -q "data-mun=\"$s\"" && ok "Simulador $p connectat" || err "El simulador $S/$p/ no té el pont del 29N"
           done
-          printf "## Comprovació 29N\n$E$OK\n" >> $GITHUB_STEP_SUMMARY
-          printf "$E" > errors.txt; printf "$OK" > oks.txt
+          printf '## Comprovació 29N\n%b%b\n' "$E" "$OK" >> $GITHUB_STEP_SUMMARY
+          printf '%b\n' "$E" > errors.txt; printf '%b\n' "$OK" > oks.txt; printf '%b%b\n' "$E" "$OK"
           [ -z "$E" ]
       - name: Avisar si falla
         if: failure()
