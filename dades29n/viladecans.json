@@ -5,50 +5,50 @@
  "eleccio": "G2026-29N",
  "mode": "auto",
  "origen": "automatic",
- "actualitzat": "2026-11-29T21:08:48.058Z",
- "versio": 14,
- "escrutat": 51.16,
+ "actualitzat": "2026-11-29T21:10:48.058Z",
+ "versio": 15,
+ "escrutat": 58.13,
  "cens": 52081,
- "censEscrutat": 25458,
- "participacio": 81.65,
- "votants": 20789,
- "nuls": 205,
- "blancs": 285,
+ "censEscrutat": 29100,
+ "participacio": 81.87,
+ "votants": 23825,
+ "nuls": 239,
+ "blancs": 323,
  "candidatures": [
   {
    "nom": "PSC",
    "familia": "PSC",
-   "vots": 6888
+   "vots": 7839
   },
   {
    "nom": "PP",
    "familia": "PP",
-   "vots": 3980
+   "vots": 4624
   },
   {
    "nom": "Vox",
    "familia": "VOX",
-   "vots": 2772
+   "vots": 3163
   },
   {
    "nom": "Sumar / Frente Amplio",
    "familia": "COM",
-   "vots": 1723
+   "vots": 1970
   },
   {
    "nom": "ERC + Podem",
    "familia": "ERC",
-   "vots": 3627
+   "vots": 4150
   },
   {
    "nom": "Junts",
    "familia": "JUN",
-   "vots": 548
+   "vots": 641
   },
   {
    "nom": "Alhora",
    "familia": "ALT",
-   "vots": 78
+   "vots": 88
   },
   {
    "nom": "PACMA",
@@ -58,81 +58,81 @@
   {
    "nom": "Altres",
    "familia": "ALT",
-   "vots": 683
+   "vots": 788
   }
  ],
  "estat": "provisional",
  "ministeri": {
-  "envio": 42,
-  "data": "2026-11-29T21:06:39.012+00:00",
+  "envio": 43,
+  "data": "2026-11-29T21:09:39.011+00:00",
   "meses": 86,
-  "mesesEscrutades": 44,
+  "mesesEscrutades": 50,
   "quadra": true,
   "detall": [
    {
     "codi": "41",
     "sigles": "PSC",
-    "vots": 6888,
+    "vots": 7839,
     "fila": "PSC"
    },
    {
     "codi": "46",
     "sigles": "PP",
-    "vots": 3980,
+    "vots": 4624,
     "fila": "PP"
    },
    {
     "codi": "43",
     "sigles": "ERC",
-    "vots": 3627,
+    "vots": 4150,
     "fila": "ERC + Podem"
    },
    {
     "codi": "6",
     "sigles": "VOX",
-    "vots": 2772,
+    "vots": 3163,
     "fila": "Vox"
    },
    {
     "codi": "45",
     "sigles": "COMUNS-FRONT AMPLI",
-    "vots": 1723,
+    "vots": 1970,
     "fila": "Sumar / Frente Amplio"
    },
    {
     "codi": "42",
     "sigles": "JxCat",
-    "vots": 548,
+    "vots": 641,
     "fila": "Junts"
    },
    {
     "codi": "3",
     "sigles": "SALF",
-    "vots": 484,
+    "vots": 556,
     "fila": "Altres"
    },
    {
     "codi": "2",
     "sigles": "FO",
-    "vots": 101,
+    "vots": 114,
+    "fila": "Altres"
+   },
+   {
+    "codi": "47",
+    "sigles": "D21",
+    "vots": 91,
     "fila": "Altres"
    },
    {
     "codi": "48",
     "sigles": "ALHORA",
-    "vots": 78,
+    "vots": 88,
     "fila": "Alhora"
-   },
-   {
-    "codi": "47",
-    "sigles": "D21",
-    "vots": 77,
-    "fila": "Altres"
    },
    {
     "codi": "44",
     "sigles": "PCTC",
-    "vots": 21,
+    "vots": 27,
     "fila": "Altres"
    }
   ]
