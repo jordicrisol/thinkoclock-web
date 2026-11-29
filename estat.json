@@ -4,59 +4,59 @@
  "finsA": "2026-11-30T00:15:00.000Z",
  "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46307448192",
  "engegat": "2026-11-29T20:36:46.119Z",
- "ultimaLectura": "2026-11-29T20:56:48.011Z",
+ "ultimaLectura": "2026-11-29T20:58:48.013Z",
  "perMunicipi": {
   "badalona": {
-   "lectura": "2026-11-29T20:56:48.011Z",
+   "lectura": "2026-11-29T20:58:48.013Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 64.84,
-   "envio": 38,
+   "escrutatMinisteri": 68.35,
+   "envio": 39,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:56:48.011Z"
+   "desat": "2026-11-29T20:58:48.013Z"
   },
   "roses": {
-   "lectura": "2026-11-29T20:56:48.011Z",
+   "lectura": "2026-11-29T20:58:48.013Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 36.84,
-   "envio": 38,
+   "escrutatMinisteri": 42.1,
+   "envio": 39,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:56:48.011Z"
+   "desat": "2026-11-29T20:58:48.013Z"
   },
   "manresa": {
-   "lectura": "2026-11-29T20:56:48.011Z",
+   "lectura": "2026-11-29T20:58:48.013Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 62.19,
-   "envio": 38,
+   "escrutatMinisteri": 67.07,
+   "envio": 39,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:56:48.011Z"
+   "desat": "2026-11-29T20:58:48.013Z"
   },
   "viladecans": {
-   "lectura": "2026-11-29T20:56:48.011Z",
+   "lectura": "2026-11-29T20:58:48.013Z",
    "ok": true,
    "error": null,
-   "escrutatMinisteri": 40.69,
-   "envio": 38,
+   "escrutatMinisteri": 43.02,
+   "envio": 39,
    "aplicat": true,
    "motiu": "desat",
-   "desat": "2026-11-29T20:56:48.011Z"
+   "desat": "2026-11-29T20:58:48.013Z"
   },
   "granollers": {
-   "lectura": "2026-11-29T20:56:48.011Z",
+   "lectura": "2026-11-29T20:58:48.013Z",
    "ok": true,
    "error": null,
    "escrutatMinisteri": 51.42,
    "envio": 38,
-   "aplicat": true,
-   "motiu": "desat",
+   "aplicat": false,
+   "motiu": "sense canvis",
    "desat": "2026-11-29T20:56:48.011Z"
   }
  },
  "errors": [],
- "properaLectura": "2026-11-29T20:58:48.011Z"
+ "properaLectura": "2026-11-29T21:00:48.013Z"
 }
