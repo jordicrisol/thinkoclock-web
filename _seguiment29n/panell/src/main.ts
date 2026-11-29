@@ -133,7 +133,7 @@ function card(m: Mun) {
     <table><thead><tr><th>Espai</th><th class="n">Vots</th><th class="n">29N</th><th class="n">23J</th><th class="n">Δ pp</th></tr></thead><tbody>${rows}</tbody></table>
     ${modeBox}
     <p class="eb">Projecció de regidors (model del simulador)</p>${seats}
-    <div class="cardfoot"><button class="btn solid small" data-pdf="${m.slug}" ${has ? '' : 'disabled'}>PDF per enviar</button><a class="small" href="${m.url}" target="_blank" rel="noopener">Obrir el simulador →</a></div>
+    <div class="cardfoot"><button class="btn solid small" data-pdf="${m.slug}">PDF per enviar</button><a class="small" href="${m.url}" target="_blank" rel="noopener">Obrir el simulador →</a></div>
   </article>`;
 }
 
@@ -173,12 +173,13 @@ async function pdfFor(slug: string) {
   const { by, sh } = shares(d), g = M.g23;
   const fams = Array.from(new Set(d.candidatures.map((c) => c.familia)));
   const F = (f: string) => M.families[f] || ({ short: f, color: '#999999' } as any);
-  const p = projection(slug, d);
+  const has = d.origen !== 'cap' && d.candidatures.some((c) => c.vots > 0);
+  const p = has ? projection(slug, d) : null;
   let seats = null, ple = null, maj = null;
   if (p) { const order = M.seatOrder.filter((f) => p.seats[f]); ple = Object.values(p.seats).reduce((a, b) => a + b, 0); maj = Math.floor(ple / 2) + 1; seats = order.map((f) => ({ short: F(f).short, color: F(f).color, n: p.seats[f] })); }
-  const pdf = makePdf({ municipi: m.nom, actualitzat: d.actualitzat, origen: d.origen, escrutat: d.escrutat, participacio: partic(d).v, participacioNota: partic(d).nota,
-    participacio23: g.census && g.voters ? (100 * g.voters) / g.census : null, cens: d.cens, votants: d.votants, nuls: d.nuls, blancs: d.blancs,
-    rows: fams.map((f) => ({ short: F(f).short, color: F(f).color, vots: by[f] ?? 0, pct: sh[f] ?? 0, pct23: g.shares[f] ?? 0, dif: (sh[f] ?? 0) - (g.shares[f] ?? 0) })),
+  const pdf = makePdf({ municipi: m.nom, actualitzat: d.actualitzat, origen: d.origen, escrutat: has ? d.escrutat : null, participacio: has ? partic(d).v : null, participacioNota: partic(d).nota,
+    participacio23: g.census && g.voters ? (100 * g.voters) / g.census : null, cens: d.cens, votants: has ? d.votants : null, nuls: has ? d.nuls : null, blancs: has ? d.blancs : null,
+    rows: fams.map((f) => ({ short: F(f).short, color: F(f).color, vots: has ? by[f] ?? 0 : null, pct: has ? sh[f] ?? 0 : null, pct23: g.shares[f] ?? 0, dif: has ? (sh[f] ?? 0) - (g.shares[f] ?? 0) : null })),
     seats, ple, majoria: maj, focus: F(M.focus).short });
   await sharePdf(pdf, `${m.nom} · 29N`);
 }
