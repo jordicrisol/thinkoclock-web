@@ -5,45 +5,45 @@
  "eleccio": "G2026-29N",
  "mode": "auto",
  "origen": "automatic",
- "actualitzat": "2026-11-29T20:56:48.011Z",
- "versio": 13,
- "escrutat": 64.84,
+ "actualitzat": "2026-11-29T20:58:48.013Z",
+ "versio": 14,
+ "escrutat": 68.35,
  "cens": 157379,
- "censEscrutat": 98020,
- "participacio": 77.54,
- "votants": 76008,
- "nuls": 621,
- "blancs": 930,
+ "censEscrutat": 103573,
+ "participacio": 77.58,
+ "votants": 80353,
+ "nuls": 661,
+ "blancs": 980,
  "candidatures": [
   {
    "nom": "PSC",
    "familia": "PSC",
-   "vots": 23934
+   "vots": 25246
   },
   {
    "nom": "PP (Albiol)",
    "familia": "PP",
-   "vots": 17050
+   "vots": 17982
   },
   {
    "nom": "Sumar / Frente Amplio",
    "familia": "COM",
-   "vots": 6205
+   "vots": 6600
   },
   {
    "nom": "ERC + Podem",
    "familia": "ERC",
-   "vots": 13423
+   "vots": 14285
   },
   {
    "nom": "Vox",
    "familia": "VOX",
-   "vots": 7530
+   "vots": 7931
   },
   {
    "nom": "Junts",
    "familia": "JUN",
-   "vots": 3812
+   "vots": 4033
   },
   {
    "nom": "PACMA",
@@ -53,81 +53,81 @@
   {
    "nom": "Altres",
    "familia": "ALT",
-   "vots": 2503
+   "vots": 2635
   }
  ],
  "estat": "provisional",
  "ministeri": {
-  "envio": 38,
-  "data": "2026-11-29T20:54:39.012+00:00",
+  "envio": 39,
+  "data": "2026-11-29T20:57:39.010+00:00",
   "meses": 256,
-  "mesesEscrutades": 166,
+  "mesesEscrutades": 175,
   "quadra": true,
   "detall": [
    {
     "codi": "41",
     "sigles": "PSC",
-    "vots": 23934,
+    "vots": 25246,
     "fila": "PSC"
    },
    {
     "codi": "46",
     "sigles": "PP",
-    "vots": 17050,
+    "vots": 17982,
     "fila": "PP (Albiol)"
    },
    {
     "codi": "43",
     "sigles": "ERC",
-    "vots": 13423,
+    "vots": 14285,
     "fila": "ERC + Podem"
    },
    {
     "codi": "6",
     "sigles": "VOX",
-    "vots": 7530,
+    "vots": 7931,
     "fila": "Vox"
    },
    {
     "codi": "45",
     "sigles": "COMUNS-FRONT AMPLI",
-    "vots": 6205,
+    "vots": 6600,
     "fila": "Sumar / Frente Amplio"
    },
    {
     "codi": "42",
     "sigles": "JxCat",
-    "vots": 3812,
+    "vots": 4033,
     "fila": "Junts"
    },
    {
     "codi": "3",
     "sigles": "SALF",
-    "vots": 1345,
+    "vots": 1427,
     "fila": "Altres"
    },
    {
     "codi": "48",
     "sigles": "ALHORA",
-    "vots": 583,
+    "vots": 613,
     "fila": "Altres"
    },
    {
     "codi": "2",
     "sigles": "FO",
-    "vots": 282,
+    "vots": 290,
     "fila": "Altres"
    },
    {
     "codi": "47",
     "sigles": "D21",
-    "vots": 172,
+    "vots": 180,
     "fila": "Altres"
    },
    {
     "codi": "44",
     "sigles": "PCTC",
-    "vots": 121,
+    "vots": 125,
     "fila": "Altres"
    }
   ]
