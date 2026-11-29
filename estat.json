@@ -4,20 +4,20 @@
  "finsA": "2026-11-30T00:15:00.000Z",
  "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46304260489",
  "engegat": "2026-11-29T20:03:42.321Z",
- "ultimaLectura": "2026-11-29T20:07:43.960Z",
+ "ultimaLectura": "2026-11-29T20:09:43.974Z",
  "perMunicipi": {
   "badalona": {
-   "lectura": "2026-11-29T20:07:43.960Z",
+   "lectura": "2026-11-29T20:09:43.974Z",
    "ok": true,
    "error": null,
    "escrutatMinisteri": 4.68,
    "envio": 22,
-   "aplicat": true,
-   "motiu": "desat",
+   "aplicat": false,
+   "motiu": "sense canvis",
    "desat": "2026-11-29T20:07:43.960Z"
   },
   "roses": {
-   "lectura": "2026-11-29T20:07:43.960Z",
+   "lectura": "2026-11-29T20:09:43.974Z",
    "ok": true,
    "error": null,
    "escrutatMinisteri": 0,
@@ -26,7 +26,7 @@
    "motiu": "el Ministeri encara no ha publicat vots"
   },
   "manresa": {
-   "lectura": "2026-11-29T20:07:43.960Z",
+   "lectura": "2026-11-29T20:09:43.974Z",
    "ok": true,
    "error": null,
    "escrutatMinisteri": 3.65,
@@ -36,17 +36,17 @@
    "desat": "2026-11-29T20:05:43.953Z"
   },
   "viladecans": {
-   "lectura": "2026-11-29T20:07:43.960Z",
+   "lectura": "2026-11-29T20:09:43.974Z",
    "ok": true,
    "error": null,
    "escrutatMinisteri": 1.16,
    "envio": 22,
-   "aplicat": true,
-   "motiu": "desat",
+   "aplicat": false,
+   "motiu": "sense canvis",
    "desat": "2026-11-29T20:07:43.960Z"
   },
   "granollers": {
-   "lectura": "2026-11-29T20:07:43.960Z",
+   "lectura": "2026-11-29T20:09:43.974Z",
    "ok": true,
    "error": null,
    "escrutatMinisteri": 0,
@@ -56,5 +56,5 @@
   }
  },
  "errors": [],
- "properaLectura": "2026-11-29T20:09:43.960Z"
+ "properaLectura": "2026-11-29T20:11:43.974Z"
 }
