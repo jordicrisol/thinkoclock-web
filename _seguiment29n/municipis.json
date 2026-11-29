@@ -1,0 +1,241 @@
+{
+ "eleccio": "G2026-29N",
+ "municipis": [
+  {
+   "slug": "badalona",
+   "nom": "Badalona",
+   "ine": "08015",
+   "font": "_badalona",
+   "publicat": "badalona2027",
+   "url": "https://thinkoclock.eu/badalona2027/",
+   "clauLocal": "badalona2027.v1",
+   "clauSessio": "b2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP (Albiol)",
+     "familia": "PP"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
+  },
+  {
+   "slug": "roses",
+   "nom": "Roses",
+   "ine": "17152",
+   "font": "_roses",
+   "publicat": "roses2027",
+   "url": "https://thinkoclock.eu/roses2027/",
+   "clauLocal": "roses2027.v1",
+   "clauSessio": "r2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP",
+     "familia": "PP"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "Alhora",
+     "familia": "ALT"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
+  },
+  {
+   "slug": "manresa",
+   "nom": "Manresa",
+   "ine": "08113",
+   "font": "_manresa",
+   "publicat": "manresa2027",
+   "url": "https://thinkoclock.eu/manresa2027/",
+   "clauLocal": "manresa2027.v1",
+   "clauSessio": "m2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP",
+     "familia": "PP"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "Alhora",
+     "familia": "ALT"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
+  },
+  {
+   "slug": "viladecans",
+   "nom": "Viladecans",
+   "ine": "08301",
+   "font": "_viladecans2027",
+   "publicat": "viladecans2027",
+   "url": "https://thinkoclock.eu/viladecans2027/",
+   "clauLocal": "viladecans2027.v1",
+   "clauSessio": "v2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP",
+     "familia": "PP"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "Alhora",
+     "familia": "ALT"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
+  },
+  {
+   "slug": "granollers",
+   "nom": "Granollers",
+   "ine": "08096",
+   "font": "_granollers2027",
+   "publicat": "granollers2027",
+   "url": "https://thinkoclock.eu/granollers2027/",
+   "clauLocal": "granollers2027.v1",
+   "clauSessio": "g2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP",
+     "familia": "PP"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "Alhora",
+     "familia": "ALT"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
+  }
+ ]
+}

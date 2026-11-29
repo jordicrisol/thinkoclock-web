@@ -1,0 +1,61 @@
+{
+ "municipi": "Roses",
+ "slug": "roses",
+ "codiINE": "17152",
+ "eleccio": "G2026-29N",
+ "origen": "cap",
+ "actualitzat": null,
+ "versio": 0,
+ "escrutat": 0,
+ "cens": null,
+ "votants": 0,
+ "nuls": 0,
+ "blancs": 0,
+ "candidatures": [
+  {
+   "nom": "PSC",
+   "familia": "PSC",
+   "vots": 0
+  },
+  {
+   "nom": "PP",
+   "familia": "PP",
+   "vots": 0
+  },
+  {
+   "nom": "Vox",
+   "familia": "VOX",
+   "vots": 0
+  },
+  {
+   "nom": "Sumar / Frente Amplio",
+   "familia": "COM",
+   "vots": 0
+  },
+  {
+   "nom": "ERC + Podem",
+   "familia": "ERC",
+   "vots": 0
+  },
+  {
+   "nom": "Junts",
+   "familia": "JUN",
+   "vots": 0
+  },
+  {
+   "nom": "Alhora",
+   "familia": "ALT",
+   "vots": 0
+  },
+  {
+   "nom": "PACMA",
+   "familia": "ALT",
+   "vots": 0
+  },
+  {
+   "nom": "Altres",
+   "familia": "ALT",
+   "vots": 0
+  }
+ ]
+}

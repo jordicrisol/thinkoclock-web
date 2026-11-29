@@ -1,0 +1,41 @@
+name: Comprovació 29N (19:00)
+# Comprova que el panell i els 5 simuladors estan a punt. Si alguna cosa falla, obre una incidència (avís per correu)
+# i el workflow acaba en vermell.
+on:
+  schedule:
+    - cron: '35 17 29 11 *'   # 18:35 hora de Madrid
+    - cron: '50 17 29 11 *'   # 18:50 hora de Madrid (per si GitHub s'endarrereix)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  comprova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprovacions
+        id: c
+        run: |
+          set +e
+          S=https://thinkoclock.eu; E=""; OK=""
+          err(){ E="$E\n- ❌ $1"; }; ok(){ OK="$OK\n- ✅ $1"; }
+          get(){ curl -sfL --max-time 20 -H 'Cache-Control: no-cache' "$1?t=$(date +%s)"; }
+          P=$(get $S/simulador29n/); if echo "$P" | grep -q 'name="panell29n" content="xifrat"'; then ok "Panell publicat i protegit ($S/simulador29n/)"; else err "El panell no està publicat a $S/simulador29n/. Falta el secret PANELL_29N_PW o ha fallat l'Action «Panell 29N · publicar»."; fi
+          R=$(curl -sL --max-time 20 $S/simulador29N); if echo "$R" | grep -q "simulador29n"; then ok "Redirecció de /simulador29N"; else err "La redirecció de /simulador29N no funciona (404.html)."; fi
+          get $S/dades29n/pont.js | grep -q '__pont29n' && ok "Pont dels simuladors (dades29n/pont.js)" || err "No es pot llegir $S/dades29n/pont.js"
+          for m in $(jq -r '.municipis[] | "\(.slug):\(.publicat)"' _seguiment29n/municipis.json); do
+            s=${m%%:*}; p=${m#*:}
+            D=$(get $S/dades29n/$s.json); if echo "$D" | jq -e '.slug and (.versio|type=="number") and (.candidatures|length>0)' >/dev/null 2>&1; then ok "Dades de $s ($(echo "$D" | jq -r '"v\(.versio), \(.origen), \(.escrutat)%"'))"; else err "Fitxer de dades de $s il·legible ($S/dades29n/$s.json)"; fi
+            get $S/$p/ | grep -q "data-mun=\"$s\"" && ok "Simulador $p connectat" || err "El simulador $S/$p/ no té el pont del 29N"
+          done
+          printf "## Comprovació 29N\n$E$OK\n" >> $GITHUB_STEP_SUMMARY
+          printf "$E" > errors.txt; printf "$OK" > oks.txt
+          [ -z "$E" ]
+      - name: Avisar si falla
+        if: failure()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          { echo "La comprovació automàtica de la nit electoral ha trobat problemes:"; cat errors.txt; echo; echo "Correcte:"; cat oks.txt; echo; echo "Execució: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > cos.md
+          gh issue create --title "⚠️ 29N: la comprovació automàtica ha trobat problemes ($(TZ=Europe/Madrid date +%H:%M))" --body-file cos.md --assignee jordicrisol || gh issue create --title "⚠️ 29N: la comprovació automàtica ha trobat problemes" --body-file cos.md
