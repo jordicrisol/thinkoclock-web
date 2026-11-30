@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, '_seguiment29n/municipis.json'), 'utf8'));
-const V = process.env.PONT_V || '1';
+const V = process.env.PONT_V || '3';
 const OLD = 'document.open();document.write(html);document.close();';
 const MARK = '/*pont29n*/';
 let fail = 0;

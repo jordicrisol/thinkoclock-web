@@ -1,0 +1,997 @@
+[
+ {
+  "id": "G2015",
+  "type": "general",
+  "date": "2015-12-20",
+  "label": "Generals 20D 2015",
+  "census": 70276,
+  "voters": 47897,
+  "null": 350,
+  "blank": 302,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Generals: sense vot exterior (CERA), igual que el recompte provisional de l'Interior.",
+  "rows": [
+   {
+    "label": "En Comú Podem",
+    "short": "EN COMÚ",
+    "family": "COM",
+    "votes": 8729
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "C's",
+    "family": "CS",
+    "votes": 8071
+   },
+   {
+    "label": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+    "short": "PSC",
+    "family": "PSC",
+    "votes": 7712
+   },
+   {
+    "label": "Esquerra Republicana de Catalunya-Catalunya Sí",
+    "short": "ERC-Cat Sí",
+    "family": "ERC",
+    "votes": 7396
+   },
+   {
+    "label": "Democràcia i Llibertat. Convergència.Demòcrates.Reagrupament",
+    "short": "DL",
+    "family": "JUN",
+    "votes": 7222
+   },
+   {
+    "label": "Partit Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 6241
+   },
+   {
+    "label": "Unió Democràtica de Catalunya",
+    "short": "unio.cat",
+    "family": "ALT",
+    "votes": 806
+   },
+   {
+    "label": "Partit Animalista contra el Maltractament Animal",
+    "short": "PACMA",
+    "family": "ALT",
+    "votes": 642
+   },
+   {
+    "label": "Recortes Cero",
+    "short": "RECORTES CERO",
+    "family": "ALT",
+    "votes": 121
+   },
+   {
+    "label": "Partit Comunista del Poble de Catalunya",
+    "short": "PCPC",
+    "family": "ALT",
+    "votes": 113
+   },
+   {
+    "label": "Unión Progreso y Democracia",
+    "short": "UPyD",
+    "family": "ALT",
+    "votes": 99
+   },
+   {
+    "label": "Escons en Blanc",
+    "short": "Eb",
+    "family": "ALT",
+    "votes": 93
+   }
+  ]
+ },
+ {
+  "id": "M2015",
+  "type": "municipal",
+  "date": "2015-05-24",
+  "label": "Municipals 2015",
+  "census": 70767,
+  "voters": 39157,
+  "null": 371,
+  "blank": 609,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Ple de 27. CiU 7, CUP 6, Cs 4, PSC 4, ERC-MES 2, PP 2, Ara Reus 2. Denoureus, Movem Reus i Llista Unitària van a llistes locals.",
+  "rows": [
+   {
+    "label": "Convergència i Unió",
+    "short": "CiU",
+    "family": "JUN",
+    "votes": 8307,
+    "seats": 7
+   },
+   {
+    "label": "Candidatura d'Unitat Popular-Poble Actiu",
+    "short": "CUP-PA",
+    "family": "CUP",
+    "votes": 6884,
+    "seats": 6
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "C's",
+    "family": "CS",
+    "votes": 5573,
+    "seats": 4
+   },
+   {
+    "label": "Partit dels Socialistes de Catalunya- Candidatura de Progrés",
+    "short": "PSC-CP",
+    "family": "PSC",
+    "votes": 5334,
+    "seats": 4
+   },
+   {
+    "label": "Reus Esquerra Nacional-Acord Municipal",
+    "short": "ERC-MES-MDC",
+    "family": "ERC",
+    "votes": 3367,
+    "seats": 2
+   },
+   {
+    "label": "Partit Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 3151,
+    "seats": 2
+   },
+   {
+    "label": "Ara",
+    "short": "A",
+    "family": "ARA",
+    "votes": 2443,
+    "seats": 2
+   },
+   {
+    "label": "Denoureus",
+    "short": "DNR",
+    "family": "LOC",
+    "votes": 987,
+    "seats": 0
+   },
+   {
+    "label": "Movem Reus - Assemblea Oberta - Entesa",
+    "short": "MR-AO-E",
+    "family": "LOC",
+    "votes": 960,
+    "seats": 0
+   },
+   {
+    "label": "Llista Unitària",
+    "short": "Llista Unit",
+    "family": "LOC",
+    "votes": 647,
+    "seats": 0
+   },
+   {
+    "label": "Plataforma per Catalunya",
+    "short": "PxC",
+    "family": "ALT",
+    "votes": 524,
+    "seats": 0
+   }
+  ]
+ },
+ {
+  "id": "G2016",
+  "type": "general",
+  "date": "2016-06-26",
+  "label": "Generals 26J 2016",
+  "census": 70482,
+  "voters": 44051,
+  "null": 376,
+  "blank": 345,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Generals: sense vot exterior (CERA), igual que el recompte provisional de l'Interior.",
+  "rows": [
+   {
+    "label": "En Comú Podem-Guanyem el Canvi",
+    "short": "ECP",
+    "family": "COM",
+    "votes": 8402
+   },
+   {
+    "label": "Esquerra Republicana de Catalunya-Catalunya Sí",
+    "short": "ERC-Cat Sí",
+    "family": "ERC",
+    "votes": 7911
+   },
+   {
+    "label": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+    "short": "PSC",
+    "family": "PSC",
+    "votes": 7284
+   },
+   {
+    "label": "Partit Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 6982
+   },
+   {
+    "label": "Convergència Democràtica de Catalunya",
+    "short": "CDC",
+    "family": "JUN",
+    "votes": 5959
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "C's",
+    "family": "CS",
+    "votes": 5716
+   },
+   {
+    "label": "Partit Animalista contra el Maltractament Animal",
+    "short": "PACMA",
+    "family": "ALT",
+    "votes": 895
+   },
+   {
+    "label": "Recortes Cero - Grupo Verde",
+    "short": "RECORTES 0-GV",
+    "family": "ALT",
+    "votes": 128
+   },
+   {
+    "label": "Partit Comunista del Poble de Catalunya",
+    "short": "PCPC",
+    "family": "ALT",
+    "votes": 53
+   }
+  ]
+ },
+ {
+  "id": "G2019A",
+  "type": "general",
+  "date": "2019-04-28",
+  "label": "Generals 28A 2019",
+  "census": 71092,
+  "voters": 53689,
+  "null": 320,
+  "blank": 241,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Generals: sense vot exterior (CERA), igual que el recompte provisional de l'Interior.",
+  "rows": [
+   {
+    "label": "Esquerra Republicana de Catalunya-Sobiranistes",
+    "short": "ERC-SOBIRAN",
+    "family": "ERC",
+    "votes": 12847
+   },
+   {
+    "label": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+    "short": "PSC",
+    "family": "PSC",
+    "votes": 12057
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "Cs",
+    "family": "CS",
+    "votes": 7657
+   },
+   {
+    "label": "En Comú Podem - Guanyem el Canvi",
+    "short": "ECP-GUANYEM",
+    "family": "COM",
+    "votes": 6191
+   },
+   {
+    "label": "Junts per Catalunya-Junts",
+    "short": "JxCAT-JUNTS",
+    "family": "JUN",
+    "votes": 6034
+   },
+   {
+    "label": "VOX",
+    "short": "VOX",
+    "family": "VOX",
+    "votes": 3000
+   },
+   {
+    "label": "Partido Popular / Partit Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 2972
+   },
+   {
+    "label": "Poble Lliure - Som Alternativa - Pirates de Catalunya",
+    "short": "FRONT REPUB",
+    "family": "ALT",
+    "votes": 1105
+   },
+   {
+    "label": "Partit Animalista contra el Maltractament Animal",
+    "short": "PACMA",
+    "family": "ALT",
+    "votes": 979
+   },
+   {
+    "label": "Partit Comunista dels Treballadors de Catalunya",
+    "short": "PCTC",
+    "family": "ALT",
+    "votes": 76
+   },
+   {
+    "label": "Recortes Cero-Grupo Verde",
+    "short": "RECORTES CE",
+    "family": "ALT",
+    "votes": 71
+   },
+   {
+    "label": "Per Un Món Més Just",
+    "short": "PUM+J",
+    "family": "ALT",
+    "votes": 57
+   },
+   {
+    "label": "Convergents",
+    "short": "CNV",
+    "family": "ALT",
+    "votes": 38
+   },
+   {
+    "label": "Partit Comunista del Poble de Catalunya",
+    "short": "PCPC",
+    "family": "ALT",
+    "votes": 24
+   },
+   {
+    "label": "Izquierda en Positivo",
+    "short": "IZQP",
+    "family": "ALT",
+    "votes": 20
+   }
+  ]
+ },
+ {
+  "id": "G2019N",
+  "type": "general",
+  "date": "2019-11-10",
+  "label": "Generals 10N 2019",
+  "census": 71437,
+  "voters": 49166,
+  "null": 293,
+  "blank": 318,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Generals: sense vot exterior (CERA), igual que el recompte provisional de l'Interior.",
+  "rows": [
+   {
+    "label": "Esquerra Republicana de Catalunya-Sobiranistes",
+    "short": "ERC-SOBIRANISTES",
+    "family": "ERC",
+    "votes": 10844
+   },
+   {
+    "label": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+    "short": "PSC",
+    "family": "PSC",
+    "votes": 10111
+   },
+   {
+    "label": "Junts per Catalunya",
+    "short": "JxCAT-JUNTS",
+    "family": "JUN",
+    "votes": 6237
+   },
+   {
+    "label": "En Comú Podem-Guanyem el Canvi",
+    "short": "ECP-GUANYEM",
+    "family": "COM",
+    "votes": 5561
+   },
+   {
+    "label": "VOX",
+    "short": "VOX",
+    "family": "VOX",
+    "votes": 4563
+   },
+   {
+    "label": "Partit Popular / Partido Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 4146
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "CS",
+    "family": "CS",
+    "votes": 3223
+   },
+   {
+    "label": "Candidatura d'Unitat Popular-Per la Ruptura",
+    "short": "CUP-PR",
+    "family": "CUP",
+    "votes": 2903
+   },
+   {
+    "label": "Partit Animalista contra el Maltractament Animal",
+    "short": "PACMA",
+    "family": "ALT",
+    "votes": 741
+   },
+   {
+    "label": "Recortes Cero-Grupo Verde",
+    "short": "RECORTES CERO-GV",
+    "family": "ALT",
+    "votes": 78
+   },
+   {
+    "label": "Per Un Món Més Just",
+    "short": "PUM+J",
+    "family": "ALT",
+    "votes": 72
+   },
+   {
+    "label": "Izquierda en Positivo",
+    "short": "IZQP",
+    "family": "ALT",
+    "votes": 28
+   },
+   {
+    "label": "Partit Comunista del Poble de Catalunya",
+    "short": "PCPC",
+    "family": "ALT",
+    "votes": 24
+   },
+   {
+    "label": "Partit Comunista dels Treballadors de Catalunya",
+    "short": "PCTC",
+    "family": "ALT",
+    "votes": 24
+   }
+  ]
+ },
+ {
+  "id": "M2019",
+  "type": "municipal",
+  "date": "2019-05-26",
+  "label": "Municipals 2019",
+  "census": 71714,
+  "voters": 43530,
+  "null": 174,
+  "blank": 300,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Ple de 27. Junts per Reus (JxCat-JUNTS) 7, ERC 6, PSC 6, Cs 3, CUP-Amunt 3, Ara Reus 2. Entre Veïns, Primàries i dCIDE van a llistes locals o Altres.",
+  "rows": [
+   {
+    "label": "Junts per Reus",
+    "short": "JxCat-JUNTS",
+    "family": "JUN",
+    "votes": 9643,
+    "seats": 7
+   },
+   {
+    "label": "Esquerra Republicana de Catalunya-Acord Municipal",
+    "short": "ERC-AM",
+    "family": "ERC",
+    "votes": 7434,
+    "seats": 6
+   },
+   {
+    "label": "Partit dels Socialistes de Catalunya - Candidatura de Progrés",
+    "short": "PSC-CP",
+    "family": "PSC",
+    "votes": 7329,
+    "seats": 6
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "Cs",
+    "family": "CS",
+    "votes": 4624,
+    "seats": 3
+   },
+   {
+    "label": "Candidatura d'Unitat Popular-Alternativa Municipalista",
+    "short": "CUP-AMUNT",
+    "family": "CUP",
+    "votes": 3760,
+    "seats": 3
+   },
+   {
+    "label": "Ara Reus",
+    "short": "A",
+    "family": "ARA",
+    "votes": 2793,
+    "seats": 2
+   },
+   {
+    "label": "Partido Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 2046,
+    "seats": 0
+   },
+   {
+    "label": "En Comú Podem Reus- en Comú Guanyem",
+    "short": "ECP -ECG",
+    "family": "COM",
+    "votes": 2012,
+    "seats": 0
+   },
+   {
+    "label": "VOX",
+    "short": "VOX",
+    "family": "VOX",
+    "votes": 1180,
+    "seats": 0
+   },
+   {
+    "label": "Entre Veïns Reus",
+    "short": "EVR",
+    "family": "LOC",
+    "votes": 794,
+    "seats": 0
+   },
+   {
+    "label": "Reus per la República-Primàries",
+    "short": "PRIMÀRIES",
+    "family": "LOC",
+    "votes": 791,
+    "seats": 0
+   },
+   {
+    "label": "Centro Izquierda de España",
+    "short": "dCIDE",
+    "family": "ALT",
+    "votes": 650,
+    "seats": 0
+   }
+  ]
+ },
+ {
+  "id": "P2021",
+  "type": "parlament",
+  "date": "2021-02-14",
+  "label": "Parlament 2021",
+  "census": 71730,
+  "voters": 33499,
+  "null": 581,
+  "blank": 260,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": null,
+  "rows": [
+   {
+    "label": "Esquerra Republicana de Catalunya",
+    "short": "ERC",
+    "family": "ERC",
+    "votes": 6946
+   },
+   {
+    "label": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+    "short": "PSC",
+    "family": "PSC",
+    "votes": 6854
+   },
+   {
+    "label": "Junts per Catalunya",
+    "short": "JxCat",
+    "family": "JUN",
+    "votes": 6584
+   },
+   {
+    "label": "Vox",
+    "short": "VOX",
+    "family": "VOX",
+    "votes": 3346
+   },
+   {
+    "label": "Canditatura d'Unitat Popular-Un Nou Cicle per Guanyar",
+    "short": "CUP-G",
+    "family": "CUP",
+    "votes": 2451
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "Cs",
+    "family": "CS",
+    "votes": 1906
+   },
+   {
+    "label": "En Comú Podem-Podem en Comú",
+    "short": "ECP-PEC",
+    "family": "COM",
+    "votes": 1482
+   },
+   {
+    "label": "Partit Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 1476
+   },
+   {
+    "label": "Partit Demòcrata Europeu Català",
+    "short": "PDeCAT",
+    "family": "ALT",
+    "votes": 1000
+   },
+   {
+    "label": "Recortes Cero-Grup Verd-Municipalistes",
+    "short": "RECORTES CERO-GV-M",
+    "family": "ALT",
+    "votes": 119
+   },
+   {
+    "label": "Moviment Primàries per la Independència de Catalunya",
+    "short": "MPIC",
+    "family": "ALT",
+    "votes": 108
+   },
+   {
+    "label": "Per Un Món Més Just",
+    "short": "PUM+J",
+    "family": "ALT",
+    "votes": 95
+   },
+   {
+    "label": "Front Nacional de Catalunya",
+    "short": "FNC",
+    "family": "ALT",
+    "votes": 76
+   },
+   {
+    "label": "Unidos por la Democracia + Jubilados",
+    "short": "UNIDOS SI-DEf-PDSJE-SOMOS ESPAÑA",
+    "family": "ALT",
+    "votes": 55
+   },
+   {
+    "label": "Partit Nacionalista de Catalunya",
+    "short": "PNC",
+    "family": "ALT",
+    "votes": 54
+   },
+   {
+    "label": "Som Terres de l'Ebre",
+    "short": "SOM TERRES EBR",
+    "family": "ALT",
+    "votes": 50
+   },
+   {
+    "label": "Partit Comunista dels Treballadors de Catalunya",
+    "short": "PCTC",
+    "family": "ALT",
+    "votes": 49
+   },
+   {
+    "label": "Moviment Corrent Roig",
+    "short": "M.C.R.",
+    "family": "ALT",
+    "votes": 7
+   }
+  ]
+ },
+ {
+  "id": "G2023",
+  "type": "general",
+  "date": "2023-07-23",
+  "label": "Generals 23J 2023",
+  "census": 72576,
+  "voters": 46910,
+  "null": 525,
+  "blank": 370,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Generalitat (sense vot exterior). L'escrutini provisional de l'Interior del 29N tampoc l'inclou al municipi.",
+  "rows": [
+   {
+    "label": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+    "short": "PSC",
+    "family": "PSC",
+    "votes": 15826
+   },
+   {
+    "label": "Partit Popular / Partido Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 6719
+   },
+   {
+    "label": "Esquerra Republicana de Catalunya",
+    "short": "ERC",
+    "family": "ERC",
+    "votes": 5845
+   },
+   {
+    "label": "Vox",
+    "short": "VOX",
+    "family": "VOX",
+    "votes": 5318
+   },
+   {
+    "label": "Sumar - En Comú Podem",
+    "short": "SUMAR - ECP",
+    "family": "COM",
+    "votes": 5064
+   },
+   {
+    "label": "Junts per Catalunya - Junts",
+    "short": "JxCAT - JUNTS",
+    "family": "JUN",
+    "votes": 4866
+   },
+   {
+    "label": "Candidatura d'Unitat Popular-Per la Ruptura",
+    "short": "CUP-PR",
+    "family": "CUP",
+    "votes": 1227
+   },
+   {
+    "label": "Partit Animalista amb el Medi Ambient",
+    "short": "PACMA",
+    "family": "ALT",
+    "votes": 502
+   },
+   {
+    "label": "Partit Demòcrata Europeu Català-Espai CiU",
+    "short": "PDeCAT-E-CiU",
+    "family": "ALT",
+    "votes": 306
+   },
+   {
+    "label": "Entre Veïns Catalunya",
+    "short": "EVC",
+    "family": "ALT",
+    "votes": 139
+   },
+   {
+    "label": "Frente Obrero",
+    "short": "FO",
+    "family": "ALT",
+    "votes": 79
+   },
+   {
+    "label": "Partit Comunista dels Treballadors de Catalunya",
+    "short": "PCTC",
+    "family": "ALT",
+    "votes": 48
+   },
+   {
+    "label": "Recortes Cero",
+    "short": "RECORTES CERO",
+    "family": "ALT",
+    "votes": 39
+   },
+   {
+    "label": "Unidos por la Solidaridad Internacional",
+    "short": "UNIDOS SI",
+    "family": "ALT",
+    "votes": 37
+   }
+  ]
+ },
+ {
+  "id": "M2023",
+  "type": "municipal",
+  "date": "2023-05-28",
+  "label": "Municipals 2023",
+  "census": 73091,
+  "voters": 36598,
+  "null": 542,
+  "blank": 592,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": "Ple de 27: PSC 8 (Sandra Guaita, alcaldessa), ERC 5, Junts per Reus - Compromís Municipal 5, Vox 3, Ara Reus - Ara Pacte Local 2, PP 2, CUP-Amunt 2. Sense regidors: Reus en Moviment, Reus En Comú Podem, Entre Veïns, Valents i Cs. Govern: PSC + ERC + Ara Reus (15 de 27).",
+  "rows": [
+   {
+    "label": "Partit dels Socialistes de Catalunya - Candidatura de Progrés",
+    "short": "PSC-CP",
+    "family": "PSC",
+    "votes": 8648,
+    "seats": 8
+   },
+   {
+    "label": "Esquerra Republicana de Catalunya - Acord Municipal",
+    "short": "ERC-AM",
+    "family": "ERC",
+    "votes": 5637,
+    "seats": 5
+   },
+   {
+    "label": "Junts per Reus - Compromís Municipal",
+    "short": "CM",
+    "family": "JUN",
+    "votes": 5320,
+    "seats": 5
+   },
+   {
+    "label": "VOX",
+    "short": "VOX",
+    "family": "VOX",
+    "votes": 3778,
+    "seats": 3
+   },
+   {
+    "label": "Ara Reus - Ara Pacte Local",
+    "short": "ARA PL",
+    "family": "ARA",
+    "votes": 2986,
+    "seats": 2
+   },
+   {
+    "label": "Partido Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 2712,
+    "seats": 2
+   },
+   {
+    "label": "Candidatura d'Unitat Popular - Alternativa Municipalista",
+    "short": "CUP-AMUNT",
+    "family": "CUP",
+    "votes": 2136,
+    "seats": 2
+   },
+   {
+    "label": "Reus en Moviment - Som Moviment d'Esquerres de Catalunya",
+    "short": "ReM-somMEScat",
+    "family": "LOC",
+    "votes": 1427,
+    "seats": 0
+   },
+   {
+    "label": "Reus En Comú Podem - Confluència",
+    "short": "RECP-C",
+    "family": "COM",
+    "votes": 1089,
+    "seats": 0
+   },
+   {
+    "label": "Entre Veïns Reus",
+    "short": "EVR",
+    "family": "LOC",
+    "votes": 713,
+    "seats": 0
+   },
+   {
+    "label": "Valents",
+    "short": "VALENTS",
+    "family": "LOC",
+    "votes": 612,
+    "seats": 0
+   },
+   {
+    "label": "Ciutadans - Partido de la Ciudadanía",
+    "short": "Cs",
+    "family": "CS",
+    "votes": 406,
+    "seats": 0
+   }
+  ]
+ },
+ {
+  "id": "P2024",
+  "type": "parlament",
+  "date": "2024-05-12",
+  "label": "Parlament 2024",
+  "census": 73355,
+  "voters": 41033,
+  "null": 331,
+  "blank": 460,
+  "status": "official",
+  "source": "Dades Obertes de Catalunya (Generalitat), conjunts ntc4-rnwr i irrv-2mfc",
+  "notes": null,
+  "rows": [
+   {
+    "label": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+    "short": "PSC",
+    "family": "PSC",
+    "votes": 10609
+   },
+   {
+    "label": "Junts + Carles Puigdemont per Catalunya-Junts+",
+    "short": "CAT-JUNTS+",
+    "family": "JUN",
+    "votes": 8239
+   },
+   {
+    "label": "Esquerra Republicana de Catalunya",
+    "short": "ERC",
+    "family": "ERC",
+    "votes": 5218
+   },
+   {
+    "label": "Vox",
+    "short": "VOX",
+    "family": "VOX",
+    "votes": 5049
+   },
+   {
+    "label": "Partit Popular / Partido Popular",
+    "short": "PP",
+    "family": "PP",
+    "votes": 4944
+   },
+   {
+    "label": "Candidatura d'Unitat Popular - Defensem la Terra",
+    "short": "CUP - DT",
+    "family": "CUP",
+    "votes": 1783
+   },
+   {
+    "label": "Aliança Catalana",
+    "short": "ALIANÇA.CAT",
+    "family": "AC",
+    "votes": 1625
+   },
+   {
+    "label": "Comuns Sumar",
+    "short": "COMUNS SUMAR",
+    "family": "COM",
+    "votes": 1562
+   },
+   {
+    "label": "Partit Animalista amb el Medi Ambient",
+    "short": "PACMA",
+    "family": "ALT",
+    "votes": 486
+   },
+   {
+    "label": "Ciutadans-Partido de la Ciudadanía",
+    "short": "Cs",
+    "family": "CS",
+    "votes": 268
+   },
+   {
+    "label": "Alhora",
+    "short": "ALHORA",
+    "family": "ALT",
+    "votes": 143
+   },
+   {
+    "label": "Frente Obrero",
+    "short": "FO",
+    "family": "ALT",
+    "votes": 122
+   },
+   {
+    "label": "Partit Comunista dels Treballadors de Catalunya",
+    "short": "PCTC",
+    "family": "ALT",
+    "votes": 72
+   },
+   {
+    "label": "Izquierda por España",
+    "short": "IZQP - UNIDOS - DEf",
+    "family": "ALT",
+    "votes": 29
+   },
+   {
+    "label": "Per un Món Mes Just",
+    "short": "PUM+J",
+    "family": "ALT",
+    "votes": 26
+   },
+   {
+    "label": "Front Nacional de Catalunya",
+    "short": "F.N.C.",
+    "family": "ALT",
+    "votes": 26
+   },
+   {
+    "label": "Recortes Cero",
+    "short": "RECORTES CERO",
+    "family": "ALT",
+    "votes": 22
+   },
+   {
+    "label": "Convergents",
+    "short": "CNV",
+    "family": "ALT",
+    "votes": 19
+   }
+  ]
+ }
+]

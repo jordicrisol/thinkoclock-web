@@ -15,6 +15,9 @@ import * as VilF from '../../../_viladecans2027/src/data/families';
 import * as GraM from '../../../_granollers2027/src/engine/model';
 import * as GraE from '../../../_granollers2027/src/data/elections';
 import * as GraF from '../../../_granollers2027/src/data/families';
+import * as ReuM from '../../../_reus2027/src/engine/model';
+import * as ReuE from '../../../_reus2027/src/data/elections';
+import * as ReuF from '../../../_reus2027/src/data/families';
 
 export interface Fam { id: string; short: string; name: string; color: string }
 export interface Motor {
@@ -34,5 +37,5 @@ function mk(M: any, E: any, F: any): Motor {
 }
 export const MOTORS: Record<string, Motor> = {
   badalona: mk(BdlM, BdlE, BdlF), roses: mk(RosM, RosE, RosF), manresa: mk(ManM, ManE, ManF),
-  viladecans: mk(VilM, VilE, VilF), granollers: mk(GraM, GraE, GraF),
+  viladecans: mk(VilM, VilE, VilF), granollers: mk(GraM, GraE, GraF), reus: mk(ReuM, ReuE, ReuF),
 };

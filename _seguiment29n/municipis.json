@@ -53,7 +53,7 @@
    "publicat": "roses2027",
    "url": "https://thinkoclock.eu/roses2027/",
    "clauLocal": "roses2027.v1",
-   "clauSessio": "r2027-pw",
+   "clauSessio": "reus2027-pw",
    "candidatures": [
     {
      "nom": "PSC",
@@ -222,6 +222,54 @@
     {
      "nom": "Junts",
      "familia": "JUN"
+    },
+    {
+     "nom": "Alhora",
+     "familia": "ALT"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
+  },
+  {
+   "slug": "reus",
+   "nom": "Reus",
+   "ine": "43123",
+   "font": "_reus2027",
+   "publicat": "reus2027",
+   "url": "https://thinkoclock.eu/reus2027/",
+   "clauLocal": "reus2027.v1",
+   "clauSessio": "reus2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP",
+     "familia": "PP"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
     },
     {
      "nom": "Alhora",
