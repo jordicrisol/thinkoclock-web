@@ -1,0 +1,7085 @@
+{
+ "municipi": "Reus",
+ "codi": "43123",
+ "font": "https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr i https://analisi.transparenciacatalunya.cat/d/irrv-2mfc",
+ "eleccions": [
+  {
+   "id": "G19771",
+   "nom": "Eleccions al Congrés 1977",
+   "tipus": "Congrés",
+   "any": 1977,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 9086,
+     "escons": null
+    },
+    {
+     "sigles": "PSUC",
+     "nom": "Partit Socialista Unificat de Catalunya",
+     "agrupacio": "",
+     "vots": 6295,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.D.",
+     "nom": "Unión de Centro Democrático",
+     "agrupacio": "",
+     "vots": 5777,
+     "escons": null
+    },
+    {
+     "sigles": "PDC",
+     "nom": "Pacte Democràtic per Catalunya",
+     "agrupacio": "",
+     "vots": 5710,
+     "escons": null
+    },
+    {
+     "sigles": "UC-DCC",
+     "nom": "Unió del Centre i Democràcia Cristiana de Cataluny",
+     "agrupacio": "",
+     "vots": 2124,
+     "escons": null
+    },
+    {
+     "sigles": "EC-FED",
+     "nom": "Esquerra de Catalunya (Front Electoral Democràtic)",
+     "agrupacio": "",
+     "vots": 1341,
+     "escons": null
+    },
+    {
+     "sigles": "AP-CC",
+     "nom": "Alianza Popular-Coalición Convivencia Catalana",
+     "agrupacio": "",
+     "vots": 1204,
+     "escons": null
+    },
+    {
+     "sigles": "FUT",
+     "nom": "Frente por la Unidad de los Trabajadores",
+     "agrupacio": "",
+     "vots": 338,
+     "escons": null
+    },
+    {
+     "sigles": "CTT",
+     "nom": "Candidatura de Trabajadores de Tarragona",
+     "agrupacio": "",
+     "vots": 89,
+     "escons": null
+    },
+    {
+     "sigles": "FJONSA",
+     "nom": "Falange Española de las J.O.N.S. Auténtica",
+     "agrupacio": "",
+     "vots": 74,
+     "escons": null
+    },
+    {
+     "sigles": "PROVER",
+     "nom": "Partido Proverista",
+     "agrupacio": "",
+     "vots": 34,
+     "escons": null
+    }
+   ],
+   "cens": 46601,
+   "votants": 33414,
+   "nuls": 1230,
+   "blancs": 112,
+   "valids": 32184,
+   "escons_total": null,
+   "seccions": 38
+  },
+  {
+   "id": "G19791",
+   "nom": "Eleccions al Congrés 1979",
+   "tipus": "Congrés",
+   "any": 1979,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 12113,
+     "escons": null
+    },
+    {
+     "sigles": "CC-UCD",
+     "nom": "Centristes de Catalunya-UCD",
+     "agrupacio": "",
+     "vots": 7436,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 5510,
+     "escons": null
+    },
+    {
+     "sigles": "PSUC",
+     "nom": "Partit Socialista Unificat de Catalunya",
+     "agrupacio": "",
+     "vots": 5002,
+     "escons": null
+    },
+    {
+     "sigles": "ERFN",
+     "nom": "ERC-Front Nacional de Cat.-P. Socialdemòcrata de C",
+     "agrupacio": "",
+     "vots": 1932,
+     "escons": null
+    },
+    {
+     "sigles": "CD",
+     "nom": "Coalición Democrática",
+     "agrupacio": "",
+     "vots": 1127,
+     "escons": null
+    },
+    {
+     "sigles": "PTC-PTE",
+     "nom": "Partit del Treball de Cat.-Fed. de Cat. del PTE",
+     "agrupacio": "",
+     "vots": 377,
+     "escons": null
+    },
+    {
+     "sigles": "BEAN-UP",
+     "nom": "Bloc d'Esquerra d'Alliberament Nacional de Catalun",
+     "agrupacio": "",
+     "vots": 344,
+     "escons": null
+    },
+    {
+     "sigles": "PCT",
+     "nom": "Partido Comunista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 312,
+     "escons": null
+    },
+    {
+     "sigles": "U.N.",
+     "nom": "Unión Nacional",
+     "agrupacio": "",
+     "vots": 253,
+     "escons": null
+    },
+    {
+     "sigles": "OCE-BR",
+     "nom": "Organització Comunista d'Espanya-Bandera Roja",
+     "agrupacio": "",
+     "vots": 211,
+     "escons": null
+    },
+    {
+     "sigles": "ORT",
+     "nom": "Organización Revolucionaria de los Trabajadores",
+     "agrupacio": "",
+     "vots": 178,
+     "escons": null
+    },
+    {
+     "sigles": "I.R.",
+     "nom": "Izquierda Republicana",
+     "agrupacio": "",
+     "vots": 145,
+     "escons": null
+    },
+    {
+     "sigles": "MC-OIC",
+     "nom": "Moviment Comunista de C.-Organitz. Esquerra Comuni",
+     "agrupacio": "",
+     "vots": 135,
+     "escons": null
+    },
+    {
+     "sigles": "PCARL",
+     "nom": "Partit Carlí de Catalunya",
+     "agrupacio": "",
+     "vots": 100,
+     "escons": null
+    },
+    {
+     "sigles": "LCR",
+     "nom": "Liga Comunista Revolucionaria",
+     "agrupacio": "",
+     "vots": 65,
+     "escons": null
+    },
+    {
+     "sigles": "FJONSA",
+     "nom": "Falange Española de las J.O.N.S. Auténtica",
+     "agrupacio": "",
+     "vots": 59,
+     "escons": null
+    },
+    {
+     "sigles": "U.L.E.",
+     "nom": "Unión para la Libertad de Expresión",
+     "agrupacio": "",
+     "vots": 44,
+     "escons": null
+    },
+    {
+     "sigles": "FE-UF",
+     "nom": "Falange Española - Unidad Falangista",
+     "agrupacio": "",
+     "vots": 0,
+     "escons": null
+    }
+   ],
+   "cens": 56913,
+   "votants": 36039,
+   "nuls": 629,
+   "blancs": 67,
+   "valids": 35410,
+   "escons_total": null,
+   "seccions": 0
+  },
+  {
+   "id": "M19791",
+   "nom": "Eleccions municipals 1979",
+   "tipus": "Municipals",
+   "any": 1979,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 9512,
+     "escons": 9
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 6468,
+     "escons": 6
+    },
+    {
+     "sigles": "PSUC",
+     "nom": "Partit Socialista Unificat de Catalunya",
+     "agrupacio": "",
+     "vots": 5110,
+     "escons": 4
+    },
+    {
+     "sigles": "CC-UCD",
+     "nom": "Centristes de Catalunya-UCD",
+     "agrupacio": "",
+     "vots": 4978,
+     "escons": 4
+    },
+    {
+     "sigles": "ERC-FNC",
+     "nom": "Esquerra Republicana de Catalunya - FNC",
+     "agrupacio": "ERC",
+     "vots": 2445,
+     "escons": 2
+    },
+    {
+     "sigles": "PTC-UC",
+     "nom": "Partit dels Treballadors de Catalunya-UC",
+     "agrupacio": "",
+     "vots": 546,
+     "escons": 0
+    },
+    {
+     "sigles": "CD",
+     "nom": "Coalición Democrática",
+     "agrupacio": "",
+     "vots": 503,
+     "escons": 0
+    },
+    {
+     "sigles": "ORT",
+     "nom": "Organización Revolucionaria de los Trabajadores",
+     "agrupacio": "ALTRES",
+     "vots": 109,
+     "escons": 0
+    }
+   ],
+   "cens": 56913,
+   "votants": 30570,
+   "nuls": 143,
+   "blancs": 70,
+   "valids": 30427,
+   "escons_total": 25,
+   "avis": "La suma de candidatures + blancs (29741) no coincideix amb els vàlids (30427).",
+   "escons_assignats": 25,
+   "seccions": 0
+  },
+  {
+   "id": "A19801",
+   "nom": "Eleccions al Parlament de Catalunya 1980",
+   "tipus": "Parlament de Catalunya",
+   "any": 1980,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 7666,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 7358,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 5009,
+     "escons": null
+    },
+    {
+     "sigles": "PSUC",
+     "nom": "Partit Socialista Unificat de Catalunya",
+     "agrupacio": "",
+     "vots": 4711,
+     "escons": null
+    },
+    {
+     "sigles": "CC-UCD",
+     "nom": "Centristes de Catalunya-UCD",
+     "agrupacio": "",
+     "vots": 3776,
+     "escons": null
+    },
+    {
+     "sigles": "PSA",
+     "nom": "Partido Socialista de Andalucía-Partido Andaluz",
+     "agrupacio": "",
+     "vots": 819,
+     "escons": null
+    },
+    {
+     "sigles": "NE",
+     "nom": "Nacionalistes d'Esquerra",
+     "agrupacio": "",
+     "vots": 613,
+     "escons": null
+    },
+    {
+     "sigles": "SC",
+     "nom": "Solidaritat Catalana",
+     "agrupacio": "",
+     "vots": 609,
+     "escons": null
+    },
+    {
+     "sigles": "FN",
+     "nom": "Fuerza Nueva",
+     "agrupacio": "",
+     "vots": 367,
+     "escons": null
+    },
+    {
+     "sigles": "CUPS",
+     "nom": "Unitat Popular del Socialisme C.U.P.S.",
+     "agrupacio": "",
+     "vots": 314,
+     "escons": null
+    },
+    {
+     "sigles": "PCT-PCC",
+     "nom": "Unidad Comunista",
+     "agrupacio": "",
+     "vots": 132,
+     "escons": null
+    },
+    {
+     "sigles": "BEAN-UP",
+     "nom": "Bloc d'Esquerra d'Alliberament Nacional de Catalun",
+     "agrupacio": "",
+     "vots": 125,
+     "escons": null
+    }
+   ],
+   "cens": 58360,
+   "votants": 31803,
+   "nuls": 171,
+   "blancs": 133,
+   "valids": 31632,
+   "escons_total": null,
+   "seccions": 40
+  },
+  {
+   "id": "G19821",
+   "nom": "Eleccions al Congrés 1982",
+   "tipus": "Congrés",
+   "any": 1982,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 19809,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 8115,
+     "escons": null
+    },
+    {
+     "sigles": "AP-PDP-UL",
+     "nom": "Alianza Popular-Partido Demócrata Popular-U.Libe",
+     "agrupacio": "",
+     "vots": 6711,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 2472,
+     "escons": null
+    },
+    {
+     "sigles": "PSUC",
+     "nom": "Partit Socialista Unificat de Catalunya",
+     "agrupacio": "",
+     "vots": 1692,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 772,
+     "escons": null
+    },
+    {
+     "sigles": "CC-UCD",
+     "nom": "Centristes de Catalunya-UCD",
+     "agrupacio": "",
+     "vots": 718,
+     "escons": null
+    },
+    {
+     "sigles": "NE",
+     "nom": "Nacionalistes d'Esquerra",
+     "agrupacio": "",
+     "vots": 429,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 246,
+     "escons": null
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "",
+     "vots": 225,
+     "escons": null
+    },
+    {
+     "sigles": "FN",
+     "nom": "Fuerza Nueva",
+     "agrupacio": "",
+     "vots": 118,
+     "escons": null
+    },
+    {
+     "sigles": "PSA",
+     "nom": "Partido Socialista de Andalucía-Partido Andaluz",
+     "agrupacio": "",
+     "vots": 102,
+     "escons": null
+    },
+    {
+     "sigles": "SE",
+     "nom": "Solidaridad Española",
+     "agrupacio": "",
+     "vots": 75,
+     "escons": null
+    },
+    {
+     "sigles": "P.C.O.de C.",
+     "nom": "Partit Comunista Obrer de Catalunya",
+     "agrupacio": "",
+     "vots": 65,
+     "escons": null
+    },
+    {
+     "sigles": "C.E.-FCC",
+     "nom": "C.E. Front Comunista de Catalunya",
+     "agrupacio": "",
+     "vots": 44,
+     "escons": null
+    },
+    {
+     "sigles": "PCE (ML)",
+     "nom": "Partido Comunista de España (Marxista-Leninista)",
+     "agrupacio": "",
+     "vots": 39,
+     "escons": null
+    },
+    {
+     "sigles": "LC",
+     "nom": "Liga Comunista",
+     "agrupacio": "",
+     "vots": 28,
+     "escons": null
+    },
+    {
+     "sigles": "C.i.C.",
+     "nom": "Conservadors de Catalunya",
+     "agrupacio": "",
+     "vots": 18,
+     "escons": null
+    },
+    {
+     "sigles": "MFE",
+     "nom": "Movimiento Falangista de España",
+     "agrupacio": "",
+     "vots": 16,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    }
+   ],
+   "cens": 56174,
+   "votants": 42718,
+   "nuls": 844,
+   "blancs": 152,
+   "valids": 41874,
+   "escons_total": null,
+   "seccions": 42
+  },
+  {
+   "id": "M19831",
+   "nom": "Eleccions municipals 1983",
+   "tipus": "Municipals",
+   "any": 1983,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 14506,
+     "escons": 12
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 7962,
+     "escons": 6
+    },
+    {
+     "sigles": "AP-PDP-UL",
+     "nom": "Alianza Popular-Partido Demócrata Popular-U.Libe",
+     "agrupacio": "",
+     "vots": 4541,
+     "escons": 3
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 2685,
+     "escons": 2
+    },
+    {
+     "sigles": "PSUC",
+     "nom": "Partit Socialista Unificat de Catalunya",
+     "agrupacio": "",
+     "vots": 2383,
+     "escons": 2
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "",
+     "vots": 832,
+     "escons": 0
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 358,
+     "escons": 0
+    }
+   ],
+   "cens": 60425,
+   "votants": 33713,
+   "nuls": 343,
+   "blancs": 103,
+   "valids": 33370,
+   "escons_total": 25,
+   "escons_assignats": 25,
+   "seccions": 0
+  },
+  {
+   "id": "A19841",
+   "nom": "Eleccions al Parlament de Catalunya 1984",
+   "tipus": "Parlament de Catalunya",
+   "any": 1984,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 16408,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 9830,
+     "escons": null
+    },
+    {
+     "sigles": "AP-PDP-UL",
+     "nom": "Alianza Popular-Partido Demócrata Popular-U.Libe",
+     "agrupacio": "",
+     "vots": 2577,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 1985,
+     "escons": null
+    },
+    {
+     "sigles": "PSUC",
+     "nom": "Partit Socialista Unificat de Catalunya",
+     "agrupacio": "",
+     "vots": 1684,
+     "escons": null
+    },
+    {
+     "sigles": "ENTESA EC",
+     "nom": "C.E. Entesa de l'Esquerra Catalana",
+     "agrupacio": "",
+     "vots": 690,
+     "escons": null
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "",
+     "vots": 581,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 102,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.D.C.",
+     "nom": "Partit Socialdemòcrata de Catalunya",
+     "agrupacio": "",
+     "vots": 81,
+     "escons": null
+    },
+    {
+     "sigles": "P.C.O.de C.",
+     "nom": "Partit Comunista Obrer de Catalunya",
+     "agrupacio": "",
+     "vots": 75,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.E.",
+     "nom": "Partit Obrer Revolucionari d'Espanya",
+     "agrupacio": "",
+     "vots": 74,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 68,
+     "escons": null
+    },
+    {
+     "sigles": "PCE (ML)",
+     "nom": "Partido Comunista de España (Marxista-Leninista)",
+     "agrupacio": "",
+     "vots": 36,
+     "escons": null
+    },
+    {
+     "sigles": "MCC",
+     "nom": "Moviment Comunista de Catalunya",
+     "agrupacio": "",
+     "vots": 22,
+     "escons": null
+    },
+    {
+     "sigles": "LCR",
+     "nom": "Liga Comunista Revolucionaria",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    }
+   ],
+   "cens": 63879,
+   "votants": 34625,
+   "nuls": 191,
+   "blancs": 208,
+   "valids": 34434,
+   "escons_total": null,
+   "seccions": 42
+  },
+  {
+   "id": "G19861",
+   "nom": "Eleccions al Congrés 1986",
+   "tipus": "Congrés",
+   "any": 1986,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 17182,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 12748,
+     "escons": null
+    },
+    {
+     "sigles": "AP-PDP-UL",
+     "nom": "Alianza Popular-Partido Demócrata Popular-U.Libe",
+     "agrupacio": "",
+     "vots": 5071,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 1702,
+     "escons": null
+    },
+    {
+     "sigles": "PSUC-ENE",
+     "nom": "Unió de l'Esquerra Catalana",
+     "agrupacio": "",
+     "vots": 1498,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 1334,
+     "escons": null
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "",
+     "vots": 581,
+     "escons": null
+    },
+    {
+     "sigles": "A.V-M.E.C.",
+     "nom": "Alternativa Verda-Moviment Ecologista Catalunya",
+     "agrupacio": "",
+     "vots": 380,
+     "escons": null
+    },
+    {
+     "sigles": "MUC",
+     "nom": "Mesa para la Unidad de los Comunistas",
+     "agrupacio": "",
+     "vots": 210,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 191,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.D.C.",
+     "nom": "Partit Socialdemòcrata de Catalunya",
+     "agrupacio": "",
+     "vots": 97,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "",
+     "vots": 68,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.E.",
+     "nom": "Partit Obrer Revolucionari d'Espanya",
+     "agrupacio": "",
+     "vots": 57,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 44,
+     "escons": null
+    },
+    {
+     "sigles": "UPR",
+     "nom": "Unidad Popular Republicana",
+     "agrupacio": "",
+     "vots": 35,
+     "escons": null
+    }
+   ],
+   "cens": 65423,
+   "votants": 41845,
+   "nuls": 452,
+   "blancs": 195,
+   "valids": 41393,
+   "escons_total": null,
+   "seccions": 42
+  },
+  {
+   "id": "E19871",
+   "nom": "Eleccions al Parlament Europeu 1987",
+   "tipus": "Parlament Europeu",
+   "any": 1987,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 12576,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 9256,
+     "escons": null
+    },
+    {
+     "sigles": "A.P.",
+     "nom": "Alianza Popular",
+     "agrupacio": "",
+     "vots": 4093,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 2774,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-EA-PNG",
+     "nom": "Per l'Europa de les Nacions",
+     "agrupacio": "",
+     "vots": 1808,
+     "escons": null
+    },
+    {
+     "sigles": "IU (IPE)",
+     "nom": "Izquierda Unida-Iniciativa per Europa",
+     "agrupacio": "",
+     "vots": 1234,
+     "escons": null
+    },
+    {
+     "sigles": "CIP-ENE",
+     "nom": "Esquerra dels Pobles-Entesa Nacionalistes Esquerra",
+     "agrupacio": "",
+     "vots": 491,
+     "escons": null
+    },
+    {
+     "sigles": "H.B.",
+     "nom": "Herri Batasuna",
+     "agrupacio": "",
+     "vots": 424,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 328,
+     "escons": null
+    },
+    {
+     "sigles": "LV",
+     "nom": "Lista Verde (adherida a Los Verdes Europeos)",
+     "agrupacio": "",
+     "vots": 285,
+     "escons": null
+    },
+    {
+     "sigles": "A.S.",
+     "nom": "Acción Social",
+     "agrupacio": "",
+     "vots": 257,
+     "escons": null
+    },
+    {
+     "sigles": "PTE-UC",
+     "nom": "P. Trabajadores de España-Unidad Comunista",
+     "agrupacio": "",
+     "vots": 241,
+     "escons": null
+    },
+    {
+     "sigles": "CV",
+     "nom": "Confederación de Los Verdes",
+     "agrupacio": "",
+     "vots": 215,
+     "escons": null
+    },
+    {
+     "sigles": "PDP",
+     "nom": "Partido Demócrata Popular",
+     "agrupacio": "",
+     "vots": 118,
+     "escons": null
+    },
+    {
+     "sigles": "F.N.",
+     "nom": "Frente Nacional",
+     "agrupacio": "",
+     "vots": 94,
+     "escons": null
+    },
+    {
+     "sigles": "ANEMYA",
+     "nom": "Asamblea Nac.Estudiantes de Medicina y Asociados",
+     "agrupacio": "",
+     "vots": 83,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 81,
+     "escons": null
+    },
+    {
+     "sigles": "PAR",
+     "nom": "Partido Aragonés Regionalista",
+     "agrupacio": "",
+     "vots": 81,
+     "escons": null
+    },
+    {
+     "sigles": "PNV-PG-N",
+     "nom": "Coalición Unión Europeista-Europar Batasuna",
+     "agrupacio": "",
+     "vots": 81,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.E.",
+     "nom": "Partit Obrer Revolucionari d'Espanya",
+     "agrupacio": "",
+     "vots": 76,
+     "escons": null
+    },
+    {
+     "sigles": "Pl.H.",
+     "nom": "Plataforma Humanista",
+     "agrupacio": "",
+     "vots": 71,
+     "escons": null
+    },
+    {
+     "sigles": "ExU",
+     "nom": "Extremadura Unida",
+     "agrupacio": "",
+     "vots": 64,
+     "escons": null
+    },
+    {
+     "sigles": "PA",
+     "nom": "Partido Andalucista",
+     "agrupacio": "",
+     "vots": 61,
+     "escons": null
+    },
+    {
+     "sigles": "CSD.",
+     "nom": "Coalició Socialdemòcrata",
+     "agrupacio": "",
+     "vots": 61,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "",
+     "vots": 54,
+     "escons": null
+    },
+    {
+     "sigles": "LA",
+     "nom": "Partido Liberación Andaluza",
+     "agrupacio": "",
+     "vots": 48,
+     "escons": null
+    },
+    {
+     "sigles": "PANCAL",
+     "nom": "CN-Partido Nacionalista de Castilla y León",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "A.I.C.",
+     "nom": "CN-Agrupaciones Independientes de Canarias",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 18,
+     "escons": null
+    },
+    {
+     "sigles": "B.N.G.",
+     "nom": "Bloque Nacionalista Galego",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "P.E.D.",
+     "nom": "Partido Español Demócrata",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "UV",
+     "nom": "Unió Valenciana-Unión Valenciana",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "PCV",
+     "nom": "Partido Coalición Valenciana",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    }
+   ],
+   "cens": 59872,
+   "votants": 35799,
+   "nuls": 404,
+   "blancs": 317,
+   "valids": 35395,
+   "escons_total": 0,
+   "seccions": 49
+  },
+  {
+   "id": "M19871",
+   "nom": "Eleccions municipals 1987",
+   "tipus": "Municipals",
+   "any": 1987,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 14286,
+     "escons": 11
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 10957,
+     "escons": 8
+    },
+    {
+     "sigles": "A.P.",
+     "nom": "Alianza Popular",
+     "agrupacio": "",
+     "vots": 2877,
+     "escons": 2
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 2804,
+     "escons": 2
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 2146,
+     "escons": 1
+    },
+    {
+     "sigles": "UDPM",
+     "nom": "Unió de Progrés Municipal",
+     "agrupacio": "ALTRES",
+     "vots": 1984,
+     "escons": 1
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "ALTRES",
+     "vots": 0,
+     "escons": 0
+    }
+   ],
+   "cens": 59872,
+   "votants": 35732,
+   "nuls": 350,
+   "blancs": 328,
+   "valids": 35382,
+   "escons_total": 25,
+   "escons_assignats": 25,
+   "seccions": 49
+  },
+  {
+   "id": "A19881",
+   "nom": "Eleccions al Parlament de Catalunya 1988",
+   "tipus": "Parlament de Catalunya",
+   "any": 1988,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 15805,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 9813,
+     "escons": null
+    },
+    {
+     "sigles": "IC",
+     "nom": "Iniciativa per Catalunya",
+     "agrupacio": "",
+     "vots": 1713,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 1685,
+     "escons": null
+    },
+    {
+     "sigles": "A.P.",
+     "nom": "Alianza Popular",
+     "agrupacio": "",
+     "vots": 1567,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 1424,
+     "escons": null
+    },
+    {
+     "sigles": "P.E.C.VERDE",
+     "nom": "Partit Ecologista de Catalunya VERDE",
+     "agrupacio": "",
+     "vots": 252,
+     "escons": null
+    },
+    {
+     "sigles": "A.V-M.E.C.",
+     "nom": "Alternativa Verda-Moviment Ecologista Catalunya",
+     "agrupacio": "",
+     "vots": 221,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.D.C.",
+     "nom": "Partit Socialdemòcrata de Catalunya",
+     "agrupacio": "",
+     "vots": 137,
+     "escons": null
+    },
+    {
+     "sigles": "E.V.E.",
+     "nom": "Els Verds Ecologistes",
+     "agrupacio": "",
+     "vots": 103,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 84,
+     "escons": null
+    },
+    {
+     "sigles": "E.V.",
+     "nom": "Els Verds",
+     "agrupacio": "",
+     "vots": 73,
+     "escons": null
+    },
+    {
+     "sigles": "JJ.EE.",
+     "nom": "Juntas Españolas",
+     "agrupacio": "",
+     "vots": 66,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.E.",
+     "nom": "Partit Obrer Revolucionari d'Espanya",
+     "agrupacio": "",
+     "vots": 60,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "P.A.C.",
+     "nom": "Partido Andaluz de Cataluña",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "LOC",
+     "nom": "Liga Obrera Comunista",
+     "agrupacio": "",
+     "vots": 39,
+     "escons": null
+    },
+    {
+     "sigles": "A.R.",
+     "nom": "Aliança per la República",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista de Catalunya",
+     "agrupacio": "",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "PED",
+     "nom": "Unidad Centrista",
+     "agrupacio": "",
+     "vots": 10,
+     "escons": null
+    }
+   ],
+   "cens": 60952,
+   "votants": 33581,
+   "nuls": 185,
+   "blancs": 207,
+   "valids": 33396,
+   "escons_total": null,
+   "seccions": 49
+  },
+  {
+   "id": "E19891",
+   "nom": "Eleccions al Parlament Europeu 1989",
+   "tipus": "Parlament Europeu",
+   "any": 1989,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 11768,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 8017,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 2390,
+     "escons": null
+    },
+    {
+     "sigles": "PEP",
+     "nom": "Por la Europa de los Pueblos (EA, ERC,...)",
+     "agrupacio": "",
+     "vots": 1217,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 1112,
+     "escons": null
+    },
+    {
+     "sigles": "IU-IC",
+     "nom": "Izquierda Unida-Iniciativa per Catalunya",
+     "agrupacio": "",
+     "vots": 1079,
+     "escons": null
+    },
+    {
+     "sigles": "RUIZ-MATEOS",
+     "nom": "A.E. José María Ruiz Mateos",
+     "agrupacio": "",
+     "vots": 1027,
+     "escons": null
+    },
+    {
+     "sigles": "A.V-M.E.C.",
+     "nom": "Alternativa Verda-Moviment Ecologista Catalunya",
+     "agrupacio": "",
+     "vots": 452,
+     "escons": null
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "",
+     "vots": 406,
+     "escons": null
+    },
+    {
+     "sigles": "LV",
+     "nom": "Lista Verde (adherida a Los Verdes Europeos)",
+     "agrupacio": "",
+     "vots": 269,
+     "escons": null
+    },
+    {
+     "sigles": "LVE",
+     "nom": "Los Verdes Ecologistas",
+     "agrupacio": "",
+     "vots": 253,
+     "escons": null
+    },
+    {
+     "sigles": "CLL",
+     "nom": "Catalunya Lliure",
+     "agrupacio": "",
+     "vots": 253,
+     "escons": null
+    },
+    {
+     "sigles": "PA",
+     "nom": "Partido Andalucista",
+     "agrupacio": "",
+     "vots": 205,
+     "escons": null
+    },
+    {
+     "sigles": "PTE-UC",
+     "nom": "P. Trabajadores de España-Unidad Comunista",
+     "agrupacio": "",
+     "vots": 198,
+     "escons": null
+    },
+    {
+     "sigles": "H.B.",
+     "nom": "Herri Batasuna",
+     "agrupacio": "",
+     "vots": 182,
+     "escons": null
+    },
+    {
+     "sigles": "ENE/EP",
+     "nom": "Entesa dels Nacionalistes d'Esquerra-E. Pobles",
+     "agrupacio": "",
+     "vots": 147,
+     "escons": null
+    },
+    {
+     "sigles": "VERDE",
+     "nom": "Partido Verde (Vértice Esp. Reiv. Desr. Ecológico)",
+     "agrupacio": "",
+     "vots": 134,
+     "escons": null
+    },
+    {
+     "sigles": "PST-PORE",
+     "nom": "P. Socialista Trabajadores - PORE",
+     "agrupacio": "",
+     "vots": 121,
+     "escons": null
+    },
+    {
+     "sigles": "CSD.",
+     "nom": "Coalició Socialdemòcrata",
+     "agrupacio": "",
+     "vots": 96,
+     "escons": null
+    },
+    {
+     "sigles": "F.N.",
+     "nom": "Frente Nacional",
+     "agrupacio": "",
+     "vots": 50,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 43,
+     "escons": null
+    },
+    {
+     "sigles": "EPV",
+     "nom": "A.E. \"Europa por la Vida\"",
+     "agrupacio": "",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 32,
+     "escons": null
+    },
+    {
+     "sigles": "A.R.",
+     "nom": "Aliança per la República",
+     "agrupacio": "",
+     "vots": 31,
+     "escons": null
+    },
+    {
+     "sigles": "PED",
+     "nom": "Unidad Centrista",
+     "agrupacio": "",
+     "vots": 28,
+     "escons": null
+    },
+    {
+     "sigles": "LA",
+     "nom": "Partido Liberación Andaluza",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "B.N.G.",
+     "nom": "Bloque Nacionalista Galego",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "U.N.A.",
+     "nom": "Unidad Nacionalista Asturiana",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "IDE",
+     "nom": "Iniciativa para una Democracia Europea",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "FPR",
+     "nom": "Federación de Partidos Regionales",
+     "agrupacio": "",
+     "vots": 18,
+     "escons": null
+    },
+    {
+     "sigles": "PCAR",
+     "nom": "Partido Carlista",
+     "agrupacio": "",
+     "vots": 18,
+     "escons": null
+    },
+    {
+     "sigles": "CN",
+     "nom": "Coalición Nacionalista",
+     "agrupacio": "",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "BACTERIA",
+     "nom": "A.E. B.A.C.T.E.R.I.A.",
+     "agrupacio": "",
+     "vots": 0,
+     "escons": null
+    }
+   ],
+   "cens": 61657,
+   "votants": 30384,
+   "nuls": 291,
+   "blancs": 403,
+   "valids": 30093,
+   "escons_total": 0,
+   "seccions": 52
+  },
+  {
+   "id": "G19891",
+   "nom": "Eleccions al Congrés 1989",
+   "tipus": "Congrés",
+   "any": 1989,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 15404,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 13270,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 4199,
+     "escons": null
+    },
+    {
+     "sigles": "IC",
+     "nom": "Iniciativa per Catalunya",
+     "agrupacio": "",
+     "vots": 2181,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 1642,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 1254,
+     "escons": null
+    },
+    {
+     "sigles": "RUIZ-MATEOS",
+     "nom": "A.E. José María Ruiz Mateos",
+     "agrupacio": "",
+     "vots": 594,
+     "escons": null
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "",
+     "vots": 509,
+     "escons": null
+    },
+    {
+     "sigles": "A.V-M.E.C.",
+     "nom": "Alternativa Verda-Moviment Ecologista Catalunya",
+     "agrupacio": "",
+     "vots": 345,
+     "escons": null
+    },
+    {
+     "sigles": "E.V.E.",
+     "nom": "Els Verds Ecologistes",
+     "agrupacio": "",
+     "vots": 239,
+     "escons": null
+    },
+    {
+     "sigles": "P.E.C.VERDE",
+     "nom": "Partit Ecologista de Catalunya VERDE",
+     "agrupacio": "",
+     "vots": 224,
+     "escons": null
+    },
+    {
+     "sigles": "EV-LV",
+     "nom": "Els Verds-Llista Verda",
+     "agrupacio": "",
+     "vots": 217,
+     "escons": null
+    },
+    {
+     "sigles": "PTE-UC",
+     "nom": "P. Trabajadores de España-Unidad Comunista",
+     "agrupacio": "",
+     "vots": 182,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 171,
+     "escons": null
+    },
+    {
+     "sigles": "CSD.",
+     "nom": "Coalició Socialdemòcrata",
+     "agrupacio": "",
+     "vots": 80,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.E.",
+     "nom": "Partit Obrer Revolucionari d'Espanya",
+     "agrupacio": "",
+     "vots": 73,
+     "escons": null
+    },
+    {
+     "sigles": "A.R.",
+     "nom": "Aliança per la República",
+     "agrupacio": "",
+     "vots": 35,
+     "escons": null
+    },
+    {
+     "sigles": "PED",
+     "nom": "Unidad Centrista",
+     "agrupacio": "",
+     "vots": 29,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "ENV-URV",
+     "nom": "Esquerra Nacionalista Valenciana - URV",
+     "agrupacio": "",
+     "vots": 23,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista de Catalunya",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    }
+   ],
+   "cens": 62628,
+   "votants": 41120,
+   "nuls": 189,
+   "blancs": 221,
+   "valids": 40931,
+   "escons_total": null,
+   "seccions": 52
+  },
+  {
+   "id": "M19911",
+   "nom": "Eleccions municipals 1991",
+   "tipus": "Municipals",
+   "any": 1991,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 15780,
+     "escons": 13
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 11815,
+     "escons": 10
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 2134,
+     "escons": 1
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 2116,
+     "escons": 1
+    },
+    {
+     "sigles": "IC",
+     "nom": "Iniciativa per Catalunya",
+     "agrupacio": "IC",
+     "vots": 1604,
+     "escons": 0
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "PEC-PCC",
+     "vots": 987,
+     "escons": 0
+    },
+    {
+     "sigles": "P.E.C.VERDE",
+     "nom": "Partit Ecologista de Catalunya VERDE",
+     "agrupacio": "ALTRES",
+     "vots": 781,
+     "escons": 0
+    }
+   ],
+   "cens": 64670,
+   "votants": 35788,
+   "nuls": 154,
+   "blancs": 417,
+   "valids": 35634,
+   "escons_total": 25,
+   "escons_assignats": 25,
+   "seccions": 62
+  },
+  {
+   "id": "A19921",
+   "nom": "Eleccions al Parlament de Catalunya 1992",
+   "tipus": "Parlament de Catalunya",
+   "any": 1992,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 15430,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 10717,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 3013,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 1805,
+     "escons": null
+    },
+    {
+     "sigles": "IC",
+     "nom": "Iniciativa per Catalunya",
+     "agrupacio": "",
+     "vots": 1422,
+     "escons": null
+    },
+    {
+     "sigles": "RUIZ-MATEOS",
+     "nom": "A.E. José María Ruiz Mateos",
+     "agrupacio": "",
+     "vots": 492,
+     "escons": null
+    },
+    {
+     "sigles": "A.V.",
+     "nom": "Alternativa Verda",
+     "agrupacio": "AV-MEC",
+     "vots": 448,
+     "escons": null
+    },
+    {
+     "sigles": "PCC",
+     "nom": "Partit dels Comunistes de Catalunya",
+     "agrupacio": "",
+     "vots": 429,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 247,
+     "escons": null
+    },
+    {
+     "sigles": "CLL",
+     "nom": "Catalunya Lliure",
+     "agrupacio": "",
+     "vots": 112,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 91,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.E.",
+     "nom": "Partit Obrer Revolucionari d'Espanya",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "SI",
+     "nom": "Socialistes Independents",
+     "agrupacio": "",
+     "vots": 43,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 41,
+     "escons": null
+    }
+   ],
+   "cens": 65449,
+   "votants": 35031,
+   "nuls": 227,
+   "blancs": 458,
+   "valids": 34804,
+   "escons_total": null,
+   "seccions": 62
+  },
+  {
+   "id": "G19931",
+   "nom": "Eleccions al Congrés 1993",
+   "tipus": "Congrés",
+   "any": 1993,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 17902,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 15363,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 8515,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 2782,
+     "escons": null
+    },
+    {
+     "sigles": "IC",
+     "nom": "Iniciativa per Catalunya",
+     "agrupacio": "",
+     "vots": 2518,
+     "escons": null
+    },
+    {
+     "sigles": "EV-CEC",
+     "nom": "Els Verds-Confederació Ecologista de Catalunya",
+     "agrupacio": "",
+     "vots": 343,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 321,
+     "escons": null
+    },
+    {
+     "sigles": "P.E.C.VERDE",
+     "nom": "Partit Ecologista de Catalunya VERDE",
+     "agrupacio": "",
+     "vots": 223,
+     "escons": null
+    },
+    {
+     "sigles": "ARM-ADE",
+     "nom": "A. Ruiz Mateos-Alianza Democrática Europea",
+     "agrupacio": "",
+     "vots": 179,
+     "escons": null
+    },
+    {
+     "sigles": "P.S.T.",
+     "nom": "Partido Socialista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 158,
+     "escons": null
+    },
+    {
+     "sigles": "L.E.",
+     "nom": "Los Ecologistas",
+     "agrupacio": "",
+     "vots": 155,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.",
+     "nom": "Partit Obrer Revolucionari",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "PLN",
+     "nom": "Partit de la Llei Natural",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "NPS",
+     "nom": "Coalición por un Nuevo Partido Socialista",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 19,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "",
+     "vots": 0,
+     "escons": null
+    }
+   ],
+   "cens": 67650,
+   "votants": 49205,
+   "nuls": 268,
+   "blancs": 331,
+   "valids": 48937,
+   "escons_total": null,
+   "seccions": 63
+  },
+  {
+   "id": "E19941",
+   "nom": "Eleccions al Parlament Europeu 1994",
+   "tipus": "Parlament Europeu",
+   "any": 1994,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 10096,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 9938,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 6238,
+     "escons": null
+    },
+    {
+     "sigles": "IU-IC",
+     "nom": "Izquierda Unida-Iniciativa per Catalunya",
+     "agrupacio": "",
+     "vots": 3018,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-ACC",
+     "nom": "Per l'Europa de les Nacions (ERC-ACC)",
+     "agrupacio": "",
+     "vots": 2273,
+     "escons": null
+    },
+    {
+     "sigles": "EV-CEC",
+     "nom": "Els Verds-Confederació Ecologista de Catalunya",
+     "agrupacio": "",
+     "vots": 272,
+     "escons": null
+    },
+    {
+     "sigles": "FORO-CDS",
+     "nom": "Coalición Foro y Centro Democrático y Social",
+     "agrupacio": "",
+     "vots": 248,
+     "escons": null
+    },
+    {
+     "sigles": "GV",
+     "nom": "Grupo Verde",
+     "agrupacio": "",
+     "vots": 234,
+     "escons": null
+    },
+    {
+     "sigles": "RUIZ-MATEOS",
+     "nom": "A.E. José María Ruiz Mateos",
+     "agrupacio": "",
+     "vots": 199,
+     "escons": null
+    },
+    {
+     "sigles": "P.C.P.E.",
+     "nom": "Partido Comunista de los Pueblos de España",
+     "agrupacio": "",
+     "vots": 129,
+     "escons": null
+    },
+    {
+     "sigles": "H.B.",
+     "nom": "Herri Batasuna",
+     "agrupacio": "",
+     "vots": 67,
+     "escons": null
+    },
+    {
+     "sigles": "CN",
+     "nom": "Coalición Nacionalista",
+     "agrupacio": "",
+     "vots": 53,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.",
+     "nom": "Partit Obrer Revolucionari",
+     "agrupacio": "",
+     "vots": 39,
+     "escons": null
+    },
+    {
+     "sigles": "C.P.N.T.",
+     "nom": "Caza, Pesca, Naturaleza y Tradiciones",
+     "agrupacio": "",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "B.N.G.",
+     "nom": "Bloque Nacionalista Galego",
+     "agrupacio": "",
+     "vots": 34,
+     "escons": null
+    },
+    {
+     "sigles": "PLN",
+     "nom": "Partit de la Llei Natural",
+     "agrupacio": "",
+     "vots": 29,
+     "escons": null
+    },
+    {
+     "sigles": "PREU",
+     "nom": "Partido Regionalista Extremadura Unida",
+     "agrupacio": "",
+     "vots": 28,
+     "escons": null
+    },
+    {
+     "sigles": "U.R.C.L.",
+     "nom": "Unidad Regionalista de Castilla y León",
+     "agrupacio": "",
+     "vots": 27,
+     "escons": null
+    },
+    {
+     "sigles": "PA-PAP",
+     "nom": "Coalición Andalucista Poder Andaluz",
+     "agrupacio": "",
+     "vots": 27,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 22,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 16,
+     "escons": null
+    },
+    {
+     "sigles": "PAS",
+     "nom": "Partiu Asturianista",
+     "agrupacio": "",
+     "vots": 14,
+     "escons": null
+    },
+    {
+     "sigles": "PREx",
+     "nom": "Partido Regionalista Extremeño",
+     "agrupacio": "",
+     "vots": 14,
+     "escons": null
+    },
+    {
+     "sigles": "NPS",
+     "nom": "Coalición por un Nuevo Partido Socialista",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "PREPAL",
+     "nom": "Partido Regionalista del País Leonés",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "F.E.I.",
+     "nom": "Falange Española Independiente",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "ADN",
+     "nom": "Alternativa Demócrata Nacional",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "JYB",
+     "nom": "Partido Justicia y Bienestar",
+     "agrupacio": "",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "C.T.C.",
+     "nom": "Comunión Tradicionalista Carlista",
+     "agrupacio": "",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "GPOR-PST",
+     "nom": "Coalición GPOR-PST (LVS)",
+     "agrupacio": "",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "PCAR",
+     "nom": "Partido Carlista",
+     "agrupacio": "",
+     "vots": 5,
+     "escons": null
+    },
+    {
+     "sigles": "AG",
+     "nom": "Alternativa Galega",
+     "agrupacio": "",
+     "vots": 2,
+     "escons": null
+    },
+    {
+     "sigles": "L.V.R.M.",
+     "nom": "Los Verdes de la Región de Múrcia",
+     "agrupacio": "",
+     "vots": 0,
+     "escons": null
+    },
+    {
+     "sigles": "P.I.L.",
+     "nom": "Partido de Independientes de Lanzarote",
+     "agrupacio": "",
+     "vots": 0,
+     "escons": null
+    },
+    {
+     "sigles": "P.N.C.",
+     "nom": "Partido Nacionalista Canario",
+     "agrupacio": "",
+     "vots": 0,
+     "escons": null
+    }
+   ],
+   "cens": 69478,
+   "votants": 33693,
+   "nuls": 124,
+   "blancs": 423,
+   "valids": 33569,
+   "escons_total": 0,
+   "seccions": 64
+  },
+  {
+   "id": "A19951",
+   "nom": "Eleccions al Parlament de Catalunya 1995",
+   "tipus": "Parlament de Catalunya",
+   "any": 1995,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 16734,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 11236,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 5788,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 4688,
+     "escons": null
+    },
+    {
+     "sigles": "IC-EV",
+     "nom": "Iniciativa per Catalunya-Els Verds",
+     "agrupacio": "",
+     "vots": 3291,
+     "escons": null
+    },
+    {
+     "sigles": "AEC-EVE",
+     "nom": "Alternativa Ecologista de Catalunya (Verds Euro.)",
+     "agrupacio": "",
+     "vots": 256,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.",
+     "nom": "Partit Obrer Revolucionari",
+     "agrupacio": "",
+     "vots": 52,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 35,
+     "escons": null
+    },
+    {
+     "sigles": "P.A.E.",
+     "nom": "Partido de los Trabajadores Autónomos de España",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "P.DE.P",
+     "nom": "Partido Democrático del Pueblo",
+     "agrupacio": "",
+     "vots": 20,
+     "escons": null
+    },
+    {
+     "sigles": "PC-NPS",
+     "nom": "Plataforma Cívica-Nou Partit Socialista",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    }
+   ],
+   "cens": 70966,
+   "votants": 42682,
+   "nuls": 151,
+   "blancs": 390,
+   "valids": 42531,
+   "escons_total": null,
+   "seccions": 64
+  },
+  {
+   "id": "M19951",
+   "nom": "Eleccions municipals 1995",
+   "tipus": "Municipals",
+   "any": 1995,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 14819,
+     "escons": 10
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 11580,
+     "escons": 7
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 5866,
+     "escons": 4
+    },
+    {
+     "sigles": "IC-EV",
+     "nom": "Iniciativa per Catalunya-Els Verds",
+     "agrupacio": "IC-EV",
+     "vots": 3772,
+     "escons": 2
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "ERC",
+     "vots": 3557,
+     "escons": 2
+    },
+    {
+     "sigles": "PEC",
+     "nom": "Proposta d'Esquerres per Catalunya",
+     "agrupacio": "ALTRES",
+     "vots": 573,
+     "escons": 0
+    }
+   ],
+   "cens": 70062,
+   "votants": 40801,
+   "nuls": 135,
+   "blancs": 499,
+   "valids": 40666,
+   "escons_total": 25,
+   "escons_assignats": 25,
+   "seccions": 64
+  },
+  {
+   "id": "G19961",
+   "nom": "Eleccions al Congrés 1996",
+   "tipus": "Congrés",
+   "any": 1996,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 20995,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 14868,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 9921,
+     "escons": null
+    },
+    {
+     "sigles": "IC-EV",
+     "nom": "Iniciativa per Catalunya-Els Verds",
+     "agrupacio": "",
+     "vots": 3175,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 2399,
+     "escons": null
+    },
+    {
+     "sigles": "EVE-AEC",
+     "nom": "Els Verds Europeus-Alternativa Ecologista de Catal",
+     "agrupacio": "",
+     "vots": 181,
+     "escons": null
+    },
+    {
+     "sigles": "P.R.T.",
+     "nom": "Partit Revolucionari dels Treballadors",
+     "agrupacio": "",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "F.E.A.",
+     "nom": "Falange Española Auténtica",
+     "agrupacio": "",
+     "vots": 37,
+     "escons": null
+    },
+    {
+     "sigles": "PICC",
+     "nom": "Plataforma Independent Ciutadana de Catalunya",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.",
+     "nom": "Unión Centrista",
+     "agrupacio": "",
+     "vots": 22,
+     "escons": null
+    },
+    {
+     "sigles": "P.O.R.",
+     "nom": "Partit Obrer Revolucionari",
+     "agrupacio": "",
+     "vots": 0,
+     "escons": null
+    }
+   ],
+   "cens": 71056,
+   "votants": 52219,
+   "nuls": 235,
+   "blancs": 298,
+   "valids": 51984,
+   "escons_total": null,
+   "seccions": 64
+  },
+  {
+   "id": "A19991",
+   "nom": "Eleccions al Parlament de Catalunya 1999",
+   "tipus": "Parlament de Catalunya",
+   "any": 1999,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 14475,
+     "escons": null
+    },
+    {
+     "sigles": "PSC-CC-IC-V",
+     "nom": "PSC-Ciutadans pel Canvi-IC-Verds",
+     "agrupacio": "",
+     "vots": 13651,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 4172,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 3922,
+     "escons": null
+    },
+    {
+     "sigles": "EUiA",
+     "nom": "Esquerra Unida i Alternativa",
+     "agrupacio": "",
+     "vots": 430,
+     "escons": null
+    },
+    {
+     "sigles": "EV-CEC",
+     "nom": "Els Verds-Confederació Ecologista de Catalunya",
+     "agrupacio": "",
+     "vots": 343,
+     "escons": null
+    },
+    {
+     "sigles": "EV-AV",
+     "nom": "Els Verds-Alternativa Verda",
+     "agrupacio": "",
+     "vots": 198,
+     "escons": null
+    },
+    {
+     "sigles": "UNIC-FIC",
+     "nom": "Unió d'Independents Conca de Barberà-FIC",
+     "agrupacio": "",
+     "vots": 89,
+     "escons": null
+    },
+    {
+     "sigles": "TPR",
+     "nom": "Trabajadores Públicos Rebotados",
+     "agrupacio": "",
+     "vots": 51,
+     "escons": null
+    },
+    {
+     "sigles": "E.CAT",
+     "nom": "Estat Català",
+     "agrupacio": "",
+     "vots": 42,
+     "escons": null
+    },
+    {
+     "sigles": "PE",
+     "nom": "Partit Espinaltià",
+     "agrupacio": "",
+     "vots": 30,
+     "escons": null
+    },
+    {
+     "sigles": "PLN",
+     "nom": "Partit de la Llei Natural",
+     "agrupacio": "",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista de Catalunya",
+     "agrupacio": "",
+     "vots": 20,
+     "escons": null
+    },
+    {
+     "sigles": "P.DE.P",
+     "nom": "Partido Democrático del Pueblo",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    }
+   ],
+   "cens": 71741,
+   "votants": 37909,
+   "nuls": 100,
+   "blancs": 344,
+   "valids": 37809,
+   "escons_total": null,
+   "seccions": 68
+  },
+  {
+   "id": "E19991",
+   "nom": "Eleccions al Parlament Europeu 1999",
+   "tipus": "Parlament Europeu",
+   "any": 1999,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 12624,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 9711,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 6508,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-EV",
+     "nom": "Esquerra Republicana de Catalunya - Els Verds",
+     "agrupacio": "",
+     "vots": 2825,
+     "escons": null
+    },
+    {
+     "sigles": "IC-V",
+     "nom": "Iniciativa per Catalunya-Verds",
+     "agrupacio": "",
+     "vots": 1652,
+     "escons": null
+    },
+    {
+     "sigles": "IU-EUiA",
+     "nom": "Izquierda Unida - Esquerra Unida i Alternativa",
+     "agrupacio": "",
+     "vots": 882,
+     "escons": null
+    },
+    {
+     "sigles": "EV-GV",
+     "nom": "Els Verds-Grup Verd",
+     "agrupacio": "",
+     "vots": 455,
+     "escons": null
+    },
+    {
+     "sigles": "EH",
+     "nom": "Euskal Herritarrok",
+     "agrupacio": "",
+     "vots": 205,
+     "escons": null
+    },
+    {
+     "sigles": "PI",
+     "nom": "Partit per la Independència",
+     "agrupacio": "",
+     "vots": 115,
+     "escons": null
+    },
+    {
+     "sigles": "FE",
+     "nom": "La Falange",
+     "agrupacio": "",
+     "vots": 98,
+     "escons": null
+    },
+    {
+     "sigles": "UC-CDS",
+     "nom": "Unión Centrista-Centro Democrático y Social",
+     "agrupacio": "",
+     "vots": 81,
+     "escons": null
+    },
+    {
+     "sigles": "AA",
+     "nom": "Andecha Astur",
+     "agrupacio": "",
+     "vots": 66,
+     "escons": null
+    },
+    {
+     "sigles": "P.C.P.E.",
+     "nom": "Partido Comunista de los Pueblos de España",
+     "agrupacio": "",
+     "vots": 59,
+     "escons": null
+    },
+    {
+     "sigles": "COFEM-FEMEK",
+     "nom": "Confederación de Organizaciones Feministas",
+     "agrupacio": "",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "B.N.G.",
+     "nom": "Bloque Nacionalista Galego",
+     "agrupacio": "",
+     "vots": 35,
+     "escons": null
+    },
+    {
+     "sigles": "PLN",
+     "nom": "Partit de la Llei Natural",
+     "agrupacio": "",
+     "vots": 35,
+     "escons": null
+    },
+    {
+     "sigles": "ExU",
+     "nom": "Extremadura Unida",
+     "agrupacio": "",
+     "vots": 34,
+     "escons": null
+    },
+    {
+     "sigles": "F.E.I.",
+     "nom": "Falange Española Independiente",
+     "agrupacio": "",
+     "vots": 30,
+     "escons": null
+    },
+    {
+     "sigles": "DN",
+     "nom": "Democracia Nacional",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "U.R.C.L.",
+     "nom": "Unidad Regionalista de Castilla y León",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "PADE",
+     "nom": "Partido Demócrata Español",
+     "agrupacio": "",
+     "vots": 20,
+     "escons": null
+    },
+    {
+     "sigles": "CE",
+     "nom": "Coalición Europea (CC-PA-UV-PAR)",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "UPL",
+     "nom": "Unión del Pueblo Leonés",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "PAS",
+     "nom": "Partiu Asturianista",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "A",
+     "nom": "Asamblea de Andalucía",
+     "agrupacio": "",
+     "vots": 16,
+     "escons": null
+    },
+    {
+     "sigles": "A.U.N.",
+     "nom": "Alianza por la Unidad Nacional",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 14,
+     "escons": null
+    },
+    {
+     "sigles": "SIEX",
+     "nom": "Socialistas Independientes de Extremadura",
+     "agrupacio": "",
+     "vots": 14,
+     "escons": null
+    },
+    {
+     "sigles": "TC-PNC",
+     "nom": "Tierra Comunera - Partido Nacionalista Castellano",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "PREPAL",
+     "nom": "Partido Regionalista del País Leonés",
+     "agrupacio": "",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "PAE-I",
+     "nom": "PAE y de las Agrupaciones Indep. Españolas",
+     "agrupacio": "",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "PREX-CREX",
+     "nom": "Coalición Extremeña PREX-CREX",
+     "agrupacio": "",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "UDR",
+     "nom": "Coalición \"Unión de Regiones\"",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "ACV",
+     "nom": "Alternativa Comunidad Valenciana",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "DM",
+     "nom": "C. \"Por la Derogación del Tratado de Mastricht\"",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "URAS",
+     "nom": "Unión Renovadora Asturiana",
+     "agrupacio": "",
+     "vots": 8,
+     "escons": null
+    }
+   ],
+   "cens": 71823,
+   "votants": 36665,
+   "nuls": 316,
+   "blancs": 641,
+   "valids": 36349,
+   "escons_total": 0,
+   "seccions": 68
+  },
+  {
+   "id": "M19991",
+   "nom": "Eleccions municipals 1999",
+   "tipus": "Municipals",
+   "any": 1999,
+   "candidatures": [
+    {
+     "sigles": "PSC-PM",
+     "nom": "PSC-Progrés Municipal",
+     "agrupacio": "PSC-PMC",
+     "vots": 13298,
+     "escons": 10
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 8293,
+     "escons": 6
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 4971,
+     "escons": 4
+    },
+    {
+     "sigles": "ERC-AM",
+     "nom": "Esquerra Republicana de Catalunya-Acord Municipal",
+     "agrupacio": "ERC",
+     "vots": 3723,
+     "escons": 3
+    },
+    {
+     "sigles": "IC-V-EPM",
+     "nom": "IC-Verds-Entesa pel Progrés Municipal",
+     "agrupacio": "IC-V-EPM",
+     "vots": 2945,
+     "escons": 2
+    },
+    {
+     "sigles": "EUiA",
+     "nom": "Esquerra Unida i Alternativa",
+     "agrupacio": "EUiA",
+     "vots": 1125,
+     "escons": 0
+    },
+    {
+     "sigles": "L'AR-FIC",
+     "nom": "L'Alternativa de Reus-FIC",
+     "agrupacio": "FIC",
+     "vots": 1011,
+     "escons": 0
+    },
+    {
+     "sigles": "PI",
+     "nom": "Partit per la Independència",
+     "agrupacio": "",
+     "vots": 235,
+     "escons": 0
+    }
+   ],
+   "cens": 71922,
+   "votants": 36592,
+   "nuls": 257,
+   "blancs": 734,
+   "valids": 36335,
+   "escons_total": 25,
+   "escons_assignats": 25,
+   "seccions": 68
+  },
+  {
+   "id": "G20001",
+   "nom": "Eleccions al Congrés 2000",
+   "tipus": "Congrés",
+   "any": 2000,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 15012,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 11964,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 10382,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 2409,
+     "escons": null
+    },
+    {
+     "sigles": "IC-V",
+     "nom": "Iniciativa per Catalunya-Verds",
+     "agrupacio": "",
+     "vots": 1284,
+     "escons": null
+    },
+    {
+     "sigles": "EUiA",
+     "nom": "Esquerra Unida i Alternativa",
+     "agrupacio": "",
+     "vots": 707,
+     "escons": null
+    },
+    {
+     "sigles": "EV-AV",
+     "nom": "Els Verds-Alternativa Verda",
+     "agrupacio": "",
+     "vots": 194,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 67,
+     "escons": null
+    },
+    {
+     "sigles": "G.I.L.",
+     "nom": "Grupo Independiente Liberal",
+     "agrupacio": "",
+     "vots": 65,
+     "escons": null
+    },
+    {
+     "sigles": "UC-CDS",
+     "nom": "Unión Centrista-Centro Democrático y Social",
+     "agrupacio": "",
+     "vots": 53,
+     "escons": null
+    },
+    {
+     "sigles": "E.CAT",
+     "nom": "Estat Català",
+     "agrupacio": "",
+     "vots": 43,
+     "escons": null
+    },
+    {
+     "sigles": "P.N.CA.",
+     "nom": "Partido Nacionalista Caló",
+     "agrupacio": "",
+     "vots": 32,
+     "escons": null
+    },
+    {
+     "sigles": "PLN",
+     "nom": "Partit de la Llei Natural",
+     "agrupacio": "",
+     "vots": 30,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 27,
+     "escons": null
+    },
+    {
+     "sigles": "FE",
+     "nom": "La Falange",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "IR-PRE",
+     "nom": "Izquierda Republicana-Partit Republicà d'Esquerra",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "PADE",
+     "nom": "Partido Demócrata Español",
+     "agrupacio": "",
+     "vots": 19,
+     "escons": null
+    },
+    {
+     "sigles": "PES 2000",
+     "nom": "Plataforma España 2000",
+     "agrupacio": "",
+     "vots": 16,
+     "escons": null
+    },
+    {
+     "sigles": "P.DE.P",
+     "nom": "Partido Democrático del Pueblo",
+     "agrupacio": "",
+     "vots": 8,
+     "escons": null
+    },
+    {
+     "sigles": "LI (LIT-CI)",
+     "nom": "Lluita Internacionalista",
+     "agrupacio": "",
+     "vots": 7,
+     "escons": null
+    }
+   ],
+   "cens": 71698,
+   "votants": 43319,
+   "nuls": 286,
+   "blancs": 667,
+   "valids": 43033,
+   "escons_total": null,
+   "seccions": 68
+  },
+  {
+   "id": "A20031",
+   "nom": "Eleccions al Parlament de Catalunya 2003",
+   "tipus": "Parlament de Catalunya",
+   "any": 2003,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 13039,
+     "escons": null
+    },
+    {
+     "sigles": "PSC-CpC",
+     "nom": "PSC-Ciutadans pel Canvi",
+     "agrupacio": "",
+     "vots": 12702,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 6932,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 5162,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EA",
+     "nom": "Iniciativa per Catalunya-Esquerra Alternativa",
+     "agrupacio": "",
+     "vots": 2365,
+     "escons": null
+    },
+    {
+     "sigles": "PxC",
+     "nom": "Plataforma per Catalunya",
+     "agrupacio": "",
+     "vots": 108,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 96,
+     "escons": null
+    },
+    {
+     "sigles": "IR-PRE",
+     "nom": "Izquierda Republicana-Partit Republicà d'Esquerra",
+     "agrupacio": "",
+     "vots": 80,
+     "escons": null
+    },
+    {
+     "sigles": "MSR",
+     "nom": "Movimiento Social Republicano",
+     "agrupacio": "",
+     "vots": 60,
+     "escons": null
+    },
+    {
+     "sigles": "E.CAT",
+     "nom": "Estat Català",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "",
+     "vots": 47,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista de Catalunya",
+     "agrupacio": "",
+     "vots": 46,
+     "escons": null
+    },
+    {
+     "sigles": "Ei",
+     "nom": "Escons Insubmisos",
+     "agrupacio": "",
+     "vots": 46,
+     "escons": null
+    },
+    {
+     "sigles": "LI (LIT-CI)",
+     "nom": "Lluita Internacionalista",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "P.N.CA.",
+     "nom": "Partido Nacionalista Caló",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    }
+   ],
+   "cens": 72402,
+   "votants": 41260,
+   "nuls": 123,
+   "blancs": 360,
+   "valids": 41137,
+   "escons_total": null,
+   "seccions": 73
+  },
+  {
+   "id": "M20031",
+   "nom": "Eleccions municipals 2003",
+   "tipus": "Municipals",
+   "any": 2003,
+   "candidatures": [
+    {
+     "sigles": "PSC-PM",
+     "nom": "PSC-Progrés Municipal",
+     "agrupacio": "PSC-PM",
+     "vots": 15034,
+     "escons": 10
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 9223,
+     "escons": 6
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 5739,
+     "escons": 4
+    },
+    {
+     "sigles": "ERC-AM",
+     "nom": "Esquerra Republicana de Catalunya-Acord Municipal",
+     "agrupacio": "ERC-AM",
+     "vots": 4937,
+     "escons": 3
+    },
+    {
+     "sigles": "ICV-EA-EPM",
+     "nom": "IC Verds-Esquerra Alternativa-EPM",
+     "agrupacio": "ICV-EA-EPM",
+     "vots": 3303,
+     "escons": 2
+    },
+    {
+     "sigles": "CORI",
+     "nom": "Coordinadora Reusenca Independent",
+     "agrupacio": "IND.",
+     "vots": 1348,
+     "escons": 0
+    },
+    {
+     "sigles": "FIC",
+     "nom": "Federació d'Independents de Catalunya",
+     "agrupacio": "FIC",
+     "vots": 1286,
+     "escons": 0
+    }
+   ],
+   "cens": 73363,
+   "votants": 41748,
+   "nuls": 166,
+   "blancs": 712,
+   "valids": 41582,
+   "escons_total": 25,
+   "escons_assignats": 25,
+   "seccions": 73
+  },
+  {
+   "id": "E20041",
+   "nom": "Eleccions al Parlament Europeu 2004",
+   "tipus": "Parlament Europeu",
+   "any": 2004,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 11137,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 5014,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "CiU-Galeusca Pobles d'Europa",
+     "agrupacio": "",
+     "vots": 4310,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 3479,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA",
+     "nom": "Iniciativa per Catalunya Verds - EUIA",
+     "agrupacio": "",
+     "vots": 1517,
+     "escons": null
+    },
+    {
+     "sigles": "EV-GVE",
+     "nom": "Els Verds - Grup Verd Europeu",
+     "agrupacio": "",
+     "vots": 188,
+     "escons": null
+    },
+    {
+     "sigles": "P.CANNABIS",
+     "nom": "P. Cannabis por la Legalización y Normalización",
+     "agrupacio": "",
+     "vots": 171,
+     "escons": null
+    },
+    {
+     "sigles": "PASOC",
+     "nom": "Partido de Acción Socialista",
+     "agrupacio": "",
+     "vots": 98,
+     "escons": null
+    },
+    {
+     "sigles": "C.U.P.",
+     "nom": "Candidatura d'Unitat Popular",
+     "agrupacio": "",
+     "vots": 50,
+     "escons": null
+    },
+    {
+     "sigles": "E.CAT",
+     "nom": "Estat Català",
+     "agrupacio": "",
+     "vots": 36,
+     "escons": null
+    },
+    {
+     "sigles": "DN",
+     "nom": "Democracia Nacional",
+     "agrupacio": "",
+     "vots": 34,
+     "escons": null
+    },
+    {
+     "sigles": "PFiV",
+     "nom": "Partit Família i Vida",
+     "agrupacio": "",
+     "vots": 32,
+     "escons": null
+    },
+    {
+     "sigles": "CE",
+     "nom": "Coalición Europea (CC-PA-UV-PAR)",
+     "agrupacio": "",
+     "vots": 30,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Per Un Món Més Just",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "FE",
+     "nom": "La Falange",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "PCPE-LI",
+     "nom": "Per una Europa dels Treballadors i els Pobles NoCE",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "TC-PNC",
+     "nom": "Tierra Comunera - Partido Nacionalista Castellano",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 10,
+     "escons": null
+    },
+    {
+     "sigles": "PADE",
+     "nom": "Partido Demócrata Español",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "NIV",
+     "nom": "Nueva Izquierda Verde",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "NOS-UP",
+     "nom": "Nós-Unidade Popular",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "LOS PARADOS",
+     "nom": "Los Parados",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 8,
+     "escons": null
+    },
+    {
+     "sigles": "ARALAR",
+     "nom": "Aralar",
+     "agrupacio": "",
+     "vots": 8,
+     "escons": null
+    },
+    {
+     "sigles": "PREPAL",
+     "nom": "Partido Regionalista del País Leonés",
+     "agrupacio": "",
+     "vots": 8,
+     "escons": null
+    },
+    {
+     "sigles": "PCAR",
+     "nom": "Partido Carlista",
+     "agrupacio": "",
+     "vots": 7,
+     "escons": null
+    },
+    {
+     "sigles": "FA",
+     "nom": "Falange Auténtica",
+     "agrupacio": "",
+     "vots": 6,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 4,
+     "escons": null
+    },
+    {
+     "sigles": "UCL",
+     "nom": "Unión Centrista Liberal",
+     "agrupacio": "",
+     "vots": 4,
+     "escons": null
+    },
+    {
+     "sigles": "CL",
+     "nom": "Coalición Liberal",
+     "agrupacio": "",
+     "vots": 4,
+     "escons": null
+    }
+   ],
+   "cens": 72239,
+   "votants": 26460,
+   "nuls": 47,
+   "blancs": 136,
+   "valids": 26413,
+   "escons_total": 0,
+   "seccions": 73
+  },
+  {
+   "id": "G20041",
+   "nom": "Eleccions al Congrés 2004",
+   "tipus": "Congrés",
+   "any": 2004,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 19479,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 10249,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 9349,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 9034,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA",
+     "nom": "Iniciativa per Catalunya Verds - EUIA",
+     "agrupacio": "",
+     "vots": 2151,
+     "escons": null
+    },
+    {
+     "sigles": "EV-AE",
+     "nom": "Els Verds-l'Alternativa Ecologista",
+     "agrupacio": "",
+     "vots": 484,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "",
+     "vots": 226,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 66,
+     "escons": null
+    },
+    {
+     "sigles": "CENB",
+     "nom": "Ciudadanos en Blanco",
+     "agrupacio": "",
+     "vots": 57,
+     "escons": null
+    },
+    {
+     "sigles": "DN",
+     "nom": "Democracia Nacional",
+     "agrupacio": "",
+     "vots": 39,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista de Catalunya",
+     "agrupacio": "",
+     "vots": 35,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 29,
+     "escons": null
+    },
+    {
+     "sigles": "Ei-ADD",
+     "nom": "Escons Insubmisos-Alt. dels Demòcrates Descontents",
+     "agrupacio": "",
+     "vots": 29,
+     "escons": null
+    },
+    {
+     "sigles": "ESPAÑA2000",
+     "nom": "España 2000",
+     "agrupacio": "",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "FE",
+     "nom": "La Falange",
+     "agrupacio": "",
+     "vots": 22,
+     "escons": null
+    },
+    {
+     "sigles": "IR-PRE",
+     "nom": "Izquierda Republicana-Partit Republicà d'Esquerra",
+     "agrupacio": "",
+     "vots": 22,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "PADE",
+     "nom": "Partido Demócrata Español",
+     "agrupacio": "",
+     "vots": 19,
+     "escons": null
+    },
+    {
+     "sigles": "PFiV",
+     "nom": "Partit Família i Vida",
+     "agrupacio": "",
+     "vots": 18,
+     "escons": null
+    },
+    {
+     "sigles": "P.N.CA.",
+     "nom": "Partido Nacionalista Caló",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "LI (LIT-CI)",
+     "nom": "Lluita Internacionalista",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "MSR",
+     "nom": "Movimiento Social Republicano",
+     "agrupacio": "",
+     "vots": 8,
+     "escons": null
+    },
+    {
+     "sigles": "PCARL",
+     "nom": "Partit Carlí de Catalunya",
+     "agrupacio": "",
+     "vots": 5,
+     "escons": null
+    }
+   ],
+   "cens": 72163,
+   "votants": 52077,
+   "nuls": 230,
+   "blancs": 456,
+   "valids": 51847,
+   "escons_total": null,
+   "seccions": 73
+  },
+  {
+   "id": "A20061",
+   "nom": "Eleccions al Parlament de Catalunya 2006",
+   "tipus": "Parlament de Catalunya",
+   "any": 2006,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 11645,
+     "escons": null
+    },
+    {
+     "sigles": "PSC-CpC",
+     "nom": "PSC-Ciutadans pel Canvi",
+     "agrupacio": "PSC-CpC",
+     "vots": 9079,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "ERC",
+     "vots": 5844,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 4562,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA",
+     "nom": "Iniciativa per Catalunya Verds - EUIA",
+     "agrupacio": "ICV-EUiA",
+     "vots": 2549,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 1045,
+     "escons": null
+    },
+    {
+     "sigles": "EV-AV",
+     "nom": "Els Verds-Alternativa Verda",
+     "agrupacio": "EV-AV",
+     "vots": 236,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partido Antitaurino contra el maltrato animal",
+     "agrupacio": "PACMA",
+     "vots": 167,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "POSI",
+     "vots": 118,
+     "escons": null
+    },
+    {
+     "sigles": "RC",
+     "nom": "Partit Republicà Català",
+     "agrupacio": "RC",
+     "vots": 102,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC-NSOM",
+     "nom": "P. Comunista del Poble de Catalunya-Nosaltres Som",
+     "agrupacio": "PCPC-NSOM",
+     "vots": 84,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Por un Mundo Más Justo",
+     "agrupacio": "PUM+J",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "PFiV",
+     "nom": "Partit Família i Vida",
+     "agrupacio": "PFiV",
+     "vots": 53,
+     "escons": null
+    },
+    {
+     "sigles": "Ei-ADD",
+     "nom": "Escons Insubmisos-Alt. dels Demòcrates Descontents",
+     "agrupacio": "Ei-ADD",
+     "vots": 49,
+     "escons": null
+    },
+    {
+     "sigles": "AES-DN",
+     "nom": "Plataforma Adelante Cataluña (Alt.Española-DN)",
+     "agrupacio": "AES-DN",
+     "vots": 40,
+     "escons": null
+    },
+    {
+     "sigles": "IR-PRE",
+     "nom": "Izquierda Republicana-Partit Republicà d'Esquerra",
+     "agrupacio": "IR-PRE",
+     "vots": 31,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "PH",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "MSR",
+     "nom": "Movimiento Social Republicano",
+     "agrupacio": "MSR",
+     "vots": 10,
+     "escons": null
+    }
+   ],
+   "cens": 71361,
+   "votants": 36501,
+   "nuls": 153,
+   "blancs": 653,
+   "valids": 36348,
+   "escons_total": null,
+   "seccions": 73
+  },
+  {
+   "id": "M20071",
+   "nom": "Eleccions municipals 2007",
+   "tipus": "Municipals",
+   "any": 2007,
+   "candidatures": [
+    {
+     "sigles": "PSC-PM",
+     "nom": "PSC-Progrés Municipal",
+     "agrupacio": "PSC-PM",
+     "vots": 12091,
+     "escons": 10
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 9109,
+     "escons": 8
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 4705,
+     "escons": 4
+    },
+    {
+     "sigles": "ERC-AM",
+     "nom": "Esquerra Republicana de Catalunya-Acord Municipal",
+     "agrupacio": "ERC-AM",
+     "vots": 2851,
+     "escons": 2
+    },
+    {
+     "sigles": "ICVEUiA-EPM",
+     "nom": "ICV-EUiA-Entesa pel Progrés Municipal",
+     "agrupacio": "ICVEUiA-EPM",
+     "vots": 2483,
+     "escons": 2
+    },
+    {
+     "sigles": "CORI",
+     "nom": "Coordinadora Reusenca Independents",
+     "agrupacio": "IND.",
+     "vots": 1831,
+     "escons": 1
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 1161,
+     "escons": 0
+    },
+    {
+     "sigles": "PRIM-FIC",
+     "nom": "Plataforma Reusenca Independent Municipal-FIC",
+     "agrupacio": "FIC",
+     "vots": 975,
+     "escons": 0
+    },
+    {
+     "sigles": "DN",
+     "nom": "Democracia Nacional",
+     "agrupacio": "ALTRES",
+     "vots": 53,
+     "escons": 0
+    }
+   ],
+   "cens": 72950,
+   "votants": 36415,
+   "nuls": 170,
+   "blancs": 986,
+   "valids": 36245,
+   "escons_total": 27,
+   "escons_assignats": 27,
+   "seccions": 73
+  },
+  {
+   "id": "G20081",
+   "nom": "Eleccions al Congrés 2008",
+   "tipus": "Congrés",
+   "any": 2008,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 20689,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 9960,
+     "escons": null
+    },
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "",
+     "vots": 9880,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 3823,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA",
+     "nom": "Iniciativa per Catalunya Verds - EUIA",
+     "agrupacio": "",
+     "vots": 1665,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "",
+     "vots": 313,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partido Antitaurino contra el maltrato animal",
+     "agrupacio": "",
+     "vots": 183,
+     "escons": null
+    },
+    {
+     "sigles": "PSD",
+     "nom": "Partido Social Demócrata",
+     "agrupacio": "",
+     "vots": 133,
+     "escons": null
+    },
+    {
+     "sigles": "RC",
+     "nom": "Partit Republicà Català",
+     "agrupacio": "",
+     "vots": 111,
+     "escons": null
+    },
+    {
+     "sigles": "PxCat",
+     "nom": "Partit per Catalunya",
+     "agrupacio": "",
+     "vots": 99,
+     "escons": null
+    },
+    {
+     "sigles": "UPyD",
+     "nom": "Unión, Progreso y Democracia",
+     "agrupacio": "",
+     "vots": 70,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "",
+     "vots": 61,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Per Un Món Més Just",
+     "agrupacio": "",
+     "vots": 53,
+     "escons": null
+    },
+    {
+     "sigles": "Ei-ADD",
+     "nom": "Escons Insubmisos-Alt. dels Demòcrates Descontents",
+     "agrupacio": "",
+     "vots": 46,
+     "escons": null
+    },
+    {
+     "sigles": "DN",
+     "nom": "Democracia Nacional",
+     "agrupacio": "",
+     "vots": 42,
+     "escons": null
+    },
+    {
+     "sigles": "IR-PRE",
+     "nom": "Izquierda Republicana-Partit Republicà d'Esquerra",
+     "agrupacio": "",
+     "vots": 42,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista de Catalunya",
+     "agrupacio": "",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "ESPAÑA2000",
+     "nom": "España 2000",
+     "agrupacio": "",
+     "vots": 19,
+     "escons": null
+    },
+    {
+     "sigles": "AN",
+     "nom": "Alianza Nacional",
+     "agrupacio": "",
+     "vots": 19,
+     "escons": null
+    },
+    {
+     "sigles": "PFiV",
+     "nom": "Partit Família i Vida",
+     "agrupacio": "",
+     "vots": 16,
+     "escons": null
+    },
+    {
+     "sigles": "A.M.D.",
+     "nom": "Alternativa Motor y Deportes",
+     "agrupacio": "",
+     "vots": 14,
+     "escons": null
+    },
+    {
+     "sigles": "FA",
+     "nom": "Falange Auténtica",
+     "agrupacio": "",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "AES",
+     "nom": "Alternativa Española",
+     "agrupacio": "",
+     "vots": 10,
+     "escons": null
+    },
+    {
+     "sigles": "Nsom",
+     "nom": "Nosaltres Som",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "PCARL",
+     "nom": "Partit Carlí de Catalunya",
+     "agrupacio": "",
+     "vots": 7,
+     "escons": null
+    },
+    {
+     "sigles": "LI (LIT-CI)",
+     "nom": "Lluita Internacionalista",
+     "agrupacio": "",
+     "vots": 2,
+     "escons": null
+    }
+   ],
+   "cens": 71047,
+   "votants": 48424,
+   "nuls": 290,
+   "blancs": 749,
+   "valids": 48134,
+   "escons_total": null,
+   "seccions": 73
+  },
+  {
+   "id": "E20091",
+   "nom": "Eleccions al Parlament Europeu 2009",
+   "tipus": "Parlament Europeu",
+   "any": 2009,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 8344,
+     "escons": null
+    },
+    {
+     "sigles": "CIU",
+     "nom": "Convergència i Unió - Coalició per Europa",
+     "agrupacio": "",
+     "vots": 5438,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 5267,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-(EDP-V)",
+     "nom": "ERC - (Europa dels Pobles-Verds) (Esquerra)",
+     "agrupacio": "ERC-(EDP-V)",
+     "vots": 2334,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUIA",
+     "nom": "Iniciativa per Catalunya Verds-EUiA: L'Esquerra",
+     "agrupacio": "",
+     "vots": 1017,
+     "escons": null
+    },
+    {
+     "sigles": "II",
+     "nom": "Iniciativa Internacionalista - La Solidaritat entre els Pobles",
+     "agrupacio": "II",
+     "vots": 257,
+     "escons": null
+    },
+    {
+     "sigles": "UPyD",
+     "nom": "Unión, Progreso y Democracia",
+     "agrupacio": "UPyD",
+     "vots": 207,
+     "escons": null
+    },
+    {
+     "sigles": "LV-GVE",
+     "nom": "Els Verds-Grup Verd Europeu",
+     "agrupacio": "",
+     "vots": 198,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partido Antitaurino contra el maltrato animal",
+     "agrupacio": "PACMA",
+     "vots": 130,
+     "escons": null
+    },
+    {
+     "sigles": "LIBERTAS",
+     "nom": "Libertas-Ciudadanos de España",
+     "agrupacio": "LIBERTAS",
+     "vots": 87,
+     "escons": null
+    },
+    {
+     "sigles": "RC",
+     "nom": "Partit Republicà Català",
+     "agrupacio": "RC",
+     "vots": 71,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "POSI",
+     "vots": 59,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "FE-JONS",
+     "vots": 42,
+     "escons": null
+    },
+    {
+     "sigles": "IZAN-RG",
+     "nom": "Revolta Global-Esquerra Anticapitalista",
+     "agrupacio": "IZAN-RG",
+     "vots": 35,
+     "escons": null
+    },
+    {
+     "sigles": "ExU",
+     "nom": "Extremadura Unida",
+     "agrupacio": "ExU",
+     "vots": 34,
+     "escons": null
+    },
+    {
+     "sigles": "P.C.P.E.",
+     "nom": "Partido Comunista de los Pueblos de España",
+     "agrupacio": "",
+     "vots": 33,
+     "escons": null
+    },
+    {
+     "sigles": "U.N.A.",
+     "nom": "Unidad Nacionalista Asturiana",
+     "agrupacio": "U.N.A.",
+     "vots": 32,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Por un Mundo Más Justo",
+     "agrupacio": "",
+     "vots": 31,
+     "escons": null
+    },
+    {
+     "sigles": "PSA",
+     "nom": "Partido Socialista de Andalucía",
+     "agrupacio": "",
+     "vots": 30,
+     "escons": null
+    },
+    {
+     "sigles": "IF",
+     "nom": "Iniciativa Feminista",
+     "agrupacio": "IF",
+     "vots": 27,
+     "escons": null
+    },
+    {
+     "sigles": "PFiV",
+     "nom": "Partit Família i Vida",
+     "agrupacio": "PFiV",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "C.D.S.",
+     "nom": "Centre Democràtic i Social",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "UV",
+     "nom": "Unió Valenciana-Unión Valenciana",
+     "agrupacio": "UV",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "FA",
+     "nom": "Falange Auténtica",
+     "agrupacio": "FA",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "DN",
+     "nom": "Democracia Nacional",
+     "agrupacio": "DN",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "AES",
+     "nom": "Alternativa Española",
+     "agrupacio": "AES",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "PH",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "F.N.",
+     "nom": "Frente Nacional",
+     "agrupacio": "F.N.",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "SAIn",
+     "nom": "Solidaridad y Autogestión Internacionalista",
+     "agrupacio": "SAIn",
+     "vots": 10,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "U.C.E.",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "PREPAL",
+     "nom": "Salamanca-Zamora-León",
+     "agrupacio": "",
+     "vots": 8,
+     "escons": null
+    },
+    {
+     "sigles": "MSR",
+     "nom": "Movimiento Social Republicano",
+     "agrupacio": "MSR",
+     "vots": 6,
+     "escons": null
+    },
+    {
+     "sigles": "CDL",
+     "nom": "Centro Democratico Liberal",
+     "agrupacio": "CDL",
+     "vots": 6,
+     "escons": null
+    },
+    {
+     "sigles": "UCL",
+     "nom": "Unión Centrista Liberal",
+     "agrupacio": "UCL",
+     "vots": 4,
+     "escons": null
+    },
+    {
+     "sigles": "AA",
+     "nom": "Andecha Astur",
+     "agrupacio": "AA",
+     "vots": 1,
+     "escons": null
+    }
+   ],
+   "cens": 70479,
+   "votants": 24730,
+   "nuls": 231,
+   "blancs": 656,
+   "valids": 24499,
+   "escons_total": null,
+   "seccions": 73
+  },
+  {
+   "id": "A20101",
+   "nom": "Eleccions al Parlament de Catalunya 2010",
+   "tipus": "Parlament de Catalunya",
+   "any": 2010,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 15479,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 6678,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 5696,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "ERC",
+     "vots": 2353,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA",
+     "nom": "Iniciativa per Catalunya Verds - EUIA",
+     "agrupacio": "ICV-EUiA",
+     "vots": 1999,
+     "escons": null
+    },
+    {
+     "sigles": "SI",
+     "nom": "Solidaritat Catalana per la Independència",
+     "agrupacio": "SI",
+     "vots": 1475,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 1276,
+     "escons": null
+    },
+    {
+     "sigles": "PxC",
+     "nom": "Plataforma per Catalunya",
+     "agrupacio": "PxC",
+     "vots": 1008,
+     "escons": null
+    },
+    {
+     "sigles": "CORI",
+     "nom": "Coordinadora Reusenca Independent",
+     "agrupacio": "CORI",
+     "vots": 890,
+     "escons": null
+    },
+    {
+     "sigles": "RI.cat",
+     "nom": "Reagrupament Independentista",
+     "agrupacio": "RI.cat",
+     "vots": 442,
+     "escons": null
+    },
+    {
+     "sigles": "EV-GVE",
+     "nom": "Els Verds - Grup Verd Europeu",
+     "agrupacio": "EV-GVE",
+     "vots": 242,
+     "escons": null
+    },
+    {
+     "sigles": "Eb-CenB",
+     "nom": "Escons en blanc-Ciudadanos en Blanco",
+     "agrupacio": "Eb-CenB",
+     "vots": 152,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Antitaurí Contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 106,
+     "escons": null
+    },
+    {
+     "sigles": "UPyD",
+     "nom": "Unión, Progreso y Democracia",
+     "agrupacio": "UPyD",
+     "vots": 71,
+     "escons": null
+    },
+    {
+     "sigles": "PIRATA.CAT",
+     "nom": "Pirates de Catalunya",
+     "agrupacio": "PIRATA.CAT",
+     "vots": 53,
+     "escons": null
+    },
+    {
+     "sigles": "DES DE BAIX",
+     "nom": "Des de Baix",
+     "agrupacio": "DES DE BAIX",
+     "vots": 46,
+     "escons": null
+    },
+    {
+     "sigles": "POSI",
+     "nom": "Partit Obrer Socialista Internacionalista",
+     "agrupacio": "POSI",
+     "vots": 45,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "PCPC",
+     "vots": 32,
+     "escons": null
+    },
+    {
+     "sigles": "PFiV",
+     "nom": "Partit Família i Vida",
+     "agrupacio": "PFiV",
+     "vots": 31,
+     "escons": null
+    },
+    {
+     "sigles": "PDLPEA",
+     "nom": "Partido de los Pensionistas en Acción",
+     "agrupacio": "PDLPEA",
+     "vots": 31,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Por un Mundo Más Justo",
+     "agrupacio": "PUM+J",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "FE-JONS",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "PRE-IR",
+     "nom": "Partit Republicà d'Esquerra-Izquierda Republicana",
+     "agrupacio": "PRE-IR",
+     "vots": 23,
+     "escons": null
+    },
+    {
+     "sigles": "SAIn",
+     "nom": "Solidaridad y Autogestión Internacionalista",
+     "agrupacio": "SAIn",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "U.C.E.",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "CDS",
+     "nom": "Centro Democràtico y Social",
+     "agrupacio": "CDS",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "GLBTH/TSI",
+     "nom": "P.Gay, Lésbico, Bisexual, Transexual i Heterosexual",
+     "agrupacio": "GLBTH/TSI",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "MSR",
+     "nom": "Movimiento Social Republicano",
+     "agrupacio": "MSR",
+     "vots": 8,
+     "escons": null
+    },
+    {
+     "sigles": "ALS",
+     "nom": "Alternativa Liberal Social",
+     "agrupacio": "ALS",
+     "vots": 7,
+     "escons": null
+    },
+    {
+     "sigles": "DW",
+     "nom": "DemocraticaWeb",
+     "agrupacio": "DW",
+     "vots": 1,
+     "escons": null
+    }
+   ],
+   "cens": 69613,
+   "votants": 39399,
+   "nuls": 263,
+   "blancs": 889,
+   "valids": 39136,
+   "escons_total": null,
+   "seccions": 65
+  },
+  {
+   "id": "G20111",
+   "nom": "Eleccions al Congrés 2011",
+   "tipus": "Congrés",
+   "any": 2011,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 13770,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 11502,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 11183,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-Ri.CAT",
+     "nom": "Esquerra Republicana de Catalunya-Catalunya Sí",
+     "agrupacio": "ERC-Ri.CAT",
+     "vots": 2746,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA-EP",
+     "nom": "Iniciativa per Catalunya-EUiA: L'Esquerra Plural",
+     "agrupacio": "ICV-EUiA-EP",
+     "vots": 2363,
+     "escons": null
+    },
+    {
+     "sigles": "UPyD",
+     "nom": "Unión, Progreso y Democracia",
+     "agrupacio": "UPyD",
+     "vots": 517,
+     "escons": null
+    },
+    {
+     "sigles": "EB",
+     "nom": "Escons en Blanc",
+     "agrupacio": "EB",
+     "vots": 427,
+     "escons": null
+    },
+    {
+     "sigles": "PxC",
+     "nom": "Plataforma per Catalunya",
+     "agrupacio": "PxC",
+     "vots": 412,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Antitaurí Contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 285,
+     "escons": null
+    },
+    {
+     "sigles": "PIRATA.CAT",
+     "nom": "Pirates de Catalunya",
+     "agrupacio": "PIRATA.CAT",
+     "vots": 261,
+     "escons": null
+    },
+    {
+     "sigles": "HARTOS.ORG",
+     "nom": "Hartos.Org",
+     "agrupacio": "HARTOS.ORG",
+     "vots": 147,
+     "escons": null
+    },
+    {
+     "sigles": "ANTICAPITALIST",
+     "nom": "Anticapitalistes",
+     "agrupacio": "ANTICAPITALIST",
+     "vots": 131,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "PCPC",
+     "vots": 94,
+     "escons": null
+    },
+    {
+     "sigles": "PRE-R",
+     "nom": "Partit Republicà d'Esquerra-Republicans",
+     "agrupacio": "PRE-R",
+     "vots": 48,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "U.C.E.",
+     "vots": 36,
+     "escons": null
+    }
+   ],
+   "cens": 70216,
+   "votants": 45627,
+   "nuls": 799,
+   "blancs": 906,
+   "valids": 44828,
+   "escons_total": null,
+   "seccions": 65
+  },
+  {
+   "id": "M20111",
+   "nom": "Eleccions municipals 2011",
+   "tipus": "Municipals",
+   "any": 2011,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 10489,
+     "escons": 10
+    },
+    {
+     "sigles": "PSC-PM",
+     "nom": "PSC-Progrés Municipal",
+     "agrupacio": "PSC-PM",
+     "vots": 8059,
+     "escons": 8
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 6186,
+     "escons": 6
+    },
+    {
+     "sigles": "AReus",
+     "nom": "Ara Reus",
+     "agrupacio": "ALTRES",
+     "vots": 1980,
+     "escons": 2
+    },
+    {
+     "sigles": "CUP-PA",
+     "nom": "Candidatura d'Unitat Popular-Poble Actiu",
+     "agrupacio": "CUP",
+     "vots": 1931,
+     "escons": 1
+    },
+    {
+     "sigles": "CORI",
+     "nom": "Coordinadora Reusenca Independent",
+     "agrupacio": "ALTRES",
+     "vots": 1885,
+     "escons": 0
+    },
+    {
+     "sigles": "PxC",
+     "nom": "Plataforma per Catalunya",
+     "agrupacio": "PxC",
+     "vots": 1830,
+     "escons": 0
+    },
+    {
+     "sigles": "ERC-AM",
+     "nom": "Esquerra Republicana de Catalunya-Acord Municipal",
+     "agrupacio": "ERC-AM",
+     "vots": 1571,
+     "escons": 0
+    },
+    {
+     "sigles": "ICV-EUiA-E",
+     "nom": "Iniciativa per Catalunya Verds-EUiA-Entesa",
+     "agrupacio": "ICV-EUiA-E",
+     "vots": 1536,
+     "escons": 0
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 577,
+     "escons": 0
+    },
+    {
+     "sigles": "SI",
+     "nom": "Solidaritat Catalana per la Independència",
+     "agrupacio": "SI",
+     "vots": 543,
+     "escons": 0
+    }
+   ],
+   "cens": 70818,
+   "votants": 38174,
+   "nuls": 425,
+   "blancs": 1162,
+   "valids": 37749,
+   "escons_total": 27,
+   "escons_assignats": 27,
+   "seccions": 65
+  },
+  {
+   "id": "A20121",
+   "nom": "Eleccions al Parlament de Catalunya 2012",
+   "tipus": "Parlament de Catalunya",
+   "any": 2012,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 14224,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 7959,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 6360,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-Cat Sí",
+     "nom": "Esquerra Republicana de Catalunya-Catalunya Sí",
+     "agrupacio": "ERC-Cat Sí",
+     "vots": 5253,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 3921,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA",
+     "nom": "Iniciativa per Catalunya Verds - EUIA",
+     "agrupacio": "ICV-EUiA",
+     "vots": 2750,
+     "escons": null
+    },
+    {
+     "sigles": "CUP-Alt.Esq.",
+     "nom": "Candidatura d'Unitat Popular-Alternativa d'Esquerres",
+     "agrupacio": "CUP-Alt.Esq.",
+     "vots": 2448,
+     "escons": null
+    },
+    {
+     "sigles": "SI",
+     "nom": "Solidaritat Catalana per la Independència",
+     "agrupacio": "SI",
+     "vots": 594,
+     "escons": null
+    },
+    {
+     "sigles": "PxC",
+     "nom": "Plataforma per Catalunya",
+     "agrupacio": "PxC",
+     "vots": 584,
+     "escons": null
+    },
+    {
+     "sigles": "EB",
+     "nom": "Escons en Blanc",
+     "agrupacio": "EB",
+     "vots": 292,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 280,
+     "escons": null
+    },
+    {
+     "sigles": "UPyD",
+     "nom": "Unión, Progreso y Democracia",
+     "agrupacio": "UPyD",
+     "vots": 197,
+     "escons": null
+    },
+    {
+     "sigles": "FARTS.cat",
+     "nom": "Hartos.org Ciutadans en Blanc",
+     "agrupacio": "FARTS.cat",
+     "vots": 165,
+     "escons": null
+    },
+    {
+     "sigles": "PIRATA.CAT",
+     "nom": "Pirates de Catalunya",
+     "agrupacio": "PIRATA.CAT",
+     "vots": 123,
+     "escons": null
+    },
+    {
+     "sigles": "U.C.E.",
+     "nom": "Unificació Comunista d'Espanya",
+     "agrupacio": "U.C.E.",
+     "vots": 45,
+     "escons": null
+    },
+    {
+     "sigles": "SiR",
+     "nom": "Socialistes i Republicans (Pel Dret a Decidir)",
+     "agrupacio": "SiR",
+     "vots": 25,
+     "escons": null
+    }
+   ],
+   "cens": 70301,
+   "votants": 46396,
+   "nuls": 395,
+   "blancs": 781,
+   "valids": 46001,
+   "escons_total": null,
+   "seccions": 65
+  },
+  {
+   "id": "E20141",
+   "nom": "Eleccions al Parlament Europeu 2014",
+   "tipus": "Parlament Europeu",
+   "any": 2014,
+   "candidatures": [
+    {
+     "sigles": "EPDD",
+     "nom": "Esquerra Republicana - L'Esquerra Pel Dret A Decidir",
+     "agrupacio": "EPDD",
+     "vots": 6855,
+     "escons": null
+    },
+    {
+     "sigles": "CIU",
+     "nom": "Convergència i Unió - Coalició per Europa",
+     "agrupacio": "CIU",
+     "vots": 6827,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 4316,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 3592,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 2374,
+     "escons": null
+    },
+    {
+     "sigles": "ICV-EUiA",
+     "nom": "Iniciativa per Catalunya Verds - Esquerra Unida i Alternativa: L'Esquerra Plural",
+     "agrupacio": "ICV-EUiA",
+     "vots": 2215,
+     "escons": null
+    },
+    {
+     "sigles": "PODEMOS",
+     "nom": "Podemos-Podem",
+     "agrupacio": "PODEMOS",
+     "vots": 1226,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista Contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 471,
+     "escons": null
+    },
+    {
+     "sigles": "UPyD",
+     "nom": "Unión Progreso y Democracia",
+     "agrupacio": "UPyD",
+     "vots": 446,
+     "escons": null
+    },
+    {
+     "sigles": "Eb",
+     "nom": "Escons en Blanc",
+     "agrupacio": "Eb",
+     "vots": 262,
+     "escons": null
+    },
+    {
+     "sigles": "MOVIMIENTO RED",
+     "nom": "Movimiento de Renovación Democrática Ciudadana, Movimiento Red",
+     "agrupacio": "MOVIMIENTO RED",
+     "vots": 188,
+     "escons": null
+    },
+    {
+     "sigles": "PARTIDO X",
+     "nom": "Partido X, Partido del Futuro",
+     "agrupacio": "PARTIDO X",
+     "vots": 161,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "Vox",
+     "agrupacio": "VOX",
+     "vots": 134,
+     "escons": null
+    },
+    {
+     "sigles": "EH BILDU-BNG",
+     "nom": "Els Pobles Decideixen",
+     "agrupacio": "EH BILDU-BNG",
+     "vots": 100,
+     "escons": null
+    },
+    {
+     "sigles": "PRIMAVERA EUROPEA",
+     "nom": "Primavera Europea",
+     "agrupacio": "PRIMAVERA EUROPEA",
+     "vots": 97,
+     "escons": null
+    },
+    {
+     "sigles": "PIRATA.CAT",
+     "nom": "Pirates de Catalunya",
+     "agrupacio": "PIRATA.CAT",
+     "vots": 92,
+     "escons": null
+    },
+    {
+     "sigles": "P.C.P.E.",
+     "nom": "Partido Comunista de los Pueblos de España",
+     "agrupacio": "P.C.P.E.",
+     "vots": 63,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO",
+     "nom": "Recortes Cero",
+     "agrupacio": "RECORTES CERO",
+     "vots": 50,
+     "escons": null
+    },
+    {
+     "sigles": "DISCAPACITADOS Y ENFERMEDADES RARAS",
+     "nom": "Agrupación de Electores D.E.R.",
+     "agrupacio": "DISCAPACITADOS Y ENFERMEDADES RARAS",
+     "vots": 47,
+     "escons": null
+    },
+    {
+     "sigles": "IF",
+     "nom": "Iniciativa Feminista",
+     "agrupacio": "IF",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "R.R.U.E.",
+     "nom": "Per la República, per la Ruptura amb la Unió Europea",
+     "agrupacio": "R.R.U.E.",
+     "vots": 35,
+     "escons": null
+    },
+    {
+     "sigles": "ImpulsoSocial",
+     "nom": "Impulso Social",
+     "agrupacio": "ImpulsoSocial",
+     "vots": 33,
+     "escons": null
+    },
+    {
+     "sigles": "P-LIB",
+     "nom": "Partido de la Libertad Individual",
+     "agrupacio": "P-LIB",
+     "vots": 29,
+     "escons": null
+    },
+    {
+     "sigles": "CILUS",
+     "nom": "Ciudadanos Libres Unidos",
+     "agrupacio": "CILUS",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "PH",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "FE-JONS",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "MSR",
+     "nom": "Movimiento Social Republicano",
+     "agrupacio": "MSR",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "F.A.C.",
+     "nom": "Foro de Ciudadanos",
+     "agrupacio": "F.A.C.",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "DN",
+     "nom": "Democracia Nacional",
+     "agrupacio": "DN",
+     "vots": 20,
+     "escons": null
+    },
+    {
+     "sigles": "EXTREMADURA UNIDA",
+     "nom": "Extremadura Unida",
+     "agrupacio": "EXTREMADURA UNIDA",
+     "vots": 20,
+     "escons": null
+    },
+    {
+     "sigles": "LEM",
+     "nom": "La España en Marcha",
+     "agrupacio": "LEM",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "ALTER",
+     "nom": "Alternativa Republicana",
+     "agrupacio": "ALTER",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "PT",
+     "nom": "Partido da Terra",
+     "agrupacio": "PT",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "PA",
+     "nom": "Partido Andalucista",
+     "agrupacio": "PA",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "ACNV-BAR-PRAO-R.E.P.O-UNIO",
+     "nom": "Proyecto Europa",
+     "agrupacio": "ACNV-BAR-PRAO-R.E.P.O-UNIO",
+     "vots": 10,
+     "escons": null
+    },
+    {
+     "sigles": "IPEX-PREX-CREX",
+     "nom": "Extremeños por Europa Coalición Electoral Ipex Prex Crex",
+     "agrupacio": "IPEX-PREX-CREX",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "M.C.R.",
+     "nom": "Movimiento Corriente Roja",
+     "agrupacio": "M.C.R.",
+     "vots": 7,
+     "escons": null
+    },
+    {
+     "sigles": "PREPAL",
+     "nom": "Salamanca-Zamora-León",
+     "agrupacio": "PREPAL",
+     "vots": 5,
+     "escons": null
+    },
+    {
+     "sigles": "SAIn",
+     "nom": "Solidaridad y Autogestión Internacionalista",
+     "agrupacio": "SAIn",
+     "vots": 4,
+     "escons": null
+    }
+   ],
+   "cens": 70399,
+   "votants": 30877,
+   "nuls": 301,
+   "blancs": 680,
+   "valids": 30576,
+   "escons_total": 0,
+   "seccions": 66
+  },
+  {
+   "id": "A20151",
+   "nom": "Eleccions al Parlament de Catalunya 2015",
+   "tipus": "Parlament de Catalunya",
+   "any": 2015,
+   "candidatures": [
+    {
+     "sigles": "JxSí",
+     "nom": "Junts pel Sí",
+     "agrupacio": "JxSí",
+     "vots": 19557,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 12622,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 6145,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 5249,
+     "escons": null
+    },
+    {
+     "sigles": "CUP",
+     "nom": "Candidatura d'Unitat Popular",
+     "agrupacio": "CUP",
+     "vots": 4271,
+     "escons": null
+    },
+    {
+     "sigles": "CatSíqueesPot",
+     "nom": "Catalunya Sí que es Pot",
+     "agrupacio": "CatSíqueesPot",
+     "vots": 3059,
+     "escons": null
+    },
+    {
+     "sigles": "unio.cat",
+     "nom": "Unió Democràtica de Catalunya",
+     "agrupacio": "unio.cat",
+     "vots": 1353,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 438,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES 0-EV",
+     "nom": "Recortes Cero - Els Verds",
+     "agrupacio": "RECORTES 0-EV",
+     "vots": 144,
+     "escons": null
+    },
+    {
+     "sigles": "GANEMOS",
+     "nom": "Guanyem Catalunya",
+     "agrupacio": "GANEMOS",
+     "vots": 65,
+     "escons": null
+    }
+   ],
+   "cens": 70160,
+   "votants": 53413,
+   "nuls": 233,
+   "blancs": 277,
+   "valids": 53180,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "G20151",
+   "nom": "Eleccions al Congrés 2015",
+   "tipus": "Congrés",
+   "any": 2015,
+   "candidatures": [
+    {
+     "sigles": "EN COMÚ",
+     "nom": "En Comú Podem",
+     "agrupacio": "EN COMÚ",
+     "vots": 8729,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 8071,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 7712,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-Cat Sí",
+     "nom": "Esquerra Republicana de Catalunya-Catalunya Sí",
+     "agrupacio": "ERC-Cat Sí",
+     "vots": 7396,
+     "escons": null
+    },
+    {
+     "sigles": "DL",
+     "nom": "Democràcia i Llibertat. Convergència.Demòcrates.Reagrupament",
+     "agrupacio": "DL",
+     "vots": 7222,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 6241,
+     "escons": null
+    },
+    {
+     "sigles": "unio.cat",
+     "nom": "Unió Democràtica de Catalunya",
+     "agrupacio": "unio.cat",
+     "vots": 806,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 642,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO",
+     "nom": "Recortes Cero",
+     "agrupacio": "RECORTES CERO",
+     "vots": 121,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "PCPC",
+     "vots": 113,
+     "escons": null
+    },
+    {
+     "sigles": "UPyD",
+     "nom": "Unión Progreso y Democracia",
+     "agrupacio": "UPyD",
+     "vots": 99,
+     "escons": null
+    },
+    {
+     "sigles": "Eb",
+     "nom": "Escons en Blanc",
+     "agrupacio": "Eb",
+     "vots": 93,
+     "escons": null
+    }
+   ],
+   "cens": 70276,
+   "votants": 47897,
+   "nuls": 350,
+   "blancs": 302,
+   "valids": 47547,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "M20151",
+   "nom": "Eleccions municipals 2015",
+   "tipus": "Municipals",
+   "any": 2015,
+   "candidatures": [
+    {
+     "sigles": "CiU",
+     "nom": "Convergència i Unió",
+     "agrupacio": "CiU",
+     "vots": 8307,
+     "escons": 7
+    },
+    {
+     "sigles": "CUP-PA",
+     "nom": "Candidatura d'Unitat Popular-Poble Actiu",
+     "agrupacio": "CUP-PA",
+     "vots": 6884,
+     "escons": 6
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 5573,
+     "escons": 4
+    },
+    {
+     "sigles": "PSC-CP",
+     "nom": "Partit dels Socialistes de Catalunya- Candidatura de Progrés",
+     "agrupacio": "CP",
+     "vots": 5334,
+     "escons": 4
+    },
+    {
+     "sigles": "ERC-MES-MDC",
+     "nom": "Reus Esquerra Nacional-Acord Municipal",
+     "agrupacio": "ERC-AM",
+     "vots": 3367,
+     "escons": 2
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 3151,
+     "escons": 2
+    },
+    {
+     "sigles": "A",
+     "nom": "Ara",
+     "agrupacio": "A",
+     "vots": 2443,
+     "escons": 2
+    },
+    {
+     "sigles": "DNR",
+     "nom": "Denoureus",
+     "agrupacio": "IND.",
+     "vots": 987,
+     "escons": 0
+    },
+    {
+     "sigles": "MR-AO-E",
+     "nom": "Movem Reus - Assemblea Oberta - Entesa",
+     "agrupacio": "ENTESA",
+     "vots": 960,
+     "escons": 0
+    },
+    {
+     "sigles": "Llista Unit",
+     "nom": "Llista Unitària",
+     "agrupacio": "Bloc Municipal",
+     "vots": 647,
+     "escons": 0
+    },
+    {
+     "sigles": "PxC",
+     "nom": "Plataforma per Catalunya",
+     "agrupacio": "PxC",
+     "vots": 524,
+     "escons": 0
+    }
+   ],
+   "cens": 70767,
+   "votants": 39157,
+   "nuls": 371,
+   "blancs": 609,
+   "valids": 38786,
+   "escons_total": 27,
+   "escons_assignats": 27,
+   "seccions": 66
+  },
+  {
+   "id": "G20161",
+   "nom": "Eleccions al Congrés 2016",
+   "tipus": "Congrés",
+   "any": 2016,
+   "candidatures": [
+    {
+     "sigles": "ECP",
+     "nom": "En Comú Podem-Guanyem el Canvi",
+     "agrupacio": "ECP",
+     "vots": 8402,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-Cat Sí",
+     "nom": "Esquerra Republicana de Catalunya-Catalunya Sí",
+     "agrupacio": "ERC-Cat Sí",
+     "vots": 7911,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 7284,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 6982,
+     "escons": null
+    },
+    {
+     "sigles": "CDC",
+     "nom": "Convergència Democràtica de Catalunya",
+     "agrupacio": "CDC",
+     "vots": 5959,
+     "escons": null
+    },
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 5716,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 895,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES 0-GV",
+     "nom": "Recortes Cero - Grupo Verde",
+     "agrupacio": "RECORTES 0-GV",
+     "vots": 128,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "PCPC",
+     "vots": 53,
+     "escons": null
+    }
+   ],
+   "cens": 70482,
+   "votants": 44051,
+   "nuls": 376,
+   "blancs": 345,
+   "valids": 43675,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "A20171",
+   "nom": "Eleccions al Parlament de Catalunya 2017",
+   "tipus": "Parlament de Catalunya",
+   "any": 2017,
+   "candidatures": [
+    {
+     "sigles": "C's",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "C's",
+     "vots": 18405,
+     "escons": null
+    },
+    {
+     "sigles": "JUNTSxCAT",
+     "nom": "Junts per Catalunya",
+     "agrupacio": "JUNTSxCAT",
+     "vots": 11410,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-Cat Sí",
+     "nom": "Esquerra Republicana de Catalunya-Catalunya Sí",
+     "agrupacio": "ERC-Cat Sí",
+     "vots": 11202,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "PSC",
+     "vots": 6700,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "PP",
+     "vots": 2836,
+     "escons": null
+    },
+    {
+     "sigles": "CatComú-Podem",
+     "nom": "Catalunya en Comú-Podem",
+     "agrupacio": "CatComú-Podem",
+     "vots": 2736,
+     "escons": null
+    },
+    {
+     "sigles": "CUP",
+     "nom": "Candidatura d'Unitat Popular",
+     "agrupacio": "CUP",
+     "vots": 2418,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "PACMA",
+     "vots": 559,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES 0-EV",
+     "nom": "Recortes Cero - Els Verds",
+     "agrupacio": "RECORTES 0-EV",
+     "vots": 120,
+     "escons": null
+    },
+    {
+     "sigles": "DIÀLEG",
+     "nom": "Diàleg Republicà",
+     "agrupacio": "DIÀLEG",
+     "vots": 0,
+     "escons": null
+    }
+   ],
+   "cens": 70473,
+   "votants": 56896,
+   "nuls": 255,
+   "blancs": 255,
+   "valids": 56641,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "E20191",
+   "nom": "Eleccions al Parlament Europeu 2019",
+   "tipus": "Parlament Europeu",
+   "any": 2019,
+   "candidatures": [
+    {
+     "sigles": "JxCAT-JUNTS",
+     "nom": "JUNTS PER CATALUNYA-LLIURES PER EUROPA",
+     "agrupacio": "",
+     "vots": 11827,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 9243,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-ARA REPÚBLIQUES",
+     "nom": "ESQUERRA REPUBLICANA DE CATALUNYA -ARA REPÚBLIQUES",
+     "agrupacio": "",
+     "vots": 8731,
+     "escons": null
+    },
+    {
+     "sigles": "CS",
+     "nom": "CIUTADANS-PARTIDO DE LA CIUDADANIA",
+     "agrupacio": "",
+     "vots": 4835,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "PARTIT POPULAR /PARTIDO POPULAR",
+     "agrupacio": "",
+     "vots": 2519,
+     "escons": null
+    },
+    {
+     "sigles": "CeC-PODEMOS",
+     "nom": "UNIDES PODEM CANVIAR EUROPA",
+     "agrupacio": "",
+     "vots": 2371,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "VOX",
+     "agrupacio": "",
+     "vots": 1354,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "",
+     "vots": 687,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO-LV-GVE",
+     "nom": "RECORTES CERO-LOS VERDES-GRUPO VERDE EUROPEO",
+     "agrupacio": "",
+     "vots": 140,
+     "escons": null
+    },
+    {
+     "sigles": "CV-EC",
+     "nom": "COALICIÓN VERDE-EUROPA CIUDADANA",
+     "agrupacio": "",
+     "vots": 109,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Por un Mundo Más Justo",
+     "agrupacio": "",
+     "vots": 92,
+     "escons": null
+    },
+    {
+     "sigles": "I.Fem",
+     "nom": "Iniciativa Feminista",
+     "agrupacio": "",
+     "vots": 69,
+     "escons": null
+    },
+    {
+     "sigles": "pirates.cat/ep",
+     "nom": "PIRATES DE CATALUNYA - EUROPEAN PIRATES",
+     "agrupacio": "",
+     "vots": 60,
+     "escons": null
+    },
+    {
+     "sigles": "CPE",
+     "nom": "COMPROMÍS: COMPROMÍS PER EUROPA",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "MCR",
+     "nom": "Movimiento Corriente Roja",
+     "agrupacio": "",
+     "vots": 50,
+     "escons": null
+    },
+    {
+     "sigles": "CEUS",
+     "nom": "COALICIÓ PER UNA EUROPA SOLIDÀRIA-COALICIÓN POR UNA EUROPA SOLIDARIA",
+     "agrupacio": "",
+     "vots": 44,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "Partit Comunista del Poble de Catalunya",
+     "agrupacio": "",
+     "vots": 39,
+     "escons": null
+    },
+    {
+     "sigles": "VOLT",
+     "nom": "VOLT EUROPA",
+     "agrupacio": "",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "PCT",
+     "nom": "Partido Comunista de los Trabajadores",
+     "agrupacio": "",
+     "vots": 33,
+     "escons": null
+    },
+    {
+     "sigles": "IZQP",
+     "nom": "IZQUIERDA EN POSITIVO",
+     "agrupacio": "",
+     "vots": 27,
+     "escons": null
+    },
+    {
+     "sigles": "AxSÍ",
+     "nom": "ANDALUCÍA POR SÍ",
+     "agrupacio": "",
+     "vots": 25,
+     "escons": null
+    },
+    {
+     "sigles": "IPEX-PREX-CREX",
+     "nom": "Extremeños por Europa Coalición Electoral Ipex Prex Crex",
+     "agrupacio": "",
+     "vots": 23,
+     "escons": null
+    },
+    {
+     "sigles": "FE de las JONS",
+     "nom": "FALANGE ESPAÑOLA DE LAS J.O.N.S.",
+     "agrupacio": "",
+     "vots": 19,
+     "escons": null
+    },
+    {
+     "sigles": "SAIn",
+     "nom": "Solidaridad y Autogestión Internacionalista",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "PACT",
+     "nom": "ACTÚA",
+     "agrupacio": "",
+     "vots": 16,
+     "escons": null
+    },
+    {
+     "sigles": "ALTER",
+     "nom": "Alternativa Republicana",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "CONTIGO",
+     "nom": "CONTIGO SOMOS DEMOCRACIA",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 13,
+     "escons": null
+    },
+    {
+     "sigles": "CXE",
+     "nom": "CENTRISTAS POR EUROPA",
+     "agrupacio": "",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "FAC",
+     "nom": "Foro de Ciudadanos",
+     "agrupacio": "",
+     "vots": 11,
+     "escons": null
+    },
+    {
+     "sigles": "IGRE",
+     "nom": "IGUALDAD REAL",
+     "agrupacio": "",
+     "vots": 10,
+     "escons": null
+    },
+    {
+     "sigles": "MIEL",
+     "nom": "MOVIMIENTO INDEPENDIENTE EURO LATINO",
+     "agrupacio": "",
+     "vots": 10,
+     "escons": null
+    }
+   ],
+   "cens": 71492,
+   "votants": 43038,
+   "nuls": 219,
+   "blancs": 309,
+   "valids": 42819,
+   "escons_total": 0,
+   "seccions": 66
+  },
+  {
+   "id": "G20191",
+   "nom": "Eleccions al Congrés Abril 2019",
+   "tipus": "Congrés",
+   "any": 2019,
+   "candidatures": [
+    {
+     "sigles": "ERC-SOBIRAN",
+     "nom": "ESQUERRA REPUBLICANA DE CATALUNYA-SOBIRANISTES",
+     "agrupacio": "",
+     "vots": 12847,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 12057,
+     "escons": null
+    },
+    {
+     "sigles": "Cs",
+     "nom": "CIUTADANS-PARTIDO DE LA CIUDADANÍA",
+     "agrupacio": "",
+     "vots": 7657,
+     "escons": null
+    },
+    {
+     "sigles": "ECP-GUANYEM",
+     "nom": "EN COMÚ PODEM - GUANYEM EL CANVI",
+     "agrupacio": "",
+     "vots": 6191,
+     "escons": null
+    },
+    {
+     "sigles": "JxCAT-JUNTS",
+     "nom": "JUNTS PER CATALUNYA-JUNTS",
+     "agrupacio": "",
+     "vots": 6034,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "VOX",
+     "agrupacio": "",
+     "vots": 3000,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "PARTIDO POPULAR/PARTIT POPULAR",
+     "agrupacio": "",
+     "vots": 2972,
+     "escons": null
+    },
+    {
+     "sigles": "FRONT REPUB",
+     "nom": "POBLE LLIURE - SOM ALTERNATIVA - PIRATES DE CATALU",
+     "agrupacio": "",
+     "vots": 1105,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "PARTIT ANIMALISTA CONTRA EL MALTRACTAMENT ANIMAL",
+     "agrupacio": "",
+     "vots": 979,
+     "escons": null
+    },
+    {
+     "sigles": "PCTC",
+     "nom": "PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA",
+     "agrupacio": "",
+     "vots": 76,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CE",
+     "nom": "RECORTES CERO-GRUPO VERDE",
+     "agrupacio": "",
+     "vots": 71,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "PER UN MÓN MÉS JUST",
+     "agrupacio": "",
+     "vots": 57,
+     "escons": null
+    },
+    {
+     "sigles": "CNV",
+     "nom": "CONVERGENTS",
+     "agrupacio": "",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "PARTIT COMUNISTA DEL POBLE DE CATALUNYA",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "IZQP",
+     "nom": "IZQUIERDA EN POSITIVO",
+     "agrupacio": "",
+     "vots": 20,
+     "escons": null
+    }
+   ],
+   "cens": 71092,
+   "votants": 53689,
+   "nuls": 320,
+   "blancs": 241,
+   "valids": 53369,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "G20192",
+   "nom": "Eleccions al Congrés Novembre 2019",
+   "tipus": "Congrés",
+   "any": 2019,
+   "candidatures": [
+    {
+     "sigles": "ERC-SOBIRANISTES",
+     "nom": "ESQUERRA REPUBLICANA DE CATALUNYA-SOBIRANISTES",
+     "agrupacio": "",
+     "vots": 10844,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 10111,
+     "escons": null
+    },
+    {
+     "sigles": "JxCAT-JUNTS",
+     "nom": "JUNTS PER CATALUNYA",
+     "agrupacio": "",
+     "vots": 6237,
+     "escons": null
+    },
+    {
+     "sigles": "ECP-GUANYEM",
+     "nom": "En Comú Podem-Guanyem el Canvi",
+     "agrupacio": "",
+     "vots": 5561,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "VOX",
+     "agrupacio": "",
+     "vots": 4563,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "PARTIT POPULAR /PARTIDO POPULAR",
+     "agrupacio": "",
+     "vots": 4146,
+     "escons": null
+    },
+    {
+     "sigles": "CS",
+     "nom": "CIUTADANS-PARTIDO DE LA CIUDADANIA",
+     "agrupacio": "",
+     "vots": 3223,
+     "escons": null
+    },
+    {
+     "sigles": "CUP-PR",
+     "nom": "CANDIDATURA D'UNITAT POPULAR-PER LA RUPTURA",
+     "agrupacio": "",
+     "vots": 2903,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "",
+     "vots": 741,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO-GV",
+     "nom": "RECORTES CERO-GRUPO VERDE",
+     "agrupacio": "",
+     "vots": 78,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "PER UN MÓN MÉS JUST",
+     "agrupacio": "",
+     "vots": 72,
+     "escons": null
+    },
+    {
+     "sigles": "IZQP",
+     "nom": "IZQUIERDA EN POSITIVO",
+     "agrupacio": "",
+     "vots": 28,
+     "escons": null
+    },
+    {
+     "sigles": "PCPC",
+     "nom": "PARTIT COMUNISTA DEL POBLE DE CATALUNYA",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    },
+    {
+     "sigles": "PCTC",
+     "nom": "PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA",
+     "agrupacio": "",
+     "vots": 24,
+     "escons": null
+    }
+   ],
+   "cens": 71437,
+   "votants": 49166,
+   "nuls": 293,
+   "blancs": 318,
+   "valids": 48873,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "M20191",
+   "nom": "Eleccions municipals 2019",
+   "tipus": "Municipals",
+   "any": 2019,
+   "candidatures": [
+    {
+     "sigles": "JxCat-JUNTS",
+     "nom": "JUNTS PER REUS",
+     "agrupacio": "JxCAT-JUNTS",
+     "vots": 9643,
+     "escons": 7
+    },
+    {
+     "sigles": "ERC-AM",
+     "nom": "ESQUERRA REPUBLICANA DE CATALUNYA-ACORD MUNICIPAL",
+     "agrupacio": "ERC-AM",
+     "vots": 7434,
+     "escons": 6
+    },
+    {
+     "sigles": "PSC-CP",
+     "nom": "PARTIT DELS SOCIALISTES DE CATALUNYA - CANDIDATURA DE PROGRÉS",
+     "agrupacio": "CP",
+     "vots": 7329,
+     "escons": 6
+    },
+    {
+     "sigles": "Cs",
+     "nom": "CIUTADANS-PARTIDO DE LA CIUDADANÍA",
+     "agrupacio": "Cs",
+     "vots": 4624,
+     "escons": 3
+    },
+    {
+     "sigles": "CUP-AMUNT",
+     "nom": "CANDIDATURA D'UNITAT POPULAR-ALTERNATIVA MUNICIPALISTA",
+     "agrupacio": "CUP-AMUNT",
+     "vots": 3760,
+     "escons": 3
+    },
+    {
+     "sigles": "A",
+     "nom": "ARA REUS",
+     "agrupacio": "A",
+     "vots": 2793,
+     "escons": 2
+    },
+    {
+     "sigles": "PP",
+     "nom": "PARTIDO POPULAR",
+     "agrupacio": "PP",
+     "vots": 2046,
+     "escons": 0
+    },
+    {
+     "sigles": "ECP -ECG",
+     "nom": "EN COMÚ PODEM REUS- EN COMÚ GUANYEM",
+     "agrupacio": "ECG",
+     "vots": 2012,
+     "escons": 0
+    },
+    {
+     "sigles": "VOX",
+     "nom": "VOX",
+     "agrupacio": "VOX",
+     "vots": 1180,
+     "escons": 0
+    },
+    {
+     "sigles": "EVR",
+     "nom": "Entre Veïns Reus",
+     "agrupacio": "EVR",
+     "vots": 794,
+     "escons": 0
+    },
+    {
+     "sigles": "PRIMÀRIES",
+     "nom": "REUS PER LA REPÚBLICA-PRIMÀRIES",
+     "agrupacio": "PRIMÀRIES-REUS",
+     "vots": 791,
+     "escons": 0
+    },
+    {
+     "sigles": "dCIDE",
+     "nom": "CENTRO IZQUIERDA DE ESPAÑA",
+     "agrupacio": "dCIDE",
+     "vots": 650,
+     "escons": 0
+    }
+   ],
+   "cens": 71714,
+   "votants": 43530,
+   "nuls": 174,
+   "blancs": 300,
+   "valids": 43356,
+   "escons_total": 27,
+   "escons_assignats": 27,
+   "seccions": 66
+  },
+  {
+   "id": "A20211",
+   "nom": "Eleccions al Parlament de Catalunya 2021",
+   "tipus": "Parlament de Catalunya",
+   "any": 2021,
+   "candidatures": [
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 6946,
+     "escons": null
+    },
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 6854,
+     "escons": null
+    },
+    {
+     "sigles": "JxCat",
+     "nom": "Junts per Catalunya",
+     "agrupacio": "",
+     "vots": 6584,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "Vox",
+     "agrupacio": "",
+     "vots": 3346,
+     "escons": null
+    },
+    {
+     "sigles": "CUP-G",
+     "nom": "Canditatura d'Unitat Popular-Un Nou Cicle per Guanyar",
+     "agrupacio": "",
+     "vots": 2451,
+     "escons": null
+    },
+    {
+     "sigles": "Cs",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "",
+     "vots": 1906,
+     "escons": null
+    },
+    {
+     "sigles": "ECP-PEC",
+     "nom": "En Comú Podem-Podem en Comú",
+     "agrupacio": "",
+     "vots": 1482,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 1476,
+     "escons": null
+    },
+    {
+     "sigles": "PDeCAT",
+     "nom": "Partit Demòcrata Europeu Català",
+     "agrupacio": "",
+     "vots": 1000,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO-GV-M",
+     "nom": "Recortes Cero-Grup Verd-Municipalistes",
+     "agrupacio": "",
+     "vots": 119,
+     "escons": null
+    },
+    {
+     "sigles": "MPIC",
+     "nom": "Moviment Primàries per la Independència de Catalunya",
+     "agrupacio": "",
+     "vots": 108,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Per Un Món Més Just",
+     "agrupacio": "",
+     "vots": 95,
+     "escons": null
+    },
+    {
+     "sigles": "FNC",
+     "nom": "Front Nacional de Catalunya",
+     "agrupacio": "",
+     "vots": 76,
+     "escons": null
+    },
+    {
+     "sigles": "UNIDOS SI-DEf-PDSJE-SOMOS ESPAÑA",
+     "nom": "Unidos por la Democracia + Jubilados",
+     "agrupacio": "",
+     "vots": 55,
+     "escons": null
+    },
+    {
+     "sigles": "PNC",
+     "nom": "Partit Nacionalista de Catalunya",
+     "agrupacio": "",
+     "vots": 54,
+     "escons": null
+    },
+    {
+     "sigles": "SOM TERRES EBR",
+     "nom": "Som Terres de l'Ebre",
+     "agrupacio": "",
+     "vots": 50,
+     "escons": null
+    },
+    {
+     "sigles": "PCTC",
+     "nom": "Partit Comunista dels Treballadors de Catalunya",
+     "agrupacio": "",
+     "vots": 49,
+     "escons": null
+    },
+    {
+     "sigles": "M.C.R.",
+     "nom": "Moviment Corrent Roig",
+     "agrupacio": "",
+     "vots": 7,
+     "escons": null
+    }
+   ],
+   "cens": 71730,
+   "votants": 33499,
+   "nuls": 581,
+   "blancs": 260,
+   "valids": 32918,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "G20231",
+   "nom": "Eleccions al Congrés 2023",
+   "tipus": "Congrés",
+   "any": 2023,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 15826,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular / Partido Popular",
+     "agrupacio": "",
+     "vots": 6719,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 5845,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "Vox",
+     "agrupacio": "",
+     "vots": 5318,
+     "escons": null
+    },
+    {
+     "sigles": "SUMAR - ECP",
+     "nom": "Sumar - En Comú Podem",
+     "agrupacio": "",
+     "vots": 5064,
+     "escons": null
+    },
+    {
+     "sigles": "JxCAT - JUNTS",
+     "nom": "Junts per Catalunya - Junts",
+     "agrupacio": "",
+     "vots": 4866,
+     "escons": null
+    },
+    {
+     "sigles": "CUP-PR",
+     "nom": "Candidatura d'Unitat Popular-Per la Ruptura",
+     "agrupacio": "",
+     "vots": 1227,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista amb el Medi Ambient",
+     "agrupacio": "",
+     "vots": 502,
+     "escons": null
+    },
+    {
+     "sigles": "PDeCAT-E-CiU",
+     "nom": "Partit Demòcrata Europeu Català-Espai CiU",
+     "agrupacio": "",
+     "vots": 306,
+     "escons": null
+    },
+    {
+     "sigles": "EVC",
+     "nom": "Entre Veïns Catalunya",
+     "agrupacio": "",
+     "vots": 139,
+     "escons": null
+    },
+    {
+     "sigles": "FO",
+     "nom": "Frente Obrero",
+     "agrupacio": "",
+     "vots": 79,
+     "escons": null
+    },
+    {
+     "sigles": "PCTC",
+     "nom": "Partit Comunista dels Treballadors de Catalunya",
+     "agrupacio": "",
+     "vots": 48,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO",
+     "nom": "Recortes Cero",
+     "agrupacio": "",
+     "vots": 39,
+     "escons": null
+    },
+    {
+     "sigles": "UNIDOS SI",
+     "nom": "Unidos por la Solidaridad Internacional",
+     "agrupacio": "",
+     "vots": 37,
+     "escons": null
+    }
+   ],
+   "cens": 72576,
+   "votants": 46910,
+   "nuls": 525,
+   "blancs": 370,
+   "valids": 46385,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "M20231",
+   "nom": "Eleccions municipals 2023",
+   "tipus": "Municipals",
+   "any": 2023,
+   "candidatures": [
+    {
+     "sigles": "PSC-CP",
+     "nom": "Partit dels Socialistes de Catalunya - Candidatura de Progrés",
+     "agrupacio": "PSC-CP",
+     "vots": 8648,
+     "escons": 8
+    },
+    {
+     "sigles": "ERC-AM",
+     "nom": "Esquerra Republicana de Catalunya - Acord Municipal",
+     "agrupacio": "AM",
+     "vots": 5637,
+     "escons": 5
+    },
+    {
+     "sigles": "CM",
+     "nom": "Junts per Reus - Compromís Municipal",
+     "agrupacio": "CM",
+     "vots": 5320,
+     "escons": 5
+    },
+    {
+     "sigles": "VOX",
+     "nom": "VOX",
+     "agrupacio": "VOX",
+     "vots": 3778,
+     "escons": 3
+    },
+    {
+     "sigles": "ARA PL",
+     "nom": "Ara Reus - Ara Pacte Local",
+     "agrupacio": "ARA PL",
+     "vots": 2986,
+     "escons": 2
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partido Popular",
+     "agrupacio": "PP",
+     "vots": 2712,
+     "escons": 2
+    },
+    {
+     "sigles": "CUP-AMUNT",
+     "nom": "Candidatura d'Unitat Popular - Alternativa Municipalista",
+     "agrupacio": "AMUNT",
+     "vots": 2136,
+     "escons": 2
+    },
+    {
+     "sigles": "ReM-somMEScat",
+     "nom": "Reus en Moviment - Som Moviment d'Esquerres de Catalunya",
+     "agrupacio": "somMEScat",
+     "vots": 1427,
+     "escons": 0
+    },
+    {
+     "sigles": "RECP-C",
+     "nom": "Reus En Comú Podem - Confluència",
+     "agrupacio": "C",
+     "vots": 1089,
+     "escons": 0
+    },
+    {
+     "sigles": "EVR",
+     "nom": "Entre Veïns Reus",
+     "agrupacio": "ALTRES",
+     "vots": 713,
+     "escons": 0
+    },
+    {
+     "sigles": "VALENTS",
+     "nom": "Valents",
+     "agrupacio": "ALTRES",
+     "vots": 612,
+     "escons": 0
+    },
+    {
+     "sigles": "Cs",
+     "nom": "Ciutadans - Partido de la Ciudadanía",
+     "agrupacio": "Cs",
+     "vots": 406,
+     "escons": 0
+    }
+   ],
+   "cens": 73091,
+   "votants": 36598,
+   "nuls": 542,
+   "blancs": 592,
+   "valids": 36056,
+   "escons_total": 27,
+   "escons_assignats": 27,
+   "seccions": 66
+  },
+  {
+   "id": "A20241",
+   "nom": "Eleccions al Parlament de Catalunya 2024",
+   "tipus": "Parlament de Catalunya",
+   "any": 2024,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 10609,
+     "escons": null
+    },
+    {
+     "sigles": "CAT-JUNTS+",
+     "nom": "Junts + Carles Puigdemont per Catalunya-Junts+",
+     "agrupacio": "",
+     "vots": 8239,
+     "escons": null
+    },
+    {
+     "sigles": "ERC",
+     "nom": "Esquerra Republicana de Catalunya",
+     "agrupacio": "",
+     "vots": 5218,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "Vox",
+     "agrupacio": "",
+     "vots": 5049,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular / Partido Popular",
+     "agrupacio": "",
+     "vots": 4944,
+     "escons": null
+    },
+    {
+     "sigles": "CUP - DT",
+     "nom": "Candidatura d'Unitat Popular - Defensem la Terra",
+     "agrupacio": "",
+     "vots": 1783,
+     "escons": null
+    },
+    {
+     "sigles": "ALIANÇA.CAT",
+     "nom": "Aliança Catalana",
+     "agrupacio": "",
+     "vots": 1625,
+     "escons": null
+    },
+    {
+     "sigles": "COMUNS SUMAR",
+     "nom": "Comuns Sumar",
+     "agrupacio": "",
+     "vots": 1562,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista amb el Medi Ambient",
+     "agrupacio": "",
+     "vots": 486,
+     "escons": null
+    },
+    {
+     "sigles": "Cs",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "",
+     "vots": 268,
+     "escons": null
+    },
+    {
+     "sigles": "ALHORA",
+     "nom": "Alhora",
+     "agrupacio": "",
+     "vots": 143,
+     "escons": null
+    },
+    {
+     "sigles": "FO",
+     "nom": "Frente Obrero",
+     "agrupacio": "",
+     "vots": 122,
+     "escons": null
+    },
+    {
+     "sigles": "PCTC",
+     "nom": "Partit Comunista dels Treballadors de Catalunya",
+     "agrupacio": "",
+     "vots": 72,
+     "escons": null
+    },
+    {
+     "sigles": "IZQP - UNIDOS - DEf",
+     "nom": "Izquierda por España",
+     "agrupacio": "",
+     "vots": 29,
+     "escons": null
+    },
+    {
+     "sigles": "PUM+J",
+     "nom": "Per un Món Mes Just",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "F.N.C.",
+     "nom": "Front Nacional de Catalunya",
+     "agrupacio": "",
+     "vots": 26,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO",
+     "nom": "Recortes Cero",
+     "agrupacio": "",
+     "vots": 22,
+     "escons": null
+    },
+    {
+     "sigles": "CNV",
+     "nom": "Convergents",
+     "agrupacio": "",
+     "vots": 19,
+     "escons": null
+    }
+   ],
+   "cens": 73355,
+   "votants": 41033,
+   "nuls": 331,
+   "blancs": 460,
+   "valids": 40702,
+   "escons_total": null,
+   "seccions": 66
+  },
+  {
+   "id": "E20241",
+   "nom": "Eleccions al Parlament Europeu 2024",
+   "tipus": "Parlament Europeu",
+   "any": 2024,
+   "candidatures": [
+    {
+     "sigles": "PSC",
+     "nom": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+     "agrupacio": "",
+     "vots": 8651,
+     "escons": null
+    },
+    {
+     "sigles": "JxCAT-JUNTS",
+     "nom": "Junts per Catalunya-Lliures per Europa",
+     "agrupacio": "",
+     "vots": 5558,
+     "escons": null
+    },
+    {
+     "sigles": "PP",
+     "nom": "Partit Popular",
+     "agrupacio": "",
+     "vots": 4669,
+     "escons": null
+    },
+    {
+     "sigles": "ERC-ARA REPÚBL",
+     "nom": "Esquerra Republicana de Catalunya-Ara Repúbliques",
+     "agrupacio": "",
+     "vots": 4223,
+     "escons": null
+    },
+    {
+     "sigles": "VOX",
+     "nom": "Vox",
+     "agrupacio": "",
+     "vots": 2747,
+     "escons": null
+    },
+    {
+     "sigles": "AE Se acabó Fiesta",
+     "nom": "Agrupación de Electores \"Se acabó la fiesta\"",
+     "agrupacio": "",
+     "vots": 1031,
+     "escons": null
+    },
+    {
+     "sigles": "COMUNS SUMAR",
+     "nom": "Comuns Sumar",
+     "agrupacio": "",
+     "vots": 922,
+     "escons": null
+    },
+    {
+     "sigles": "PODEMOS",
+     "nom": "Podemos-Podem",
+     "agrupacio": "",
+     "vots": 810,
+     "escons": null
+    },
+    {
+     "sigles": "PACMA",
+     "nom": "Partit Animalista contra el Maltractament Animal",
+     "agrupacio": "",
+     "vots": 382,
+     "escons": null
+    },
+    {
+     "sigles": "Cs",
+     "nom": "Ciutadans-Partido de la Ciudadanía",
+     "agrupacio": "",
+     "vots": 180,
+     "escons": null
+    },
+    {
+     "sigles": "FO",
+     "nom": "Frente Obrero",
+     "agrupacio": "",
+     "vots": 116,
+     "escons": null
+    },
+    {
+     "sigles": "PIRATES.CAT / REBELS",
+     "nom": "Pirates de Catalunya - European Pirates - Aliança Rebel",
+     "agrupacio": "",
+     "vots": 70,
+     "escons": null
+    },
+    {
+     "sigles": "PCTC",
+     "nom": "Partit Comunista dels Treballadors de Catalunya",
+     "agrupacio": "",
+     "vots": 56,
+     "escons": null
+    },
+    {
+     "sigles": "IE",
+     "nom": "Iustitia Europa",
+     "agrupacio": "",
+     "vots": 54,
+     "escons": null
+    },
+    {
+     "sigles": "VOLT",
+     "nom": "Volt Europa",
+     "agrupacio": "",
+     "vots": 49,
+     "escons": null
+    },
+    {
+     "sigles": "PFAC",
+     "nom": "Feministas al Congreso",
+     "agrupacio": "",
+     "vots": 45,
+     "escons": null
+    },
+    {
+     "sigles": "ESCAÑOS BLANCO",
+     "nom": "Escaños en Blanco para dejar escaños vacíos",
+     "agrupacio": "",
+     "vots": 38,
+     "escons": null
+    },
+    {
+     "sigles": "CEUS",
+     "nom": "Coalició per una Europa Solidària",
+     "agrupacio": "",
+     "vots": 30,
+     "escons": null
+    },
+    {
+     "sigles": "EXISTE",
+     "nom": "La España olvidada Existe - Municipalistas - Mundo Justo",
+     "agrupacio": "",
+     "vots": 29,
+     "escons": null
+    },
+    {
+     "sigles": "IZQESP",
+     "nom": "Izquierda Española",
+     "agrupacio": "",
+     "vots": 21,
+     "escons": null
+    },
+    {
+     "sigles": "PCPE/PCPC",
+     "nom": "Coalición Partido Comunista de los Pueblos de España / Partit Comunista del Poble de Catalunya",
+     "agrupacio": "",
+     "vots": 18,
+     "escons": null
+    },
+    {
+     "sigles": "PMR",
+     "nom": "País i Moviment Rural",
+     "agrupacio": "",
+     "vots": 17,
+     "escons": null
+    },
+    {
+     "sigles": "RECORTES CERO",
+     "nom": "Recortes Cero",
+     "agrupacio": "",
+     "vots": 15,
+     "escons": null
+    },
+    {
+     "sigles": "FE-JONS",
+     "nom": "Falange Española de las J.O.N.S.",
+     "agrupacio": "",
+     "vots": 12,
+     "escons": null
+    },
+    {
+     "sigles": "CRT",
+     "nom": "Corriente Revolucionaria de los Trabajadores",
+     "agrupacio": "",
+     "vots": 10,
+     "escons": null
+    },
+    {
+     "sigles": "GLG",
+     "nom": "Partido Galego",
+     "agrupacio": "",
+     "vots": 10,
+     "escons": null
+    },
+    {
+     "sigles": "ANDALUCISTAS",
+     "nom": "Ahora Andalucía",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "PH",
+     "nom": "Partit Humanista",
+     "agrupacio": "",
+     "vots": 9,
+     "escons": null
+    },
+    {
+     "sigles": "CREE EN EUROPA",
+     "nom": "Cree en Europa",
+     "agrupacio": "",
+     "vots": 6,
+     "escons": null
+    },
+    {
+     "sigles": "SAE",
+     "nom": "Soberanía Alimentaria Española",
+     "agrupacio": "",
+     "vots": 6,
+     "escons": null
+    },
+    {
+     "sigles": "J.U.E.X.",
+     "nom": "Juntos por Extremadura",
+     "agrupacio": "",
+     "vots": 6,
+     "escons": null
+    },
+    {
+     "sigles": "F",
+     "nom": "Futuro",
+     "agrupacio": "",
+     "vots": 5,
+     "escons": null
+    },
+    {
+     "sigles": "PREPAL",
+     "nom": "Salamanca-Zamora-León PREPAL",
+     "agrupacio": "",
+     "vots": 5,
+     "escons": null
+    },
+    {
+     "sigles": "EXTREMEÑOS",
+     "nom": "Extremeños PREX CREX",
+     "agrupacio": "",
+     "vots": 4,
+     "escons": null
+    }
+   ],
+   "cens": 73823,
+   "votants": 30186,
+   "nuls": 175,
+   "blancs": 198,
+   "valids": 30011,
+   "escons_total": null,
+   "seccions": 68
+  }
+ ]
+}
