@@ -12,6 +12,7 @@ Rèplica de VILADECANS 2027 (mateix motor, interfície i sistema de publicació;
 | Efecte Montornès | **0 punts.** Montornès ja era el cap de llista el 2023: el seu efecte és a la base. |
 | Efecte Albiol | **Igual que el 2023** (0 punts addicionals). El 55,7% del PP ja és a la base. |
 | Relleu de Dolors Sabater (29/11/2026, 17:49) | Marcel Vivet substitueix Dolors Sabater a Guanyem: **uns 2.500 vots de Guanyem passen a ERC.** Model v1.1. |
+| Revisió amb els resultats del 29N (30/11/2026) | L'impacte del PP de les generals a les municipals estava sobredimensionat: **β PP 0**. **Aliança Catalana absorbeix vot sense entrar al ple: 4%**, amb més pes del PP. **Una part del vot torna al PSC: 3,5 punts del PP.** Objectiu de l'equip: PSC al voltant de 5 regidors i Albiol a 17–18. Model v1.2. |
 
 Recomanació, com als altres productes: Cloudflare Pages + Access i un repositori privat abans d'ampliar el nombre d'usuaris.
 
@@ -64,9 +65,22 @@ Badalona supera els 100.000 habitants: LOREG art. 179, 25 regidors + 1 per cada 
 - Sensibilitat: amb 1.000 vots, ERC 8,4% (2 regidors) i Guanyem 4,9%, ja sota el 5%; amb 1.500, ERC 9,0% i 3 regidors. **El 2023 Guanyem va superar la barrera per només uns 1.000 vots.**
 - L'escenari v1.0 (sense efecte Sabater) es manté com a escenari guardat al Scenario Lab.
 
+## Model v1.2 · revisió amb els resultats del 29N (30/11/2026)
+
+- Resultats del 29N a Badalona (Ministeri, 100% escrutat): PSC 32,4%, PP 22,9% (Albiol cap de llista per Barcelona), ERC + Podem 17,3%, Vox 10,2%, Comuns - Front Ampli 8,1%, Junts 4,5%; participació 77,3%.
+- **Amb la v1.1**, aquests resultats donaven PP 57,4% i **19 regidors (18–20)**, i PSC 12,3% i 4 (3–5). La pujada del PP a les generals (+6,3 punts, amb β 0,3 → +1,9) se sumava a una base municipal que ja contenia el vot personal d'Albiol.
+- Canvis (decisió de l'equip):
+  1. **β PP 0,3 → 0.** El vot municipal del PP ja no es mou amb les generals.
+  2. **Aliança Catalana 2% → 4%**, per sota de la barrera (absorbeix vot sense entrar al ple), i **pes del PP 0,1 → 0,25**.
+  3. **Nou paràmetre `pscReturn` = 3,5 punts**: vot que passa del PP al PSC (votants socialistes que el 2023 van votar Albiol). Amb el 29N, uns 3.800 vots.
+- **Resultat amb el 29N (v1.2):** PP 51,2%, **18 regidors (16–19)**, majoria absoluta en el 100% dels escenaris; PSC 16,0%, **5 (4–6)**; ERC 11,0%, **3 (2–4)**, per sota del 5% en el 0,1%; Comuns 5,3%, 1 (0–2); Guanyem 3,9%, Junts 4,1%, AC 4,0% (0–2) i Vox 1,8%, sense regidors. PSC + ERC + Comuns + Guanyem: 9 (8–11). **ERC és a només 0,3 punts del quart regidor** i a 5,0 punts del PSC.
+- El retorn al PSC s'ha fixat perquè el resultat s'acosti al criteri de l'equip (PSC 5, Albiol 17–18): és una hipòtesi política, no una estimació a partir de dades. Amb 3 punts el PP queda a 18 (16–19) i el PSC a 5 (4–6); amb 4, el PP al 50,7%.
+- La σ del PP (4 punts) afecta poc la forquilla del PP: com que té més de la meitat del vot, la renormalització en dilueix l'efecte (una pertorbació de 4 punts en queda en uns 1,7). La forquilla depèn sobretot del vot que es perd en llistes sota el 5% (Junts, Guanyem, AC, Vox i locals: un 15%). No s'ha canviat.
+- Els escenaris v1.1 i v1.0 es mantenen com a escenaris guardats al Scenario Lab.
+
 ## Validació feta (29/11/2026)
 
-- 27 tests del motor (v1.1): plens de 2015, 2019 i 2023 llista per llista i per espai; Junts 2023 sota la barrera; vàlids quadrats a totes les eleccions (excepte l'avís de G2015); model neutre = municipals 2023 exactes; β; Aliança, efecte Montornès, efecte Albiol i relleu de Sabater conserven el total i surten d'on diuen; ajustos del 29N només a dades introduïdes; posició d'ERC i distància al regidor següent; simulació reproduïble i indicadors coherents; validació de CSV i JSON.
+- 28 tests del motor (v1.2): plens de 2015, 2019 i 2023 llista per llista i per espai; Junts 2023 sota la barrera; vàlids quadrats a totes les eleccions (excepte l'avís de G2015); model neutre = municipals 2023 exactes; β; Aliança, efecte Montornès, efecte Albiol, retorn al PSC i relleu de Sabater conserven el total i surten d'on diuen; ajustos del 29N només a dades introduïdes; posició d'ERC i distància al regidor següent; simulació reproduïble i indicadors coherents; validació de CSV i JSON.
 - Revisió visual de les sis pàgines a 1440 px (clar) i 390 px (fosc), sense errors de JavaScript.
 
 ## Pendent

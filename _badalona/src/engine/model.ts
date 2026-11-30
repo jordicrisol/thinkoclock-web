@@ -3,7 +3,7 @@ import { byId, familyShares, validVotes } from '../data/elections';
 import { dhondt, type DhondtResult } from './dhondt';
 
 /**
- * MODEL EXPLORATORI v1.1 · BADALONA (29/11/2026)
+ * MODEL EXPLORATORI v1.2 · BADALONA (30/11/2026)
  *   Municipal(p) = Municipal2023(p) + β(p) · [General29N(p) − General23J(p)]
  * β calibrats amb l'històric de Badalona (parells 2015, 2019 i 2023). No és una predicció estadística validada: n = 3,
  * i el 2019 ERC i Guanyem van anar en coalició (no es pot calibrar ERC amb aquell parell).
@@ -13,13 +13,15 @@ import { dhondt, type DhondtResult } from './dhondt';
  * L'efecte Albiol de 2023 (PP 55,7% a les municipals i 16,6% a les generals) ja és dins la base.
  * Ple de 27 regidors, majoria 14. Qualsevol canvi s'ha de registrar a docs/DECISIONS.md.
  */
-export const MODEL_VERSION = '1.1';
+export const MODEL_VERSION = '1.2';
 
 export interface Hypotheses {
   /** Efecte Montornès: punts que guanya (o perd) ERC, presos primer de PSC, Comuns i Guanyem (màx. el 50% del seu vot). */
   candidateEffect: number;
   /** Efecte Albiol addicional: punts que guanya (o perd) el PP respecte de la base de 2023, repartits en proporció al vot de la resta. */
   ppEffect: number;
+  /** Retorn al PSC: punts de vot municipal que passen del PP al PSC (votants socialistes que el 2023 van votar Albiol). */
+  pscReturn: number;
   /** Punts del vot general d'ERC atribuïts a Podemos (llista conjunta al 29N), que es traslladen a l'espai Comuns. */
   podemInErc: number;
   /** Vots d'exvotants de la CUP que van a ERC al 29N i que no es compten com a creixement d'ERC. */
@@ -45,7 +47,7 @@ export const DEFAULT_PARAMS: ModelParams = {
   families: {
     ERC: { beta: 0.3, ratio: 0.8, runs: true },
     PSC: { beta: 0.3, ratio: 0.36, runs: true },
-    PP: { beta: 0.3, ratio: 3.35, runs: true },
+    PP: { beta: 0, ratio: 3.35, runs: true }, // v1.2: la pujada del PP al 29N (Albiol cap de llista) ja és dins la base municipal
     COM: { beta: 0.4, ratio: 0.45, runs: true },
     GBE: { beta: 0, ratio: 0, runs: true },
     JUN: { beta: 0.7, ratio: 0.92, runs: true },
@@ -56,8 +58,8 @@ export const DEFAULT_PARAMS: ModelParams = {
     GER: { beta: 0, ratio: 0, runs: false },
   },
   hypotheses: {
-    candidateEffect: 0, ppEffect: 0, podemInErc: 2.8, cupVotesInErc: 836, gbeShare: 6.11, sabaterVotes: 2500, acShare: 2,
-    acWJUN: 0.35, acWERC: 0.2, acWGBE: 0.15, acWPP: 0.1, acWVOX: 0.1, acWPSC: 0.03, acWCOM: 0.03,
+    candidateEffect: 0, ppEffect: 0, pscReturn: 3.5, podemInErc: 2.8, cupVotesInErc: 836, gbeShare: 6.11, sabaterVotes: 2500, acShare: 4,
+    acWJUN: 0.35, acWERC: 0.2, acWGBE: 0.15, acWPP: 0.25, acWVOX: 0.1, acWPSC: 0.03, acWCOM: 0.03,
     localLists: 1.32, turnoutRatio: 0.9,
   },
 };
@@ -67,8 +69,9 @@ const withH = (h: Partial<Hypotheses>): ModelParams => ({ ...DEFAULT_PARAMS, hyp
 
 /** Escenaris de referència guardats (Scenario Lab). */
 export const PRESETS: { id: string; label: string; note: string; params: ModelParams }[] = [
-  { id: 'v1.1', label: 'Hipòtesis de l\'equip (v1.1, per defecte)', note: "Decisions de l'equip del 29/11/2026: tothom es presenta per separat, ERC sola, sense efecte Montornès addicional, Albiol igual que el 2023 i 2.500 vots de Guanyem a ERC pel relleu de Dolors Sabater.", params: DEFAULT_PARAMS },
-  { id: 'v1.0', label: 'Sense efecte Sabater (v1.0)', note: 'Les hipòtesis inicials: Guanyem conserva el vot de 2023.', params: withH({ sabaterVotes: 0 }) },
+  { id: 'v1.2', label: 'Hipòtesis de l\'equip (v1.2, per defecte)', note: "Decisions de l'equip del 29-30/11/2026: tothom per separat, ERC sola, sense efecte Montornès addicional, 2.500 vots de Guanyem a ERC (relleu de Sabater), la pujada del PP a les generals no es trasllada a les municipals (β 0), Aliança al 4% sense entrar al ple i 3,5 punts del PP que tornen al PSC.", params: DEFAULT_PARAMS },
+  { id: 'v1.1', label: 'Abans de la revisió del 30/11 (v1.1)', note: 'β PP 0,3, Aliança al 2% i sense retorn al PSC.', params: { ...DEFAULT_PARAMS, families: { ...DEFAULT_PARAMS.families, PP: { ...DEFAULT_PARAMS.families.PP, beta: 0.3 } }, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 2, acWPP: 0.1, pscReturn: 0 } } },
+  { id: 'v1.0', label: 'Sense efecte Sabater (v1.0)', note: 'Hipòtesis inicials del 29/11: Guanyem conserva el vot de 2023, β PP 0,3, Aliança al 2% i sense retorn al PSC.', params: { ...DEFAULT_PARAMS, families: { ...DEFAULT_PARAMS.families, PP: { ...DEFAULT_PARAMS.families.PP, beta: 0.3 } }, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 2, acWPP: 0.1, pscReturn: 0, sabaterVotes: 0 } } },
   { id: 'erc2', label: 'Efecte Montornès +2', note: 'ERC guanya 2 punts, presos primer de PSC, Comuns i Guanyem.', params: withH({ candidateEffect: 2 }) },
   { id: 'albiol-5', label: 'Desgast d\'Albiol (−5)', note: 'El PP perd 5 punts respecte de la base de 2023 (p. ex. per compatibilitzar l\'alcaldia amb el Congrés).', params: withH({ ppEffect: -5 }) },
   { id: 'albiol-10', label: 'Desgast d\'Albiol fort (−10)', note: 'El PP perd 10 punts: per sota del 2019 en proporció al vot general.', params: withH({ ppEffect: -10 }) },
@@ -187,6 +190,8 @@ export function project(input: GeneralInput, params: ModelParams = DEFAULT_PARAM
   steps.push({ label: 'Aliança', v: m[FOCUS] ?? 0 });
   // 6. Efecte Albiol addicional (PP): proporcional a la resta
   if (H.ppEffect && P[GOV as ParamFamily].runs) shiftProportional(m, GOV, H.ppEffect);
+  // 6b. Retorn al PSC: punts del PP al PSC (sense afectar la resta)
+  if (H.pscReturn > 0 && m.PP && m.PSC) { const x = Math.min(H.pscReturn, m.PP); m.PP -= x; m.PSC += x; }
   steps.push({ label: 'Efecte Albiol', v: m[FOCUS] ?? 0 });
   // 7. Efecte Montornès: primer de PSC, Comuns i Guanyem (fins al 50% del seu vot); la resta, proporcional de tothom
   const c = H.candidateEffect;
