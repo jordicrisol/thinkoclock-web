@@ -1,0 +1,152 @@
+{
+ "municipi": "Reus",
+ "slug": "reus",
+ "codiINE": "43123",
+ "eleccio": "G2026-29N",
+ "mode": "auto",
+ "origen": "automatic",
+ "actualitzat": "2026-11-30T08:36:44.951Z",
+ "versio": 1,
+ "escrutat": 100,
+ "cens": 75085,
+ "censEscrutat": 75085,
+ "participacio": 75.98,
+ "votants": 57051,
+ "nuls": 577,
+ "blancs": 591,
+ "candidatures": [
+  {
+   "nom": "PSC",
+   "familia": "PSC",
+   "vots": 16462
+  },
+  {
+   "nom": "PP",
+   "familia": "PP",
+   "vots": 9553
+  },
+  {
+   "nom": "Vox",
+   "familia": "VOX",
+   "vots": 8851
+  },
+  {
+   "nom": "ERC + Podem",
+   "familia": "ERC",
+   "vots": 11167
+  },
+  {
+   "nom": "Junts",
+   "familia": "JUN",
+   "vots": 5248
+  },
+  {
+   "nom": "Sumar / Frente Amplio",
+   "familia": "COM",
+   "vots": 2261
+  },
+  {
+   "nom": "Alhora",
+   "familia": "ALT",
+   "vots": 499
+  },
+  {
+   "nom": "PACMA",
+   "familia": "ALT",
+   "vots": 453
+  },
+  {
+   "nom": "Altres",
+   "familia": "ALT",
+   "vots": 1389
+  }
+ ],
+ "estat": "provisional",
+ "ministeri": {
+  "envio": 65,
+  "data": "2026-11-29T22:15:39.013+00:00",
+  "meses": 123,
+  "mesesEscrutades": 123,
+  "quadra": true,
+  "detall": [
+   {
+    "codi": "41",
+    "sigles": "PSC",
+    "vots": 16462,
+    "fila": "PSC"
+   },
+   {
+    "codi": "43",
+    "sigles": "ERC",
+    "vots": 11167,
+    "fila": "ERC + Podem"
+   },
+   {
+    "codi": "46",
+    "sigles": "PP",
+    "vots": 9553,
+    "fila": "PP"
+   },
+   {
+    "codi": "6",
+    "sigles": "VOX",
+    "vots": 8851,
+    "fila": "Vox"
+   },
+   {
+    "codi": "42",
+    "sigles": "JxCat",
+    "vots": 5248,
+    "fila": "Junts"
+   },
+   {
+    "codi": "45",
+    "sigles": "COMUNS-FRONT AMPLI",
+    "vots": 2261,
+    "fila": "Sumar / Frente Amplio"
+   },
+   {
+    "codi": "3",
+    "sigles": "SALF",
+    "vots": 1063,
+    "fila": "Altres"
+   },
+   {
+    "codi": "48",
+    "sigles": "ALHORA",
+    "vots": 499,
+    "fila": "Alhora"
+   },
+   {
+    "codi": "5",
+    "sigles": "PACMA",
+    "vots": 453,
+    "fila": "PACMA"
+   },
+   {
+    "codi": "2",
+    "sigles": "FO",
+    "vots": 150,
+    "fila": "Altres"
+   },
+   {
+    "codi": "44",
+    "sigles": "PCTC",
+    "vots": 75,
+    "fila": "Altres"
+   },
+   {
+    "codi": "9",
+    "sigles": "MUNDO+JUSTO",
+    "vots": 63,
+    "fila": "Altres"
+   },
+   {
+    "codi": "50",
+    "sigles": "CNV",
+    "vots": 38,
+    "fila": "Altres"
+   }
+  ]
+ }
+}
