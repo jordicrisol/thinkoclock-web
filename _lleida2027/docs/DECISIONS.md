@@ -23,7 +23,8 @@ Només fa servir dades electorals públiques. Cap dada interna del client entra 
 | Comuns | 0,42 · 2,71 (inestable) | 0,65 · 0,84 · 0,56 | **0,4** |
 
 - **Canvis del motor respecte de Mollet:** `FOCUS` = PSC i `RIVAL` = ERC; ple de 27 (majoria 14, hemicicle 6 + 9 + 12); l'efecte candidat (efecte Larrosa) pren vot d'ERC i Junts; coalicions de referència: PSC sol, PSC + ERC, PSC + Junts, PSC + ERC + Comuns, ERC + Junts + Comuns + CUP, Junts + PP + Vox + AC. El tercer indicador de la portada és el % d'escenaris amb el PSC a l'alcaldia i sense majoria alternativa. La geografia mostra el marge del PSC sobre la segona força de cada secció (PP, Junts o ERC segons el barri).
-- **Hipòtesis (provisionals, pendents de l'equip):** efecte Larrosa 0; Aliança 8% (Parlament 2024: 6,8%); pesos d'AC Junts 0,4 · ERC 0,2 · Vox 0,1 · PP 0,1 · CUP 0,1 · Comuns 0,05 · PSC 0,05 (correlacions per seccions, n = 81: Junts +0,40, CUP +0,30, Comuns +0,19, ERC +0,16, PP −0,19, PSC −0,33, Vox −0,42); llistes sense regidors 6,5% (Activem Lleida 4,8%, Valents 1,0%, Escons en Blanc 0,7%); Podemos dins ERC 1,5 punts (europees 2024: 2,5%); 571 exvotants de la CUP dins ERC (60% de 952); votants municipals = 85% dels de les generals (2023).
+- **Hipòtesis de l'equip (30/11/2026):** Aliança 14%, per davant del PP i de Junts, i el PP per davant de Junts; pesos d'AC Junts 0,8 · PP 0,6 · ERC 0,1 · Vox 0,1 · CUP 0,05 · Comuns 0,05 · PSC 0,05 (les correlacions per seccions, n = 81, són Junts +0,40, CUP +0,30, Comuns +0,19, ERC +0,16, PP −0,19, PSC −0,33, Vox −0,42: el pes del PP és criteri de l'equip, no surt de les dades); vot útil dels Comuns cap al PSC 1,5 punts (nou paràmetre `usefulVote`: els Comuns queden sota el 5%). Amb la referència del 23J el ple queda PSC 10 · ERC 5 · AC 5 · PP 3 · Junts 2 · Vox 2.
+- **Altres hipòtesis (provisionals):** efecte Larrosa 0; llistes sense regidors 6,5% (Activem Lleida 4,8%, Valents 1,0%, Escons en Blanc 0,7%); Podemos dins ERC 1,5 punts (europees 2024: 2,5%); 571 exvotants de la CUP dins ERC (60% de 952); votants municipals = 85% dels de les generals (2023).
 - **Simulació:** σ PSC 3,0; ERC = −0,5 × error PSC + N(0; 2,0); σ Aliança 3,0.
 - **Prova cap enrere:** error del PSC +2,1 (2019) i −0,6 (2023); ERC −4,4 i −2,8; Junts −2,2 i +3,0; PP −2,4 i −3,1. El model infravalora la llista municipal d'ERC.
 - **Limitació coneguda:** el model no assigna escons a les llistes locals. Activem Lleida va quedar a 0,2 punts del 5% el 2023; si torna a ser a prop de la barrera, cal revisar-ho a mà.
@@ -33,4 +34,5 @@ Només fa servir dades electorals públiques. Cap dada interna del client entra 
 | Element | Necessita |
 |---|---|
 | Resultat del 29N a Lleida | Runner encès una estona (lectura de l'Interior) o entrada manual al panell |
-| Efecte Larrosa, % d'Aliança i oferta local 2027 | Validació de l'equip del PSC de Lleida |
+| Efecte Larrosa i oferta local 2027 | Validació de l'equip del PSC de Lleida |
+| Aliança i vot útil amb el resultat del 29N | Revisar el calibratge quan es llegeixi el 29N de Lleida |

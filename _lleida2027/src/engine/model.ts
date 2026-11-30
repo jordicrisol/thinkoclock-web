@@ -15,6 +15,8 @@ export const MODEL_VERSION = '1.0';
 export interface Hypotheses {
   /** Efecte Larrosa (alcalde): punts que guanya el PSC, presos primer d'ERC i Junts (màx. el 50% del seu vot). Pendent de l'equip. */
   candidateEffect: number;
+  /** Vot útil cap al PSC: punts que el PSC pren dels Comuns (fins a tot el seu vot). Hipòtesi de l'equip. */
+  usefulVote: number;
   /** Punts del vot general d'ERC atribuïts a Podemos (llista conjunta al 29N), que no es compten com a creixement d'ERC. */
   podemInErc: number;
   /** Vots d'exvotants de la CUP que van a ERC al 29N i que no es compten com a creixement d'ERC. */
@@ -45,8 +47,8 @@ export const DEFAULT_PARAMS: ModelParams = {
     CS: { beta: 0.5, ratio: 0.8, runs: false },
   },
   hypotheses: {
-    candidateEffect: 0, podemInErc: 1.5, cupVotesInErc: 571, acShare: 8,
-    acWJUN: 0.4, acWERC: 0.2, acWVOX: 0.1, acWPSC: 0.05, acWPP: 0.1, acWCUP: 0.1, acWCOM: 0.05,
+    candidateEffect: 0, usefulVote: 1.5, podemInErc: 1.5, cupVotesInErc: 571, acShare: 14,
+    acWJUN: 0.8, acWERC: 0.1, acWVOX: 0.1, acWPSC: 0.05, acWPP: 0.6, acWCUP: 0.05, acWCOM: 0.05,
     localLists: 6.5, turnoutRatio: 0.85,
   },
 };
@@ -55,10 +57,11 @@ const AC_W: [FamilyId, keyof Hypotheses][] = [['JUN', 'acWJUN'], ['ERC', 'acWERC
 
 /** Escenaris de referència guardats (Scenario Lab). */
 export const PRESETS: { id: string; label: string; note: string; params: ModelParams }[] = [
-  { id: 'v1.0', label: 'Valors per defecte (v1.0)', note: "Calibratge amb l'històric de Lleida. Efecte Larrosa 0, Aliança al 8% (Parlament 2024: 6,8%), llistes sense regidors com el 2023 (6,5%). Pendent de validar per l'equip.", params: DEFAULT_PARAMS },
+  { id: 'v1.0', label: 'Valors per defecte (v1.0)', note: "Calibratge amb l'històric de Lleida i hipòtesis de l'equip (30/11/2026): Aliança al 14%, per davant del PP i de Junts, amb vot pres sobretot de Junts i del PP; vot útil dels Comuns al PSC 1,5 punts; efecte Larrosa 0; llistes sense regidors com el 2023 (6,5%).", params: DEFAULT_PARAMS },
   { id: 'larrosa2', label: 'Efecte Larrosa +2', note: "El PSC guanya 2 punts addicionals, presos primer d'ERC i Junts.", params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, candidateEffect: 2 } } },
-  { id: 'ac12', label: 'Aliança al 12%', note: 'Aliança Catalana creix per sobre del Parlament 2024 (6,8% a Lleida).', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 12 } } },
-  { id: 'ac5', label: 'Aliança al 5%', note: 'Aliança Catalana a la barrera: pot quedar fora del ple.', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 5 } } },
+  { id: 'ac8', label: 'Aliança al 8%', note: 'Aliança Catalana poc per sobre del Parlament 2024 (6,8% a Lleida).', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 8 } } },
+  { id: 'ac18', label: 'Aliança al 18%', note: 'Aliança Catalana encara més forta que la hipòtesi de l’equip.', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 18 } } },
+  { id: 'nouv', label: 'Sense vot útil', note: 'Els Comuns mantenen el seu vot: comparació amb la hipòtesi de l’equip.', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, usefulVote: 0 } } },
   { id: 'noac', label: 'Aliança no es presenta', note: 'Comparació: el ple sense Aliança Catalana.', params: { ...DEFAULT_PARAMS, families: { ...DEFAULT_PARAMS.families, AC: { ...DEFAULT_PARAMS.families.AC, runs: false } } } },
   { id: 'noloc', label: 'Sense llistes locals', note: "Activem Lleida, Valents i Escons en Blanc no es presenten: el seu 6,5% es reparteix en proporció al vot.", params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, localLists: 0 } } },
 ];
@@ -157,6 +160,9 @@ export function project(input: GeneralInput, params: ModelParams = DEFAULT_PARAM
   }
   if (!P.AC.runs) delete m.AC;
   steps.push({ label: 'Aliança', v: m[FOCUS] ?? 0 });
+  // 6b. Vot útil: el PSC pren punts dels Comuns
+  if (H.usefulVote > 0 && m.COM && m[FOCUS] != null) { const x = Math.min(H.usefulVote, m.COM); m.COM -= x; m[FOCUS]! += x; if (!(m.COM > 0.05)) delete m.COM; }
+  steps.push({ label: 'Vot útil', v: m[FOCUS] ?? 0 });
   // 7. Efecte Larrosa: primer d'ERC i Junts (fins al 50% del seu vot); la resta, proporcional de tothom
   const c = H.candidateEffect;
   if (c && m[FOCUS]) {

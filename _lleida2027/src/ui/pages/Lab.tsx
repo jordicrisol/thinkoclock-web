@@ -120,13 +120,14 @@ function Sensitivity() {
 
 const HYP: { k: keyof Hypotheses; label: string; origin: string; step: number; unit: string }[] = [
   { k: 'candidateEffect', label: 'Efecte Larrosa (punts al PSC, presos d’ERC i Junts)', origin: "Pendent de l'equip: alcalde que repeteix com a cap de llista", step: 0.5, unit: 'p.' },
-  { k: 'acShare', label: 'Aliança Catalana (% de vàlids)', origin: "Pendent de l'equip · Parlament 2024 a Lleida: 6,8%", step: 0.5, unit: '%' },
-  { k: 'acWJUN', label: 'Pes AC · Junts', origin: 'Correlació per seccions amb AC 2024: +0,40', step: 0.05, unit: '' },
+  { k: 'usefulVote', label: 'Vot útil cap al PSC (punts presos dels Comuns)', origin: "Hipòtesi de l'equip (30/11/2026): els Comuns queden fora del ple", step: 0.5, unit: 'p.' },
+  { k: 'acShare', label: 'Aliança Catalana (% de vàlids)', origin: "Hipòtesi de l'equip (30/11/2026): per davant del PP i Junts · Parlament 2024 a Lleida: 6,8%", step: 0.5, unit: '%' },
+  { k: 'acWJUN', label: 'Pes AC · Junts', origin: "Hipòtesi de l'equip: AC creix sobretot des de Junts · correlació per seccions +0,40", step: 0.05, unit: '' },
   { k: 'acWERC', label: 'Pes AC · ERC', origin: 'Correlació per seccions: +0,16', step: 0.05, unit: '' },
   { k: 'acWVOX', label: 'Pes AC · Vox', origin: 'Correlació per seccions: −0,42 (pes de criteri: AC i Vox comparteixen discurs)', step: 0.05, unit: '' },
   { k: 'acWCUP', label: 'Pes AC · CUP', origin: 'Correlació per seccions: +0,30', step: 0.05, unit: '' },
   { k: 'acWCOM', label: 'Pes AC · Comuns', origin: 'Correlació per seccions: +0,19', step: 0.05, unit: '' },
-  { k: 'acWPP', label: 'Pes AC · PP', origin: 'Correlació per seccions: −0,19', step: 0.05, unit: '' },
+  { k: 'acWPP', label: 'Pes AC · PP', origin: "Hipòtesi de l'equip: AC també pren vot del PP · correlació per seccions −0,19", step: 0.05, unit: '' },
   { k: 'acWPSC', label: 'Pes AC · PSC', origin: 'Correlació per seccions: −0,33', step: 0.05, unit: '' },
   { k: 'podemInErc', label: 'Podemos dins la llista d’ERC al 29N (no compta com a creixement d’ERC)', origin: 'Hipòtesi (Podemos 2,5% a Lleida a les europees 2024)', step: 0.5, unit: 'p.' },
   { k: 'cupVotesInErc', label: 'Exvotants CUP dins ERC al 29N (no compten com a creixement d’ERC)', origin: 'Hipòtesi (60% dels 952 vots del 23J)', step: 25, unit: 'vots' },

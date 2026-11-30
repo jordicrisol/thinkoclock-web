@@ -62,7 +62,7 @@ describe("D'Hondt amb casos coneguts", () => {
 
 describe('Model exploratori', () => {
   const neutral: ModelParams = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
-  Object.assign(neutral.hypotheses, { candidateEffect: 0, podemInErc: 0, cupVotesInErc: 0, localLists: (100 * LOC23) / V23 });
+  Object.assign(neutral.hypotheses, { candidateEffect: 0, usefulVote: 0, podemInErc: 0, cupVotesInErc: 0, localLists: (100 * LOC23) / V23 });
   neutral.families.CS.runs = true; neutral.families.AC.runs = false;
 
   it('amb el 23J i sense hipòtesis, torna exactament les municipals de 2023', () => {
@@ -92,7 +92,7 @@ describe('Model exploratori', () => {
     expect(r.shares.AC!).toBeCloseTo(8, 6);
     expect(Object.values(r.shares).reduce((a, b) => a + (b ?? 0), 0) + r.blank).toBeCloseTo(100, 6);
     const n = project(inputFromElection('G2023'), neutral);
-    expect((n.shares.JUN! - r.shares.JUN!) / n.shares.JUN!).toBeGreaterThan((n.shares.PSC! - r.shares.PSC!) / n.shares.PSC!); // en proporció: pes Junts 0,4 > PSC 0,05
+    expect((n.shares.JUN! - r.shares.JUN!) / n.shares.JUN!).toBeGreaterThan((n.shares.PSC! - r.shares.PSC!) / n.shares.PSC!); // en proporció: pes Junts 0,8 > PSC 0,05
   });
   it("l'efecte Larrosa suma al PSC el que treu d'ERC i Junts", () => {
     const a = project(inputFromElection('G2023'), neutral);
@@ -100,6 +100,20 @@ describe('Model exploratori', () => {
     const b = project(inputFromElection('G2023'), p);
     expect(b.shares.PSC! - a.shares.PSC!).toBeCloseTo(3, 6);
     expect(a.shares.ERC! + a.shares.JUN! - b.shares.ERC! - b.shares.JUN!).toBeCloseTo(3, 6);
+  });
+  it('el vot útil passa punts dels Comuns al PSC sense canviar la resta', () => {
+    const a = project(inputFromElection('G2023'), neutral);
+    const p = JSON.parse(JSON.stringify(neutral)); p.hypotheses.usefulVote = 1.5;
+    const b = project(inputFromElection('G2023'), p);
+    expect(b.shares.PSC! - a.shares.PSC!).toBeCloseTo(1.5, 6);
+    expect(a.shares.COM! - b.shares.COM!).toBeCloseTo(1.5, 6);
+    expect(b.shares.ERC!).toBeCloseTo(a.shares.ERC!, 6);
+  });
+  it('amb les hipòtesis de l\'equip: PSC 10, Comuns fora, Aliança per davant del PP i el PP per davant de Junts', () => {
+    const r = project(inputFromElection('G2023'));
+    expect(r.seats).toMatchObject({ PSC: 10, ERC: 5, AC: 5, PP: 3, JUN: 2, VOX: 2 });
+    expect(r.seats.COM ?? 0).toBe(0);
+    expect(r.shares.AC!).toBeGreaterThan(r.shares.PP!); expect(r.shares.PP!).toBeGreaterThan(r.shares.JUN!);
   });
   it('no aplica els ajustos del 29N a les eleccions històriques', () => {
     const a = project(inputFromElection('G2023'));
