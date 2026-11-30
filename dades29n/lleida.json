@@ -3,59 +3,132 @@
  "slug": "lleida",
  "codiINE": "25120",
  "eleccio": "G2026-29N",
- "origen": "cap",
- "actualitzat": null,
- "versio": 0,
- "escrutat": 0,
- "cens": null,
- "votants": 0,
- "nuls": 0,
- "blancs": 0,
+ "mode": "auto",
+ "origen": "automatic",
+ "actualitzat": "2026-11-30T13:36:24.071Z",
+ "versio": 1,
+ "escrutat": 100,
+ "cens": 95538,
+ "censEscrutat": 95538,
+ "participacio": 72.89,
+ "votants": 69644,
+ "nuls": 670,
+ "blancs": 880,
  "candidatures": [
   {
    "nom": "PSC",
    "familia": "PSC",
-   "vots": 0
+   "vots": 20117
   },
   {
    "nom": "PP",
    "familia": "PP",
-   "vots": 0
+   "vots": 15793
   },
   {
    "nom": "Vox",
    "familia": "VOX",
-   "vots": 0
+   "vots": 8126
   },
   {
    "nom": "ERC + Podem",
    "familia": "ERC",
-   "vots": 0
+   "vots": 13274
   },
   {
    "nom": "Junts",
    "familia": "JUN",
-   "vots": 0
+   "vots": 7663
   },
   {
    "nom": "Sumar / Frente Amplio",
    "familia": "COM",
-   "vots": 0
+   "vots": 1743
   },
   {
    "nom": "Alhora",
    "familia": "ALT",
-   "vots": 0
+   "vots": 591
   },
   {
    "nom": "PACMA",
    "familia": "ALT",
-   "vots": 0
+   "vots": 477
   },
   {
    "nom": "Altres",
    "familia": "ALT",
-   "vots": 0
+   "vots": 310
   }
- ]
+ ],
+ "estat": "provisional",
+ "ministeri": {
+  "envio": 83,
+  "data": "2026-11-29T23:09:39.010+00:00",
+  "meses": 144,
+  "mesesEscrutades": 144,
+  "quadra": true,
+  "detall": [
+   {
+    "codi": "41",
+    "sigles": "PSC",
+    "vots": 20117,
+    "fila": "PSC"
+   },
+   {
+    "codi": "7",
+    "sigles": "PP",
+    "vots": 15793,
+    "fila": "PP"
+   },
+   {
+    "codi": "43",
+    "sigles": "ERC",
+    "vots": 13274,
+    "fila": "ERC + Podem"
+   },
+   {
+    "codi": "6",
+    "sigles": "VOX",
+    "vots": 8126,
+    "fila": "Vox"
+   },
+   {
+    "codi": "42",
+    "sigles": "JxCat",
+    "vots": 7663,
+    "fila": "Junts"
+   },
+   {
+    "codi": "45",
+    "sigles": "COMUNS-FRONT AMPLI",
+    "vots": 1743,
+    "fila": "Sumar / Frente Amplio"
+   },
+   {
+    "codi": "48",
+    "sigles": "ALHORA",
+    "vots": 591,
+    "fila": "Alhora"
+   },
+   {
+    "codi": "49",
+    "sigles": "PACMA",
+    "vots": 477,
+    "fila": "PACMA"
+   },
+   {
+    "codi": "2",
+    "sigles": "FO",
+    "vots": 210,
+    "fila": "Altres"
+   },
+   {
+    "codi": "44",
+    "sigles": "PCTC",
+    "vots": 100,
+    "fila": "Altres"
+   }
+  ]
+ }
 }
