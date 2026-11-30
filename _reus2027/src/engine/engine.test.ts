@@ -149,12 +149,11 @@ describe('Validació de dades', () => {
 });
 
 describe('hipòtesi CUP (Reus)', () => {
-  it('amb el 29N, la CUP queda sense regidors i ERC i Aliança en guanyen un cadascun', () => {
+  it('amb el 29N i les hipòtesis de l\'equip: CUP sense regidors, ERC 6 i Aliança 5 (en perden Junts 2, Vox 1 i PP 1)', () => {
     const C: [string, FamilyId, number][] = [['PSC', 'PSC', 16462], ['PP', 'PP', 9553], ['Vox', 'VOX', 8851], ['ERC + Podem', 'ERC', 11167], ['Junts', 'JUN', 5248], ['Sumar', 'COM', 2261], ['Alhora', 'ALT', 499], ['PACMA', 'ALT', 453], ['Altres', 'ALT', 1389]];
     const input = { historical: false, census: 75085, blank: 591, null: 577, candidates: C.map(([n, f, v], i) => ({ id: String(i), name: n, family: f, votes: v })) };
-    const before = project(input, { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, cupKeep: 100 } });
     const after = project(input);
-    expect(before.seats).toMatchObject({ CUP: 2, ERC: 5 }); expect(before.seats.AC ?? 0).toBe(0);
-    expect(after.seats.CUP ?? 0).toBe(0); expect(after.seats).toMatchObject({ ERC: 6, AC: 1, PSC: before.seats.PSC, PP: before.seats.PP, VOX: before.seats.VOX, JUN: before.seats.JUN });
+    expect(after.seats.CUP ?? 0).toBe(0);
+    expect(after.seats).toMatchObject({ PSC: 7, ERC: 6, AC: 5, VOX: 3, JUN: 2, PP: 2, ARA: 2 });
   });
 });

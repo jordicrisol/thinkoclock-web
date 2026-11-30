@@ -53,9 +53,9 @@ export const DEFAULT_PARAMS: ModelParams = {
     CS: { beta: 0.5, ratio: 0.6, runs: false },
   },
   hypotheses: {
-    candidateEffect: 0, podemInErc: 1.5, cupVotesInErc: 736, araShare: 8.28, acShare: 4,
+    candidateEffect: 0, podemInErc: 1.5, cupVotesInErc: 736, araShare: 8.28, acShare: 14,
     cupKeep: 3, cupToErc: 0.5,
-    acWJUN: 0.35, acWARA: 0.1, acWERC: 0.2, acWVOX: 0.15, acWPSC: 0.05, acWPP: 0.1, acWCUP: 0.15,
+    acWJUN: 0.6, acWARA: 0.05, acWERC: 0.05, acWVOX: 0.3, acWPSC: 0.02, acWPP: 0.2, acWCUP: 0.05,
     localLists: 7.6, turnoutRatio: 0.8,
   },
 };
@@ -64,10 +64,10 @@ const AC_W: [FamilyId, keyof Hypotheses][] = [['JUN', 'acWJUN'], ['ARA', 'acWARA
 
 /** Escenaris de referència guardats (Scenario Lab). */
 export const PRESETS: { id: string; label: string; note: string; params: ModelParams }[] = [
-  { id: 'v1.0', label: 'Valors per defecte (v1.0)', note: "Calibratge amb l'històric de Reus. Hipòtesi de l'equip (30/11/2026): la CUP es queda al 3% i el vot que perd va a parts iguals a ERC i Aliança. Efecte Recasens 0, Aliança al 4% (Parlament 2024), Ara Reus i llistes locals com el 2023.", params: DEFAULT_PARAMS },
+  { id: 'v1.0', label: 'Valors per defecte (v1.0)', note: "Calibratge amb l'històric de Reus. Hipòtesis de l'equip (30/11/2026): Aliança al 14%, amb vot pres sobretot de Junts, Vox i el PP; la CUP es queda al 3% i el vot que perd va a parts iguals a ERC i Aliança. Efecte Recasens 0, Ara Reus i llistes locals com el 2023.", params: DEFAULT_PARAMS },
   { id: 'cup23', label: 'La CUP es manté', note: 'Comparació: la CUP conserva el vot municipal de 2023 (5,9%).', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, cupKeep: 100 } } },
   { id: 'recasens2', label: 'Efecte Recasens +2', note: 'ERC guanya 2 punts addicionals, presos primer de Junts i PSC.', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, candidateEffect: 2 } } },
-  { id: 'ac8', label: 'Aliança forta (8%)', note: 'AC al 8% (Parlament 2024 a Reus: 4,0%).', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 8 } } },
+  { id: 'ac4', label: 'Aliança al 4%', note: 'Aliança com al Parlament 2024 a Reus (4,0%): queda fora del ple.', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 4 } } },
   { id: 'noac', label: 'Aliança no es presenta', note: 'Comparació: el ple sense Aliança Catalana.', params: { ...DEFAULT_PARAMS, families: { ...DEFAULT_PARAMS.families, AC: { ...DEFAULT_PARAMS.families.AC, runs: false } } } },
   { id: 'noloc', label: 'Sense llistes locals petites', note: "Reus en Moviment, Entre Veïns i Valents no es presenten: el seu 7,6% es reparteix en proporció al vot.", params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, localLists: 0 } } },
 ];
