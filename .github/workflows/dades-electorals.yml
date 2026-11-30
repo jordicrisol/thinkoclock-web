@@ -24,10 +24,12 @@ jobs:
             for f in _dades-electorals/peticions/*.txt; do python _dades-electorals/scripts/collect.py "$(head -n1 "$f")" || echo "ERROR $f"; done
           fi
       - name: Geometries de les seccions censals
-        timeout-minutes: 15
+        timeout-minutes: 25
+        continue-on-error: true
         run: |
           pip install --quiet pyshp pyproj
-          for d in _dades-electorals/municipis/*/; do [ -f "$d/seccions.json" ] && (python -u _dades-electorals/scripts/geometries.py "$(basename "$d")" || echo "ERROR geometries $d"); done
+          # només els municipis que encara no tenen geometries (les existents no canvien)
+          for d in _dades-electorals/municipis/*/; do [ -f "$d/seccions.json" ] && [ ! -f "$d/geometries/INFORME.md" ] && (python -u _dades-electorals/scripts/geometries.py "$(basename "$d")" || echo "ERROR geometries $d"); done
       - name: Desar resultats
         run: |
           git config user.name "dades-electorals-bot"; git config user.email "actions@users.noreply.github.com"
