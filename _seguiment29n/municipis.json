@@ -284,6 +284,54 @@
      "familia": "ALT"
     }
    ]
+  },
+  {
+   "slug": "mollet",
+   "nom": "Mollet del Vallès",
+   "ine": "08124",
+   "font": "_mollet2027",
+   "publicat": "mollet2027",
+   "url": "https://thinkoclock.eu/mollet2027/",
+   "clauLocal": "mollet2027.v1",
+   "clauSessio": "mollet2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP",
+     "familia": "PP"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
+    },
+    {
+     "nom": "Alhora",
+     "familia": "ALT"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
   }
  ]
 }
