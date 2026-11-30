@@ -13,7 +13,7 @@ import fs from 'node:fs'; import { webcrypto as c } from 'node:crypto';
   const page=`<!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MOLLET 2027 · Accés</title>
+<title>LLEIDA 2027 · Accés</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111213;color:#f0eee9;font:17px/1.5 'Source Sans 3',Arial,sans-serif;padding:20px}
@@ -29,7 +29,7 @@ button{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:10px;ba
 </style></head><body>
 <form class="box" id="f" autocomplete="off">
 <div class="logo"><b>THINK</b><i></i><span>O'CLOCK</span></div>
-<h1>MOLLET 2027</h1><p style="margin-top:-4px">Electoral Intelligence · A Think O'Clock product</p>
+<h1>LLEIDA 2027</h1><p style="margin-top:-4px">Electoral Intelligence · A Think O'Clock product</p>
 <p>Accés restringit. Introdueix la contrasenya.</p>
 <label for="pw">Contrasenya</label><input id="pw" type="password" autocomplete="current-password" required autofocus>
 <button type="submit" id="go">Entrar</button><div class="err" id="err" role="alert"></div>
