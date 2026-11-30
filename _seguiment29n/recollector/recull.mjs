@@ -219,7 +219,7 @@ async function cycle(state) {
 const finsA = nightTime(process.env.FINS_A || '01:15'), inici = nightTime(process.env.INICI || '19:45');
 const state = { fase: 'esperant', inici: inici.toISOString(), finsA: finsA.toISOString(), runUrl: process.env.RUN_URL || null, engegat: new Date().toISOString(), ultimaLectura: null, perMunicipi: {}, errors: [] };
 log(`Recol·lector 29N: lectures de ${inici.toISOString()} a ${finsA.toISOString()} cada ${CADA / 1000} s`);
-if (Date.now() >= finsA.getTime()) { log('Ja ha passat l\'hora final. No faig res.'); process.exit(0); }
+if (!process.env.UNA_VEGADA && Date.now() >= finsA.getTime()) { log('Ja ha passat l\'hora final. No faig res.'); process.exit(0); }   // la lectura única no depèn de l'horari
 await writeStatus(state);
 if (process.env.UNA_VEGADA) { state.fase = 'llegint'; await cycle(state); state.fase = 'prova'; await writeStatus(state); process.exit(0); }
 while (Date.now() < inici.getTime()) { await sleep(Math.min(60000, inici.getTime() - Date.now())); }
