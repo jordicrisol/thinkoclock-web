@@ -49,15 +49,26 @@
   /* --- informe PDF: totes les pàgines del simulador, en disseny clar, per imprimir o desar com a PDF --- */
   var printing = false;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function copyState(src, dst) {
-    var a = src.querySelectorAll('input,select,textarea'), b = dst.querySelectorAll('input,select,textarea');
-    for (var i = 0; i < a.length && i < b.length; i++) {
-      if (a[i].tagName === 'SELECT') { for (var j = 0; j < a[i].options.length; j++) { if (a[i].options[j].selected) b[i].options[j].setAttribute('selected', ''); else b[i].options[j].removeAttribute('selected'); } }
-      else if (a[i].type === 'checkbox' || a[i].type === 'radio') { if (a[i].checked) b[i].setAttribute('checked', ''); else b[i].removeAttribute('checked'); }
-      else if (a[i].tagName === 'TEXTAREA') b[i].textContent = a[i].value; else b[i].setAttribute('value', a[i].value);
-    }
+  /* converteix els controls (camps, desplegables, lliscadors, botons) en text llegible per a l'informe */
+  function flatten(src, dst) {
     var ca = src.querySelectorAll('canvas'), cb = dst.querySelectorAll('canvas');
     for (var k = 0; k < ca.length && k < cb.length; k++) { try { var img = document.createElement('img'); img.src = ca[k].toDataURL('image/png'); img.style.maxWidth = '100%'; cb[k].parentNode.replaceChild(img, cb[k]); } catch (e) {} }
+    var a = src.querySelectorAll('input,select,textarea'), b = dst.querySelectorAll('input,select,textarea');
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      var el = a[i], t = '';
+      if (el.tagName === 'SELECT') t = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : '';
+      else if (el.type === 'checkbox' || el.type === 'radio') t = el.checked ? '✓' : '–';
+      else if (el.type === 'file' || el.type === 'hidden') t = '';
+      else t = el.value;
+      var sp = document.createElement('span'); sp.className = 'pont-val' + (el.type === 'range' ? ' rng' : ''); sp.textContent = t;
+      b[i].parentNode.replaceChild(sp, b[i]);
+    }
+    var bt = dst.querySelectorAll('button');
+    for (var j = 0; j < bt.length; j++) {
+      if (bt[j].getAttribute('aria-pressed') === 'true') { var c = document.createElement('span'); c.className = 'pont-chip'; c.textContent = bt[j].textContent; bt[j].parentNode.replaceChild(c, bt[j]); }
+      else bt[j].parentNode.removeChild(bt[j]);
+    }
+    var det = dst.querySelectorAll('details'); for (var d = 0; d < det.length; d++) det[d].parentNode.removeChild(det[d]);
   }
   function informe() {
     if (printing) return; printing = true;
@@ -72,19 +83,37 @@
     var st = document.getElementById('pont29n-print-css');
     if (!st) { st = document.createElement('style'); st.id = 'pont29n-print-css'; document.head.appendChild(st); }
     st.textContent = '@media screen{#pont29n-print{display:none}}' +
-      '@media print{@page{size:A4;margin:11mm}html,body{background:#fff!important}body>*:not(#pont29n-print){display:none!important}#pont29n-print{display:block!important}' +
-      '#pont29n-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pont29n-print .pont-sec{break-before:page;page-break-before:always}#pont29n-print .pont-sec.first{break-before:auto;page-break-before:auto}' +
-      '#pont29n-print button,#pont29n-print .btns,#pont29n-print input[type=file]{display:none!important}#pont29n-print [style*="sticky"],#pont29n-print .sticky{position:static!important}' +
-      '#pont29n-print figure,#pont29n-print svg,#pont29n-print tr{break-inside:avoid}' +
-      '.pont-cover{border-bottom:2px solid #111;padding:0 0 14px;margin:0 0 18px;font-family:"Source Sans 3",Arial,sans-serif}.pont-cover h1{font:700 30px "Playfair Display",Georgia,serif;margin:6px 0}.pont-cover p{margin:2px 0;color:#444;font-size:13px}' +
-      '.pont-h{font:700 11px "Space Grotesk",Arial,sans-serif;letter-spacing:.12em;color:#6b6862;border-bottom:1px solid #d9d5cc;padding-bottom:6px;margin:0 0 12px}}';
+      '@media print{@page{size:A4 landscape;margin:9mm 10mm}' +
+      'html,body{background:#fff!important;display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}' +
+      'body>*:not(#pont29n-print){display:none!important}' +
+      '#pont29n-print{display:block!important;width:1040px;max-width:100%;overflow:hidden}#pont29n-print svg{max-width:100%;height:auto}#pont29n-print img{max-width:100%}' +
+      '#pont29n-print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '#pont29n-print .pont-sec{display:block!important;break-before:page;page-break-before:always}#pont29n-print .pont-sec.first{break-before:auto;page-break-before:auto}' +
+      '#pont29n-print main{display:block!important;max-width:none!important;width:auto!important;padding:0!important;margin:0!important}' +
+      '#pont29n-print .page{margin:0!important;padding:0!important}' +
+      '#pont29n-print .s8{grid-column:span 8!important}#pont29n-print .s7{grid-column:span 7!important}#pont29n-print .s6{grid-column:span 6!important}#pont29n-print .s5{grid-column:span 5!important}#pont29n-print .s4{grid-column:span 4!important}#pont29n-print .row{gap:18px 24px!important}' +
+    '#pont29n-print .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;padding-top:8px!important}#pont29n-print .hero svg{max-height:300px;width:auto}' +
+    '#pont29n-print .block{margin-top:20px!important}#pont29n-print .kpis,#pont29n-print .hero{break-inside:avoid;page-break-inside:avoid}#pont29n-print p,#pont29n-print li{orphans:3;widows:3}#pont29n-print .pont-h{break-after:avoid;page-break-after:avoid}#pont29n-print .block>header+*{break-before:avoid;page-break-before:avoid}#pont29n-print svg{max-height:560px!important}#pont29n-print .smap svg{height:440px!important;max-height:440px!important;width:auto!important;max-width:100%!important;display:block;margin:0 auto}#pont29n-print .smap-tip,#pont29n-print .smap-zoom{display:none!important}#pont29n-print .smap,#pont29n-print .block:has(.smap){break-inside:avoid;page-break-inside:avoid}' +
+      '#pont29n-print .block>header,#pont29n-print h1,#pont29n-print h2,#pont29n-print h3,#pont29n-print .eb{break-after:avoid;page-break-after:avoid}' +
+      '#pont29n-print .scroll{overflow:hidden!important}#pont29n-print table{min-width:0!important;max-width:100%}#pont29n-print table{break-inside:auto}#pont29n-print tr,#pont29n-print svg,#pont29n-print figure,#pont29n-print .fig{break-inside:avoid;page-break-inside:avoid}' +
+      '#pont29n-print [style*="sticky"],#pont29n-print .sticky,#pont29n-print aside{position:static!important;top:auto!important}' +
+      '#pont29n-print input[type=file],#pont29n-print .noprint{display:none!important}' +
+      '#pont29n-print .pont-val{display:inline-block;min-width:3ch;padding:1px 6px;border:1px solid #d9d5cc;border-radius:4px;font-variant-numeric:tabular-nums;text-align:right;background:#faf9f6}' +
+      '#pont29n-print .pont-val.rng{border:0;background:none;padding:0;font-weight:600}' +
+      '#pont29n-print .pont-chip{display:inline-block;padding:2px 8px;border:1px solid #111;border-radius:5px;font-size:12px;margin:0 6px 4px 0}' +
+      '.pont-cover{border-bottom:2px solid #111;padding:0 0 12px;margin:0 0 6px;font-family:"Source Sans 3",Arial,sans-serif}.pont-cover h1{font:700 30px "Playfair Display",Georgia,serif;margin:6px 0}.pont-cover p{margin:2px 0;color:#444;font-size:13px}' +
+      '.pont-h{font:700 12px "Space Grotesk",Arial,sans-serif;letter-spacing:.12em;color:#6b6862;border-bottom:1px solid #d9d5cc;padding-bottom:6px;margin:0 0 4px}}';
     var now = new Date(), hh = now.toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
     var dades = cur && cur.versio && cur.origen !== 'cap' ? ('Dades del 29N: ' + (cur.origen === 'manual' ? 'entrades manualment' : 'automàtiques (Ministeri de l\'Interior)') + ' · ' + pct(cur.escrutat || 0) + ' escrutat · actualitzades a les ' + hhmm(cur.actualitzat)) : 'Sense dades del 29N: el simulador mostra la referència del 23J.';
     box.innerHTML = '<div class="pont-cover"><p style="font:700 13px Space Grotesk,Arial,sans-serif;letter-spacing:.04em;color:#111">THINK | O\'CLOCK</p><h1>' + brand + ' · Informe de la nit electoral 29N</h1><p>' + dades + '</p><p>Generat el ' + now.toLocaleDateString('ca-ES', { timeZone: 'Europe/Madrid' }) + ' a les ' + hh + ' · Model exploratori: estimacions orientatives, no prediccions.</p></div>';
     document.documentElement.dataset.theme = 'light';
+    /* l'aplicació es dibuixa a l'amplada de la pàgina A4 apaïsada (1040 px) perquè els gràfics es mesurin per a l'informe */
+    var root = document.getElementById('root'), prevRoot = root ? root.getAttribute('style') : null;
+    if (root) { root.style.width = '1040px'; root.style.maxWidth = '1040px'; }
     var i = 0;
     (function next() {
       if (i >= links.length) return finish();
+      if (i === 0 && !next.started) { next.started = true; return void setTimeout(next, 600); }
       var L = links[i]; ov.textContent = 'Preparant l\'informe… ' + (i + 1) + ' / ' + links.length + ' · ' + L.label;
       var before = document.querySelector('.page');
       if (location.hash !== '#' + L.id) location.hash = L.id;
@@ -98,7 +127,7 @@
               var sec = document.createElement('section'); sec.className = 'pont-sec' + (i === 0 ? ' first' : '');
               sec.innerHTML = '<p class="pont-h">' + L.label.replace(/^(\d\d)/, '$1 · ') + '</p>';
               var wrap = document.createElement('main'); wrap.className = (pg.parentNode && pg.parentNode.className) || 'wrap';
-              var c = pg.cloneNode(true); copyState(pg, c); wrap.appendChild(c); sec.appendChild(wrap); box.appendChild(sec);
+              var c = pg.cloneNode(true); flatten(pg, c); wrap.appendChild(c); sec.appendChild(wrap); box.appendChild(sec);
             }
             i++; next();
           });
@@ -111,7 +140,7 @@
       ov.textContent = 'Obrint el diàleg d\'impressió: tria «Desa com a PDF».';
       document.title = brand + ' - Informe 29N - ' + hh.replace(':', 'h');
       var done = false;
-      function cleanup() { if (done) return; done = true; box.remove(); ov.remove(); document.documentElement.dataset.theme = prevTheme || ''; document.title = prevTitle; printing = false; }
+      function cleanup() { if (done) return; done = true; box.remove(); if (root) { if (prevRoot == null) root.removeAttribute('style'); else root.setAttribute('style', prevRoot); } ov.remove(); document.documentElement.dataset.theme = prevTheme || ''; document.title = prevTitle; printing = false; }
       addEventListener('afterprint', function h() { removeEventListener('afterprint', h); setTimeout(cleanup, 300); });
       setTimeout(function () { ov.remove(); window.print(); setTimeout(cleanup, 60000); }, 400);
     }

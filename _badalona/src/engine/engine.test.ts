@@ -59,7 +59,7 @@ describe("D'Hondt amb casos coneguts", () => {
 
 describe('Model exploratori', () => {
   const neutral: ModelParams = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
-  Object.assign(neutral.hypotheses, { candidateEffect: 0, ppEffect: 0, sabaterVotes: 0, podemInErc: 0, cupVotesInErc: 0, localLists: (100 * 1187) / V23, gbeShare: (100 * 5499) / V23 });
+  Object.assign(neutral.hypotheses, { candidateEffect: 0, ppEffect: 0, pscReturn: 0, sabaterVotes: 0, podemInErc: 0, cupVotesInErc: 0, localLists: (100 * 1187) / V23, gbeShare: (100 * 5499) / V23 });
   neutral.families.CS.runs = true; neutral.families.AC.runs = false;
   const G23 = inputFromElection('G2023');
 
@@ -93,6 +93,14 @@ describe('Model exploratori', () => {
     expect(Object.values(r.shares).reduce((a, b) => a + (b ?? 0), 0) + r.blank).toBeCloseTo(100, 6);
     const lost = (f: 'JUN' | 'PSC' | 'ERC') => 1 - r.shares[f]! / n.shares[f]!;
     expect(lost('JUN')).toBeGreaterThan(lost('ERC')); expect(lost('ERC')).toBeGreaterThan(lost('PSC'));
+  });
+  it('el retorn al PSC passa exactament els punts indicats del PP al PSC', () => {
+    const a = project(G23, neutral);
+    const p = JSON.parse(JSON.stringify(neutral)); p.hypotheses.pscReturn = 3.5;
+    const b = project(G23, p);
+    expect(a.shares.PP! - b.shares.PP!).toBeCloseTo(3.5, 6);
+    expect(b.shares.PSC! - a.shares.PSC!).toBeCloseTo(3.5, 6);
+    expect(b.shares.ERC!).toBeCloseTo(a.shares.ERC!, 9);
   });
   it('el relleu de Sabater passa exactament els vots indicats de Guanyem a ERC', () => {
     const a = project(G23, neutral);

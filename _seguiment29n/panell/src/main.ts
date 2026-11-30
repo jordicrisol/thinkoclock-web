@@ -16,7 +16,7 @@ interface Dades {
   candidatures: Cand[]; estat?: string; mode?: 'auto' | 'manual'; participacio?: number | null; censEscrutat?: number | null;
 }
 type Mun = (typeof CFG.municipis)[number];
-const MUNS: Mun[] = CFG.municipis;
+const MUNS: Mun[] = [...CFG.municipis].sort((a, b) => a.nom.localeCompare(b.nom, 'ca'));
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const fmt = (n: number | null | undefined) => (n == null || isNaN(n as number) ? '–' : Math.round(n).toLocaleString('ca-ES'));
