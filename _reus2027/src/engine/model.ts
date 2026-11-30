@@ -18,6 +18,10 @@ export interface Hypotheses {
   candidateEffect: number;
   /** Punts del vot general d'ERC atribuïts a Podemos (llista conjunta al 29N), que no es compten com a creixement d'ERC. */
   podemInErc: number;
+  /** CUP: % dels vàlids que conserva la llista municipal (per sota del 5%, sense regidors). Hipòtesi de l'equip. */
+  cupKeep: number;
+  /** Part del vot que perd la CUP que va a ERC (la resta, a Aliança). */
+  cupToErc: number;
   /** Vots d'exvotants de la CUP que van a ERC al 29N i que no es compten com a creixement d'ERC. */
   cupVotesInErc: number;
   /** % de vots vàlids d'Ara Reus (llista local sense equivalent general). */
@@ -50,6 +54,7 @@ export const DEFAULT_PARAMS: ModelParams = {
   },
   hypotheses: {
     candidateEffect: 0, podemInErc: 1.5, cupVotesInErc: 736, araShare: 8.28, acShare: 4,
+    cupKeep: 3, cupToErc: 0.5,
     acWJUN: 0.35, acWARA: 0.1, acWERC: 0.2, acWVOX: 0.15, acWPSC: 0.05, acWPP: 0.1, acWCUP: 0.15,
     localLists: 7.6, turnoutRatio: 0.8,
   },
@@ -59,7 +64,8 @@ const AC_W: [FamilyId, keyof Hypotheses][] = [['JUN', 'acWJUN'], ['ARA', 'acWARA
 
 /** Escenaris de referència guardats (Scenario Lab). */
 export const PRESETS: { id: string; label: string; note: string; params: ModelParams }[] = [
-  { id: 'v1.0', label: 'Valors per defecte (v1.0)', note: "Calibratge amb l'històric de Reus. Efecte Recasens 0, Aliança al 4% (Parlament 2024), Ara Reus i llistes locals com el 2023. Pendent de validar per l'equip.", params: DEFAULT_PARAMS },
+  { id: 'v1.0', label: 'Valors per defecte (v1.0)', note: "Calibratge amb l'històric de Reus. Hipòtesi de l'equip (30/11/2026): la CUP es queda al 3% i el vot que perd va a parts iguals a ERC i Aliança. Efecte Recasens 0, Aliança al 4% (Parlament 2024), Ara Reus i llistes locals com el 2023.", params: DEFAULT_PARAMS },
+  { id: 'cup23', label: 'La CUP es manté', note: 'Comparació: la CUP conserva el vot municipal de 2023 (5,9%).', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, cupKeep: 100 } } },
   { id: 'recasens2', label: 'Efecte Recasens +2', note: 'ERC guanya 2 punts addicionals, presos primer de Junts i PSC.', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, candidateEffect: 2 } } },
   { id: 'ac8', label: 'Aliança forta (8%)', note: 'AC al 8% (Parlament 2024 a Reus: 4,0%).', params: { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, acShare: 8 } } },
   { id: 'noac', label: 'Aliança no es presenta', note: 'Comparació: el ple sense Aliança Catalana.', params: { ...DEFAULT_PARAMS, families: { ...DEFAULT_PARAMS.families, AC: { ...DEFAULT_PARAMS.families.AC, runs: false } } } },
@@ -161,6 +167,14 @@ export function project(input: GeneralInput, params: ModelParams = DEFAULT_PARAM
   }
   if (!P.AC.runs) delete m.AC;
   steps.push({ label: 'Aliança', v: m[FOCUS] ?? 0 });
+  // 6b. Desaparició de la CUP: conserva cupKeep i la resta va a ERC i Aliança
+  if (H.cupKeep < 100 && m.CUP && m.CUP > H.cupKeep) {
+    const lost = m.CUP - H.cupKeep, toErc = m.ERC != null ? lost * H.cupToErc : 0, toAc = m.AC != null ? lost - toErc : 0;
+    m.CUP = H.cupKeep; if (toErc) m.ERC! += toErc; if (toAc) m.AC! += toAc;
+    if (!toErc || !toAc) { const rest = lost - toErc - toAc; if (rest > 0) { const o = (Object.keys(m) as FamilyId[]).filter((f) => f !== 'CUP' && f !== 'LOC'), os = o.reduce((a, f) => a + m[f]!, 0); o.forEach((f) => (m[f]! += (rest * m[f]!) / os)); } }
+    if (!(m.CUP! > 0.05)) delete m.CUP;
+  }
+  steps.push({ label: 'CUP', v: m[FOCUS] ?? 0 });
   // 7. Efecte Recasens: primer de Junts i PSC (fins al 50% del seu vot); la resta, proporcional de tothom
   const c = H.candidateEffect;
   if (c && m[FOCUS]) {

@@ -11,6 +11,8 @@ export interface LogEntry { at: string; status: InputStatus; scrutinized?: numbe
 export interface State {
   v: number; rev: number; input: NightInput; params: ModelParams; sim: SimParams; log: LogEntry[];
   theme: 'auto' | 'light' | 'dark'; present: boolean;
+  /** Empremta dels valors per defecte amb què es van desar els paràmetres. */
+  pv?: string;
 }
 
 let uid = 0;
@@ -31,11 +33,14 @@ export const DEMO_29N = (): NightInput => ({
 
 const EMPTY = (): NightInput => ({ blank: 0, null: 0, candidates: TEMPLATE_29N(), status: 'empty' });
 const KEY = 'reus2027.v1';
-const fresh = (): State => ({ v: 1, rev: 0, input: EMPTY(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
+/** Si canvien els valors per defecte del model, els paràmetres desats al navegador es descarten. */
+const PV = JSON.stringify(DEFAULT_PARAMS);
+const fresh = (): State => ({ v: 1, pv: PV, rev: 0, input: EMPTY(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
 
 function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.v === 1 && s.input && s.params && s.pv !== PV) return { ...fresh(), input: s.input, log: s.log ?? [], theme: s.theme ?? 'auto', rev: s.rev ?? 0 };
     if (s && s.v === 1 && s.input && s.params) return { ...fresh(), ...s, params: { families: { ...DEFAULT_PARAMS.families, ...s.params.families }, hypotheses: { ...DEFAULT_PARAMS.hypotheses, ...s.params.hypotheses } }, present: false };
   } catch { /* emmagatzematge no disponible */ }
   return fresh();

@@ -130,6 +130,8 @@ const HYP: { k: keyof Hypotheses; label: string; origin: string; step: number; u
   { k: 'acWPP', label: 'Pes AC · PP', origin: 'Correlació per seccions: −0,21', step: 0.05, unit: '' },
   { k: 'acWPSC', label: 'Pes AC · PSC', origin: 'Correlació per seccions: −0,52', step: 0.05, unit: '' },
   { k: 'podemInErc', label: 'Podemos dins la llista d’ERC al 29N (no compta com a creixement)', origin: 'Hipòtesi (Podemos 2,7% a Reus a les europees 2024)', step: 0.5, unit: 'p.' },
+  { k: 'cupKeep', label: 'CUP: % que conserva (la resta va a ERC i Aliança)', origin: "Hipòtesi de l'equip (30/11/2026): la CUP es queda sense regidors · 2023: 5,9%", step: 0.5, unit: '%' },
+  { k: 'cupToErc', label: 'Part del vot perdut per la CUP que va a ERC (la resta, a Aliança)', origin: "Hipòtesi de l'equip: meitat i meitat", step: 0.05, unit: '' },
   { k: 'cupVotesInErc', label: 'Exvotants CUP dins ERC al 29N (no compten com a creixement)', origin: 'Hipòtesi (60% dels 1.227 vots del 23J)', step: 25, unit: 'vots' },
   { k: 'localLists', label: 'Llistes locals sense regidors', origin: 'Observat (2023: 7,6%: Reus en Moviment, Entre Veïns, Valents)', step: 0.1, unit: '%' },
   { k: 'turnoutRatio', label: 'Votants municipals / votants generals', origin: 'Observat (0,78–0,82)', step: 0.01, unit: '' },

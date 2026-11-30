@@ -4,7 +4,7 @@ import { project, DEFAULT_PARAMS, inputFromElection, gapToSeats, leadOverSecond,
 import { simulate, DEFAULT_SIM, sumSeats } from './simulate';
 import { checkInput, parseCsv, ResultsFileSchema } from './validate';
 import { byId, familySeats, ELECTIONS } from '../data/elections';
-import { SEATS, SEATS_2023, MAJ } from '../data/families';
+import { SEATS, SEATS_2023, MAJ, type FamilyId } from '../data/families';
 
 const entriesOf = (id: string) => byId(id).rows.map((r, i) => ({ id: `${r.label}#${i}`, votes: r.votes, fam: r.family }));
 const seatsByFamily = (id: string, seats = SEATS_2023) => {
@@ -61,7 +61,7 @@ describe("D'Hondt amb casos coneguts", () => {
 
 describe('Model exploratori', () => {
   const neutral: ModelParams = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
-  Object.assign(neutral.hypotheses, { candidateEffect: 0, podemInErc: 0, cupVotesInErc: 0, localLists: (100 * LOC23) / V23, araShare: (100 * 2986) / V23 });
+  Object.assign(neutral.hypotheses, { candidateEffect: 0, cupKeep: 100, podemInErc: 0, cupVotesInErc: 0, localLists: (100 * LOC23) / V23, araShare: (100 * 2986) / V23 });
   neutral.families.CS.runs = true; neutral.families.AC.runs = false;
 
   it('amb el 23J i sense hipòtesis, torna exactament les municipals de 2023', () => {
@@ -145,5 +145,16 @@ describe('Validació de dades', () => {
   it('valida el format JSON', () => {
     expect(ResultsFileSchema.safeParse({ blank: 1, null: 1, candidates: [] }).success).toBe(false);
     expect(ResultsFileSchema.safeParse({ blank: 1, null: 1, candidates: [{ name: 'ERC', family: 'ERC', votes: 10 }] }).success).toBe(true);
+  });
+});
+
+describe('hipòtesi CUP (Reus)', () => {
+  it('amb el 29N, la CUP queda sense regidors i ERC i Aliança en guanyen un cadascun', () => {
+    const C: [string, FamilyId, number][] = [['PSC', 'PSC', 16462], ['PP', 'PP', 9553], ['Vox', 'VOX', 8851], ['ERC + Podem', 'ERC', 11167], ['Junts', 'JUN', 5248], ['Sumar', 'COM', 2261], ['Alhora', 'ALT', 499], ['PACMA', 'ALT', 453], ['Altres', 'ALT', 1389]];
+    const input = { historical: false, census: 75085, blank: 591, null: 577, candidates: C.map(([n, f, v], i) => ({ id: String(i), name: n, family: f, votes: v })) };
+    const before = project(input, { ...DEFAULT_PARAMS, hypotheses: { ...DEFAULT_PARAMS.hypotheses, cupKeep: 100 } });
+    const after = project(input);
+    expect(before.seats).toMatchObject({ CUP: 2, ERC: 5 }); expect(before.seats.AC ?? 0).toBe(0);
+    expect(after.seats.CUP ?? 0).toBe(0); expect(after.seats).toMatchObject({ ERC: 6, AC: 1, PSC: before.seats.PSC, PP: before.seats.PP, VOX: before.seats.VOX, JUN: before.seats.JUN });
   });
 });
