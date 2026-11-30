@@ -1,10 +1,75 @@
 {
- "fase": "esperant",
+ "fase": "prova",
  "inici": "2026-11-30T18:45:00.000Z",
  "finsA": "2026-11-30T22:59:00.000Z",
  "runUrl": "https://github.com/jordicrisol/thinkoclock-web/actions/runs/46406459434",
  "engegat": "2026-11-30T11:08:39.332Z",
- "ultimaLectura": null,
- "perMunicipi": {},
+ "ultimaLectura": "2026-11-30T11:08:41.142Z",
+ "perMunicipi": {
+  "badalona": {
+   "lectura": "2026-11-30T11:08:41.142Z",
+   "ok": true,
+   "error": null,
+   "escrutatMinisteri": 100,
+   "envio": 107,
+   "aplicat": false,
+   "motiu": "sense canvis"
+  },
+  "roses": {
+   "lectura": "2026-11-30T11:08:41.142Z",
+   "ok": true,
+   "error": null,
+   "escrutatMinisteri": 100,
+   "envio": 57,
+   "aplicat": false,
+   "motiu": "sense canvis"
+  },
+  "manresa": {
+   "lectura": "2026-11-30T11:08:41.142Z",
+   "ok": true,
+   "error": null,
+   "escrutatMinisteri": 100,
+   "envio": 82,
+   "aplicat": false,
+   "motiu": "sense canvis"
+  },
+  "viladecans": {
+   "lectura": "2026-11-30T11:08:41.142Z",
+   "ok": true,
+   "error": null,
+   "escrutatMinisteri": 100,
+   "envio": 83,
+   "aplicat": false,
+   "motiu": "sense canvis"
+  },
+  "granollers": {
+   "lectura": "2026-11-30T11:08:41.142Z",
+   "ok": true,
+   "error": null,
+   "escrutatMinisteri": 100,
+   "envio": 87,
+   "aplicat": false,
+   "motiu": "sense canvis"
+  },
+  "reus": {
+   "lectura": "2026-11-30T11:08:41.142Z",
+   "ok": true,
+   "error": null,
+   "escrutatMinisteri": 100,
+   "envio": 65,
+   "aplicat": false,
+   "motiu": "sense canvis"
+  },
+  "mollet": {
+   "lectura": "2026-11-30T11:08:41.142Z",
+   "ok": true,
+   "error": null,
+   "escrutatMinisteri": 100,
+   "envio": 62,
+   "aplicat": true,
+   "motiu": "desat",
+   "desat": "2026-11-30T11:08:41.142Z"
+  }
+ },
  "errors": []
 }
