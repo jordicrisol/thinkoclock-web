@@ -332,6 +332,54 @@
      "familia": "ALT"
     }
    ]
+  },
+  {
+   "slug": "lleida",
+   "nom": "Lleida",
+   "ine": "25120",
+   "font": "_lleida2027",
+   "publicat": "lleida2027",
+   "url": "https://thinkoclock.eu/lleida2027/",
+   "clauLocal": "lleida2027.v1",
+   "clauSessio": "lleida2027-pw",
+   "candidatures": [
+    {
+     "nom": "PSC",
+     "familia": "PSC"
+    },
+    {
+     "nom": "PP",
+     "familia": "PP"
+    },
+    {
+     "nom": "Vox",
+     "familia": "VOX"
+    },
+    {
+     "nom": "ERC + Podem",
+     "familia": "ERC"
+    },
+    {
+     "nom": "Junts",
+     "familia": "JUN"
+    },
+    {
+     "nom": "Sumar / Frente Amplio",
+     "familia": "COM"
+    },
+    {
+     "nom": "Alhora",
+     "familia": "ALT"
+    },
+    {
+     "nom": "PACMA",
+     "familia": "ALT"
+    },
+    {
+     "nom": "Altres",
+     "familia": "ALT"
+    }
+   ]
   }
  ]
 }
