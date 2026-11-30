@@ -1,0 +1,12 @@
+name: Prova Reus 2027
+on: { push: { branches: [sonda-29n] } }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          S=https://thinkoclock.eu; t=$(date +%s)
+          curl -sf "$S/reus2027/?t=$t" | grep -o 'REUS 2027\|data-mun="reus"' | sort | uniq -c
+          curl -sf "$S/dades29n/reus.json?t=$t" | jq -c '{escrutat,origen,versio}'
+          curl -sf "$S/404.html?t=$t" | grep -o "reus2027" | head -1
+          curl -sf "$S/simulador29n/?t=$t" | grep -o 'panell29n-font" content="[^"]*"'
