@@ -7,12 +7,14 @@ on:
     - cron: '15 18 29 11 *'   # 19:15 hora de Madrid
     - cron: '25 18 29 11 *'   # 19:25 (reserva)
     - cron: '40 18 29 11 *'   # 19:40 (reserva)
+  push:
+    branches: [engega-29n]
   workflow_dispatch:
     inputs:
       fins_a: { description: 'Fins a quina hora (HH:MM, hora de Madrid)', default: '01:15' }
 permissions:
   contents: write
-concurrency: { group: recollector-29n, cancel-in-progress: false }
+concurrency: { group: recollector-29n, cancel-in-progress: true }
 jobs:
   recull:
     runs-on: [self-hosted, 29n]
@@ -28,6 +30,7 @@ jobs:
         shell: cmd
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          FINS_A: ${{ inputs.fins_a || '01:15' }}
+          FINS_A: '23:59'
+          UNA_VEGADA: '1'
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node _seguiment29n/recollector/recull.mjs
