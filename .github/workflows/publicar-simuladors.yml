@@ -31,19 +31,25 @@ jobs:
           PW_LLEIDA: ${{ secrets.PW_LLEIDA }}
         run: |
           set -e
-          FET=""
+          FET=""; MAL=""
           for m in badalona:_badalona roses:_roses manresa:_manresa viladecans:_viladecans2027 granollers:_granollers2027 reus:_reus2027 mollet:_mollet2027 lleida:_lleida2027; do
             slug=${m%%:*}; dir=${m#*:}; var="PW_$(echo $slug | tr a-z A-Z)"; pw="${!var}"
             if [ "$QUINS" != "tots" ] && ! echo ",$QUINS," | tr -d ' ' | grep -qi ",$slug,"; then continue; fi
-            if [ -z "$pw" ]; then echo "::warning::Falta el secret $var: $slug no es publica"; continue; fi
-            if [ ${#pw} -lt 16 ]; then echo "::error::La contrasenya de $var és massa curta (mínim 16 caràcters): $slug no es publica"; continue; fi
+            if [ -z "$pw" ]; then echo "::error::Falta el secret $var: $slug no es publica"; MAL="$MAL $slug"; continue; fi
+            if [ ${#pw} -lt 16 ]; then echo "::error::La contrasenya de $var és massa curta (mínim 16 caràcters): $slug no es publica"; MAL="$MAL $slug"; continue; fi
             echo "::group::$slug"
             (cd $dir && npm ci --silent && npm run build && npx vitest run && PW="$pw" npm run publish:page)
             echo "::endgroup::"; FET="$FET $slug"
           done
           echo "Publicats:$FET"
+          if [ -n "$MAL" ]; then echo "SENSE_PUBLICAR=$MAL" >> $GITHUB_ENV; fi
       - name: Desar
         run: |
           git config user.name "simuladors-bot"; git config user.email "actions@users.noreply.github.com"
           git add */index.html
           git diff --cached --quiet || (git commit -m "Simuladors: publicació xifrada [skip ci]" && (git push || (git pull --rebase && git push)))
+      - name: Avisar si algun simulador no s'ha publicat
+        if: env.SENSE_PUBLICAR != ''
+        run: |
+          echo "::error::No s'han publicat:$SENSE_PUBLICAR. Revisa els missatges del pas «Construir, provar i xifrar»."
+          exit 1
