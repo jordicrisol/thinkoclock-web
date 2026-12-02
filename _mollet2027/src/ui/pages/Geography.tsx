@@ -8,8 +8,8 @@ import { SectionMap, type MapValue } from '../charts/SectionMap';
 const PRIV = import.meta.glob('../../../private/sections-priority.json', { eager: true, import: 'default' }) as Record<string, Record<string, { priority: number }>>;
 const PRIORITY = Object.values(PRIV)[0] ?? null;
 
-type ElId = 'M2019' | 'M2023' | 'G2023' | 'P2024';
-const EL: { id: ElId; label: string }[] = [{ id: 'M2019', label: 'Municipals 19' }, { id: 'M2023', label: 'Municipals 23' }, { id: 'G2023', label: 'Generals 23J' }, { id: 'P2024', label: 'Parlament 24' }];
+type ElId = 'M2019' | 'M2023' | 'G2023' | 'P2024' | 'G2026';
+const EL: { id: ElId; label: string }[] = [{ id: 'M2019', label: 'Municipals 19' }, { id: 'M2023', label: 'Municipals 23' }, { id: 'G2023', label: 'Generals 23J' }, { id: 'P2024', label: 'Parlament 24' }, { id: 'G2026', label: 'Generals 29N' }];
 const COLS: FamilyId[] = ['ERC', 'PSC', 'COM', 'JUN', 'AC', 'VOX', 'PP', 'CUP', 'CS', 'LOC'];
 const valid = (s: SectionResult) => s.voters - s.null;
 const share = (s: SectionResult, f: FamilyId) => (100 * (s.votes[f] ?? 0)) / valid(s);
@@ -62,8 +62,8 @@ function MapBlock() {
           <div className="toggle" role="group" aria-label="Indicador">{METRICS.map((x) => <button key={x.id} aria-pressed={m === x.id} onClick={() => setM(x.id)}>{x.label}</button>)}</div>
           {byEl && <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div>}
         </div></header>
-      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : m === 'ac' ? color('AC') : m === 'vox' ? color('VOX') : color(FOCUS)} legend={legend} reverse={m === 'pr'} />
-      <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 31 seccions amb electors de les eleccions de 2019 a 2024). Les zones ratllades són territori sense electors. Participació calculada sobre el cens amb residents a l'estranger (CERA), com a la font. Colors en cinc classes (quintils, d'unes 6 seccions cadascuna). Resultats: Dades Obertes de Catalunya.</p>
+      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : m === 'ac' ? color('AC') : m === 'vox' ? color('VOX') : color(FOCUS)} legend={legend} reverse={m === 'pr'} year={byEl && el === 'G2026' ? 2026 : 2024} />
+      <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 31 seccions amb electors de les eleccions de 2019 a 2024). Les zones ratllades són territori sense electors. Participació calculada sobre el cens amb residents a l'estranger (CERA), com a la font. Colors en cinc classes (quintils, d'unes 6 seccions cadascuna). Resultats: Dades Obertes de Catalunya.{byEl && el === 'G2026' ? ' Generals 29N: seccionat INE de 2026 i recompte del Congrés mesa a mesa (fitxer de l’escrutini de la circumscripció de Barcelona, 1/12/2026) sumat per secció; sense vot exterior (CERA) i participació sobre el cens de les meses.' : ''}</p>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import type { FamilyId } from './families';
 import official from './official.json';
 import sections from './sections.json';
+import sections26 from './sections-2026.json';
 
 export type ElectionType = 'municipal' | 'general' | 'parlament';
 export type DataStatus = 'official' | 'partial' | 'estimated';
@@ -32,7 +33,8 @@ export const PARLAMENT: Election[] = OFFICIAL.filter((e) => e.type === 'parlamen
 
 /** Resultats per secció censal (districte-secció) de 2019, 2023 i 2024: 11 seccions, les mateixes codificacions de 2015 a 2024. */
 export interface SectionResult { census: number; voters: number; null: number; blank: number; votes: Partial<Record<FamilyId, number>> }
-export const SECTIONS = sections as unknown as Record<'M2019' | 'M2023' | 'G2023' | 'P2024', Record<string, SectionResult>>;
+/** Generals del 29N (2026) per secció: recompte per mesa del Congrés (circumscripció de Barcelona), sumat per districte-secció. Seccionat de 2026. */
+export const SECTIONS = { ...sections, ...sections26 } as unknown as Record<'M2019' | 'M2023' | 'G2023' | 'P2024' | 'G2026', Record<string, SectionResult>>;
 
 export const ALL_ELECTIONS = [...ELECTIONS, ...PARLAMENT].sort((a, b) => a.date.localeCompare(b.date));
 

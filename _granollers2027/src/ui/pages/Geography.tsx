@@ -8,8 +8,8 @@ import { SectionMap, type MapValue } from '../charts/SectionMap';
 const PRIV = import.meta.glob('../../../private/sections-priority.json', { eager: true, import: 'default' }) as Record<string, Record<string, { priority: number }>>;
 const PRIORITY = Object.values(PRIV)[0] ?? null;
 
-type ElId = 'M2023' | 'G2023' | 'P2024';
-const EL: { id: ElId; label: string }[] = [{ id: 'M2023', label: 'Municipals 23' }, { id: 'G2023', label: 'Generals 23J' }, { id: 'P2024', label: 'Parlament 24' }];
+type ElId = 'M2023' | 'G2023' | 'P2024' | 'G2026';
+const EL: { id: ElId; label: string }[] = [{ id: 'M2023', label: 'Municipals 23' }, { id: 'G2023', label: 'Generals 23J' }, { id: 'P2024', label: 'Parlament 24' }, { id: 'G2026', label: 'Generals 29N' }];
 const COLS: FamilyId[] = ['PSC', 'ERC', 'JUN', 'PRI', 'PP', 'VOX', 'CUP', 'COM'];
 const valid = (s: SectionResult) => s.voters - s.null;
 const share = (s: SectionResult, f: FamilyId) => (100 * (s.votes[f] ?? 0)) / valid(s);
@@ -53,8 +53,8 @@ function MapBlock() {
           <div className="toggle" role="group" aria-label="Indicador">{METRICS.map((x) => <button key={x.id} aria-pressed={m === x.id} onClick={() => setM(x.id)}>{x.label}</button>)}</div>
           {byEl && <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div>}
         </div></header>
-      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : m === 'ac' ? color('AC') : m === 'vox' ? color('VOX') : color('PSC')} legend={legend} reverse={m === 'pr'} />
-      <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 35 seccions de les eleccions de 2015 a 2024). Les zones ratllades (seccions X-000) són territori sense electors. Colors en cinc classes amb el mateix nombre de seccions (quintils). Resultats: Dades Obertes de Catalunya.</p>
+      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : m === 'ac' ? color('AC') : m === 'vox' ? color('VOX') : color('PSC')} legend={legend} reverse={m === 'pr'} year={byEl && el === 'G2026' ? 2026 : 2024} />
+      <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 35 seccions de les eleccions de 2015 a 2024). Les zones ratllades (seccions X-000) són territori sense electors. Colors en cinc classes amb el mateix nombre de seccions (quintils). Resultats: Dades Obertes de Catalunya.{byEl && el === 'G2026' ? ' Generals 29N: seccionat INE de 2026 i recompte del Congrés mesa a mesa (fitxer de l’escrutini de la circumscripció de Barcelona, 1/12/2026) sumat per secció; sense vot exterior (CERA) i participació sobre el cens de les meses.' : ''}</p>
     </section>
   );
 }

@@ -8,13 +8,16 @@ import { SectionMap, type MapValue } from '../charts/SectionMap';
 const PRIV = import.meta.glob('../../../private/sections-priority.json', { eager: true, import: 'default' }) as Record<string, Record<string, { priority: number }>>;
 const PRIORITY = Object.values(PRIV)[0] ?? null;
 
-type ElId = 'M2023' | 'G2023' | 'P2024';
-const EL: { id: ElId; label: string }[] = [{ id: 'M2023', label: 'Municipals 23' }, { id: 'G2023', label: 'Generals 23J' }, { id: 'P2024', label: 'Parlament 24' }];
+type ElId = 'M2023' | 'G2023' | 'P2024' | 'G2026';
+const EL: { id: ElId; label: string }[] = [{ id: 'M2023', label: 'Municipals 23' }, { id: 'G2023', label: 'Generals 23J' }, { id: 'P2024', label: 'Parlament 24' }, { id: 'G2026', label: 'Generals 29N' }];
 const COLS: FamilyId[] = ['PSC', 'PP', 'ERC', 'VOX', 'JUN', 'COM'];
 const valid = (s: SectionResult) => s.voters - s.null;
 const share = (s: SectionResult, f: FamilyId) => (100 * (s.votes[f] ?? 0)) / valid(s);
 const turnout = (s: SectionResult) => (100 * s.voters) / s.census;
 const keys = Object.keys(SECTIONS.M2023).sort();
+/** El 2026 Viladecans té 49 seccions (01-019 i 01-020 són noves i se'n van redibuixar algunes de veïnes). */
+const keys26 = Object.keys(SECTIONS.G2026).sort();
+const keysOf = (el: ElId) => (el === 'G2026' ? keys26 : keys);
 type Sort = { k: string; d: 1 | -1 };
 
 function SortTh({ k, l, sort, set }: { k: string; l: string; sort: Sort; set: (s: Sort) => void }) {
@@ -31,9 +34,9 @@ function MapBlock() {
   const color = useColor();
   const [m, setM] = useState<Metric>('psc');
   const [el, setEl] = useState<ElId>('M2023');
-  const values = useMemo(() => Object.fromEntries(keys.map((k): [string, MapValue] => {
+  const values = useMemo(() => Object.fromEntries(keysOf(m === 'psc' || m === 'turnout' ? el : 'M2023').map((k): [string, MapValue] => {
     const g = SECTIONS.G2023[k], mu = SECTIONS.M2023[k], s = SECTIONS[el][k];
-    const gv = g.votes.PSC ?? 0, mv = mu.votes.PSC ?? 0;
+    const gv = g?.votes.PSC ?? 0, mv = mu?.votes.PSC ?? 0;
     if (m === 'psc') return [k, { v: share(s, 'PSC'), label: `PSC ${pct(share(s, 'PSC'))} · ${EL.find((e) => e.id === el)!.label}`, detail: `${fmt(s.votes.PSC ?? 0)} vots · participació ${pct(turnout(s))}` }];
     if (m === 'bossa') return [k, { v: gv - mv, label: `Bossa: ${fmt(gv - mv)} vots`, detail: `PSC ${fmt(gv)} al 23J i ${fmt(mv)} al 28M` }];
     if (m === 'ret') return [k, { v: (100 * mv) / gv, label: `Retenció ${pct((100 * mv) / gv, 0)}`, detail: `vot municipal / vot general del PSC (2023)` }];
@@ -51,8 +54,8 @@ function MapBlock() {
           <div className="toggle" role="group" aria-label="Indicador">{METRICS.map((x) => <button key={x.id} aria-pressed={m === x.id} onClick={() => setM(x.id)}>{x.label}</button>)}</div>
           {byEl && <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div>}
         </div></header>
-      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : color('PSC')} legend={legend} reverse={m === 'pr'} />
-      <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 47 seccions de les eleccions de 2023 i 2024). Les dues zones ratllades són territori sense electors. Colors en cinc classes amb el mateix nombre de seccions (quintils). Resultats: Dades Obertes de Catalunya.</p>
+      <SectionMap values={values} color={m === 'turnout' ? 'var(--ink)' : color('PSC')} legend={legend} reverse={m === 'pr'} year={byEl && el === 'G2026' ? 2026 : 2024} />
+      <p className="src">Geometries: INE, seccionat a 1 de gener de 2024 (les 47 seccions de les eleccions de 2023 i 2024). Les dues zones ratllades són territori sense electors. Colors en cinc classes amb el mateix nombre de seccions (quintils). Resultats: Dades Obertes de Catalunya.{byEl && el === 'G2026' ? ' Generals 29N: seccionat INE de 2026 i recompte del Congrés mesa a mesa (fitxer de l’escrutini de la circumscripció de Barcelona, 1/12/2026) sumat per secció; sense vot exterior (CERA) i participació sobre el cens de les meses.' : ''}</p>
     </section>
   );
 }
@@ -98,7 +101,7 @@ export function Geography() {
   const color = useColor();
   const [el, setEl] = useState<ElId>('M2023');
   const [sort, set] = useState<Sort>({ k: 'PSC', d: -1 });
-  const rows = useMemo(() => keys.map((k) => {
+  const rows = useMemo(() => keysOf(el).map((k) => {
     const s = SECTIONS[el][k];
     return { k, census: s.census, t: turnout(s), sh: Object.fromEntries(COLS.map((f) => [f, share(s, f)])) as Record<FamilyId, number>, pr: PRIORITY?.[k]?.priority ?? 99 };
   }), [el]);
@@ -115,7 +118,7 @@ export function Geography() {
       </section>
       <section className="block">
         <header><div><h2 className="sec">Resultats per secció censal</h2>
-          <p className="q">47 seccions, resultats oficials agregats. Ordena per qualsevol columna.</p></div>
+          <p className="q">{keysOf(el).length} seccions, resultats oficials agregats. Ordena per qualsevol columna.</p></div>
           <div className="toggle" role="group" aria-label="Convocatòria">{EL.map((e) => <button key={e.id} aria-pressed={el === e.id} onClick={() => setEl(e.id)}>{e.label}</button>)}</div></header>
         <div className="scroll">
           <table className="tbl" style={{ minWidth: 760 }}>
