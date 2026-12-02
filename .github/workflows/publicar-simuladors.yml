@@ -36,6 +36,7 @@ jobs:
             slug=${m%%:*}; dir=${m#*:}; var="PW_$(echo $slug | tr a-z A-Z)"; pw="${!var}"
             if [ "$QUINS" != "tots" ] && ! echo ",$QUINS," | tr -d ' ' | grep -qi ",$slug,"; then continue; fi
             if [ -z "$pw" ]; then echo "::warning::Falta el secret $var: $slug no es publica"; continue; fi
+            if [ ${#pw} -lt 16 ]; then echo "::error::La contrasenya de $var és massa curta (mínim 16 caràcters): $slug no es publica"; continue; fi
             echo "::group::$slug"
             (cd $dir && npm ci --silent && npm run build && npx vitest run && PW="$pw" npm run publish:page)
             echo "::endgroup::"; FET="$FET $slug"
