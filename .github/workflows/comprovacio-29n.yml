@@ -2,9 +2,6 @@ name: Comprovació 29N (19:00)
 # Comprova que el panell i els 5 simuladors estan a punt. Si alguna cosa falla, obre una incidència (avís per correu)
 # i el workflow acaba en vermell.
 on:
-  schedule:
-    - cron: '35 17 29 11 *'   # 18:35 hora de Madrid
-    - cron: '50 17 29 11 *'   # 18:50 hora de Madrid (per si GitHub s'endarrereix)
   workflow_dispatch:
 permissions:
   contents: write

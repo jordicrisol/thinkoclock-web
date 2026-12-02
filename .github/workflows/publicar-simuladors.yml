@@ -1,0 +1,48 @@
+name: Simuladors · publicar
+# Construeix i torna a xifrar els simuladors municipals amb la contrasenya de cada un, guardada com a secret
+# (Settings → Secrets and variables → Actions): PW_BADALONA, PW_ROSES, PW_MANRESA, PW_VILADECANS,
+# PW_GRANOLLERS, PW_REUS, PW_MOLLET, PW_LLEIDA. La contrasenya no s'escriu enlloc del repositori.
+# Si un secret no hi és, aquell simulador se salta i la pàgina publicada no canvia.
+on:
+  workflow_dispatch:
+    inputs:
+      municipis: { description: 'Municipis (separats per comes) o «tots»', default: 'tots' }
+permissions:
+  contents: write
+concurrency: { group: publicar-simuladors, cancel-in-progress: false }
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Construir, provar i xifrar
+        env:
+          QUINS: ${{ inputs.municipis }}
+          PW_BADALONA: ${{ secrets.PW_BADALONA }}
+          PW_ROSES: ${{ secrets.PW_ROSES }}
+          PW_MANRESA: ${{ secrets.PW_MANRESA }}
+          PW_VILADECANS: ${{ secrets.PW_VILADECANS }}
+          PW_GRANOLLERS: ${{ secrets.PW_GRANOLLERS }}
+          PW_REUS: ${{ secrets.PW_REUS }}
+          PW_MOLLET: ${{ secrets.PW_MOLLET }}
+          PW_LLEIDA: ${{ secrets.PW_LLEIDA }}
+        run: |
+          set -e
+          FET=""
+          for m in badalona:_badalona roses:_roses manresa:_manresa viladecans:_viladecans2027 granollers:_granollers2027 reus:_reus2027 mollet:_mollet2027 lleida:_lleida2027; do
+            slug=${m%%:*}; dir=${m#*:}; var="PW_$(echo $slug | tr a-z A-Z)"; pw="${!var}"
+            if [ "$QUINS" != "tots" ] && ! echo ",$QUINS," | tr -d ' ' | grep -qi ",$slug,"; then continue; fi
+            if [ -z "$pw" ]; then echo "::warning::Falta el secret $var: $slug no es publica"; continue; fi
+            echo "::group::$slug"
+            (cd $dir && npm ci --silent && npm run build && npx vitest run && PW="$pw" npm run publish:page)
+            echo "::endgroup::"; FET="$FET $slug"
+          done
+          echo "Publicats:$FET"
+      - name: Desar
+        run: |
+          git config user.name "simuladors-bot"; git config user.email "actions@users.noreply.github.com"
+          git add */index.html
+          git diff --cached --quiet || (git commit -m "Simuladors: publicació xifrada [skip ci]" && (git push || (git pull --rebase && git push)))

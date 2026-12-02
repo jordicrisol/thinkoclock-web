@@ -72,3 +72,11 @@ Fes servir aquests valors: nom `panell-29N`; caducitat 7 dies; **Only select rep
 4. Afegeix el motor a `_seguiment29n/panell/src/motors.ts` (tres `import` i una línia a `MOTORS`).
 5. Executa `node _seguiment29n/scripts/connecta-simuladors.mjs` i afegeix l'adreça a la llista `R` de `404.html`.
 6. Fes commit i push. L'Action torna a publicar el panell sola si hi ha el secret. Comprova-ho amb Actions → «Comprovació 29N» → Run workflow.
+
+## 6. Després del 29N (des del 02/12/2026)
+
+- **Resultat fixat a cada simulador:** `_<municipi>/src/data/resultat29n.json` conté el resultat del 29N (escrutini del Ministeri al 100%, provisional) copiat de `dades29n/<slug>.json`. És l'entrada per defecte de la pestanya *Election Night*: el simulador mostra l'estimació amb el 29N encara que no es pugui llegir res de fora. Si en un navegador l'entrada estava buida o era la de demostració, es posa sola.
+- **Sense execucions programades:** el recol·lector, la comprovació i el panell ja no tenen hores programades (només «Run workflow» manual). Abans s'haurien tornat a engegar el 29 de novembre de 2027.
+- **El pont es manté:** continua llegint `dades29n/<slug>.json` (ara fix) i dona el botó «Informe PDF». No cal cap runner.
+- **Publicar els simuladors:** Actions → «Simuladors · publicar» → Run workflow. Cal un secret per simulador amb la seva contrasenya (`PW_BADALONA`, `PW_ROSES`, `PW_MANRESA`, `PW_VILADECANS`, `PW_GRANOLLERS`, `PW_REUS`, `PW_MOLLET`, `PW_LLEIDA`). També es pot fer en local: `cd _<municipi> && npm ci && npm run build && PW=... npm run publish:page`.
+- **Resultats per secció censal del 29N:** el 02/12/2026 encara no eren publicats en cap font oficial descarregable (Infoelectoral `02202611_MESA.zip`: no existeix; Generalitat `ntc4-rnwr`: l'última general és G2023; la web de resultats del Ministeri arriba fins a municipi). Quan surtin, s'han d'afegir a `sections.json` de cada simulador com a `G2026` per veure'ls als mapes.

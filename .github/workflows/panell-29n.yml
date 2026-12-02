@@ -6,8 +6,6 @@ on:
   push:
     branches: [main]
     paths: ['_seguiment29n/panell/**', '_seguiment29n/municipis.json', '_*/src/engine/**', '_*/src/data/**']
-  schedule:
-    - cron: '*/10 14-23 29 11 *'   # UTC: 15:00–00:59 hora de Madrid, només el 29 de novembre
   workflow_dispatch:
     inputs:
       forcar: { description: 'Tornar a publicar encara que no hi hagi canvis (p. ex. després de canviar la contrasenya)', type: boolean, default: false }

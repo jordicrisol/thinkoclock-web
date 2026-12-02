@@ -1,0 +1,56 @@
+{
+ "census": 11912,
+ "blank": 93,
+ "null": 142,
+ "scrutinized": 100,
+ "status": "provisional",
+ "updatedAt": "2026-11-29T21:51:39.009+00:00",
+ "source": "29N · escrutini del Ministeri de l'Interior al 100% (provisional, 2026-11-29 21:51 UTC); fixat a l'eina el 02/12/2026",
+ "candidates": [
+  {
+   "name": "PSC",
+   "family": "PSC",
+   "votes": 2564
+  },
+  {
+   "name": "PP",
+   "family": "PP",
+   "votes": 1659
+  },
+  {
+   "name": "Vox",
+   "family": "VOX",
+   "votes": 1617
+  },
+  {
+   "name": "Sumar / Frente Amplio",
+   "family": "COM",
+   "votes": 231
+  },
+  {
+   "name": "ERC + Podem",
+   "family": "ERC",
+   "votes": 1079
+  },
+  {
+   "name": "Junts",
+   "family": "JUN",
+   "votes": 931
+  },
+  {
+   "name": "Alhora",
+   "family": "ALT",
+   "votes": 55
+  },
+  {
+   "name": "PACMA",
+   "family": "ALT",
+   "votes": 59
+  },
+  {
+   "name": "Altres",
+   "family": "ALT",
+   "votes": 39
+  }
+ ]
+}

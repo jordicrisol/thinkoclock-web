@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { DEFAULT_PARAMS, type CandidateInput, type ModelParams } from '../engine/model';
+import R29N from '../data/resultat29n.json';
 import { DEFAULT_SIM, type SimParams } from '../engine/simulate';
 
 export type InputStatus = 'empty' | 'demo' | 'provisional' | 'definitive';
@@ -32,12 +33,15 @@ export const DEMO_29N = (): NightInput => ({
 });
 
 const EMPTY = (): NightInput => ({ blank: 0, null: 0, candidates: TEMPLATE_29N(), status: 'empty' });
+/** Resultat del 29N fixat a l'eina (escrutini del Ministeri al 100%): és l'entrada per defecte, sense dependre de cap lectura externa. */
+export const RESULT_29N = (): NightInput => ({ ...(R29N as Omit<NightInput, 'candidates'>), candidates: R29N.candidates.map((c) => ({ id: id(), name: c.name, family: c.family as CandidateInput['family'], votes: c.votes })) });
 const KEY = 'reus2027.v1';
 /** Si canvien els valors per defecte del model, els paràmetres desats al navegador es descarten. */
 const PV = JSON.stringify(DEFAULT_PARAMS);
-const fresh = (): State => ({ v: 1, pv: PV, rev: 0, input: EMPTY(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
+const fresh = (): State => ({ v: 1, pv: PV, rev: 0, input: RESULT_29N(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
 
-function load(): State {
+function load(): State { const st = loadRaw(); if (!hasData(st.input) || st.input.status === 'demo') st.input = RESULT_29N(); return st; }
+function loadRaw(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && s.v === 1 && s.input && s.params && s.pv !== PV) return { ...fresh(), input: s.input, log: s.log ?? [], theme: s.theme ?? 'auto', rev: s.rev ?? 0 };
