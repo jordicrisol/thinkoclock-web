@@ -29,10 +29,12 @@ function prep(features: Feature[]) {
 const LAYERS = { 2024: prep((geo as unknown as { features: Feature[] }).features), 2026: prep((geo26 as unknown as { features: Feature[] }).features) };
 export type MapYear = keyof typeof LAYERS;
 
-export interface MapValue { v: number | null; label: string; detail?: string }
+export interface MapValue { v: number | null; label: string; detail?: string; c?: string }
+export interface MapCategory { label: string; color: string }
 
-/** Mapa de coropletes seqüencial: un sol to (el color rebut), de clar a fosc, en 5 classes per quintils. */
-export function SectionMap({ values, color, legend, reverse = false, year = 2024 }: { values: Record<string, MapValue>; color: string; legend: string; reverse?: boolean; year?: MapYear }) {
+/** Mapa de coropletes seqüencial: un sol to (el color rebut), de clar a fosc, en 5 classes per quintils.
+ *  Amb `categories`, cada secció es pinta amb el color propi del seu valor (`c`) i la llegenda és de categories. */
+export function SectionMap({ values, color, legend, reverse = false, year = 2024, categories }: { values: Record<string, MapValue>; color: string; legend: string; reverse?: boolean; year?: MapYear; categories?: MapCategory[] }) {
   const { W, H, CORE, PATHS } = LAYERS[year];
   const [hover, setHover] = useState<string | null>(null);
   const [core, setCore] = useState(true);
@@ -57,7 +59,7 @@ export function SectionMap({ values, color, legend, reverse = false, year = 2024
           <defs><pattern id="nohab" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--bg)" /><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line)" strokeWidth="1.5" /></pattern></defs>
           {PATHS.map((p) => {
             const x = values[p.s];
-            const fill = x && x.v != null ? mix(op[cls(x.v)]) : 'url(#nohab)';
+            const fill = categories ? (x?.c ?? 'url(#nohab)') : x && x.v != null ? mix(op[cls(x.v)]) : 'url(#nohab)';
             return <path key={p.s} d={p.d} fill={fill} stroke="var(--bg)" strokeWidth={core ? 0.6 : 1.2} vectorEffect="non-scaling-stroke" strokeLinejoin="round"
               onMouseEnter={() => setHover(p.s)} onFocus={() => setHover(p.s)} tabIndex={x ? 0 : -1} style={{ outline: 'none', cursor: x ? 'pointer' : 'default' }} />;
           })}
@@ -71,7 +73,7 @@ export function SectionMap({ values, color, legend, reverse = false, year = 2024
       </div>
       <div className="smap-leg" aria-hidden="true">
         <span className="xs mute">{legend}</span>
-        <div>{op.map((_, i) => { const j = reverse ? n - 1 - i : i; return <span key={i}><i style={{ background: mix(op[j]) }} />{discrete ? discrete[i] : `${fmtB(edges[i])}–${fmtB(edges[i + 1])}`}</span>; })}
+        <div>{categories ? categories.map((c) => <span key={c.label}><i style={{ background: c.color }} />{c.label}</span>) : op.map((_, i) => { const j = reverse ? n - 1 - i : i; return <span key={i}><i style={{ background: mix(op[j]) }} />{discrete ? discrete[i] : `${fmtB(edges[i])}–${fmtB(edges[i + 1])}`}</span>; })}
           <span><i style={{ background: 'repeating-linear-gradient(45deg, var(--bg) 0 3px, var(--line) 3px 4.5px)', border: '1px solid var(--line)' }} />sense electors</span></div>
       </div>
     </div>

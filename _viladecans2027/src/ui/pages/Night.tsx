@@ -54,7 +54,7 @@ export function Night() {
   return (
     <>
       <header style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-        <div><p className="eb">05 · ELECTION NIGHT</p><h2 className="sec" style={{ marginTop: 6 }}>Resultats de les generals del 29N a Viladecans</h2>
+        <div><p className="eb">06 · ELECTION NIGHT</p><h2 className="sec" style={{ marginTop: 6 }}>Resultats de les generals del 29N a Viladecans</h2>
           <p className="q">Introducció manual o importació de fitxer. No hi ha cap connexió automàtica amb l'escrutini: les dades són les que s'hi introdueixen.</p></div>
       </header>
 

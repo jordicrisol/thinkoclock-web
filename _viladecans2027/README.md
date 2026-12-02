@@ -52,6 +52,8 @@ Després de `publish:page`, cal fer commit i push de `viladecans2027/index.html`
 
 **Canviar el model:** els valors per defecte són a `DEFAULT_PARAMS` (`src/engine/model.ts`). Qualsevol canvi s'ha d'anotar a `docs/DECISIONS.md` i pujar `MODEL_VERSION`.
 
+**Vot per perfils (espai Profiles):** llegeix `private/perfils-29n.json` (fora del repositori), generat pel model de perfils del projecte de Claude. Sense aquest fitxer, l'espai mostra un avís. Cal compilar i xifrar en local.
+
 **Seccions censals:** `src/data/sections-parlament2024.json` es genera des del full «mapa inteligencia electoral.xlsx» del projecte. La columna de prioritat va a `private/sections-priority.json` (fora del repositori) i només entra a la pàgina xifrada si existeix en construir.
 
 ## Fitxers de demostració

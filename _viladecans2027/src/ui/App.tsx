@@ -8,14 +8,16 @@ import { Trends } from './pages/Trends';
 import { Lab } from './pages/Lab';
 import { Geography } from './pages/Geography';
 import { Method } from './pages/Method';
+import { Profiles } from './pages/Profiles';
 
 const PAGES = [
   { id: 'overview', n: '01', label: 'Overview', C: Overview },
   { id: 'trends', n: '02', label: 'Trends', C: Trends },
   { id: 'lab', n: '03', label: 'Scenario Lab', C: Lab },
   { id: 'geography', n: '04', label: 'Geography', C: Geography },
-  { id: 'night', n: '05', label: 'Election Night', C: Night },
-  { id: 'method', n: '06', label: 'Methodology', C: Method },
+  { id: 'profiles', n: '05', label: 'Profiles', C: Profiles },
+  { id: 'night', n: '06', label: 'Election Night', C: Night },
+  { id: 'method', n: '07', label: 'Methodology', C: Method },
 ] as const;
 type PageId = (typeof PAGES)[number]['id'];
 

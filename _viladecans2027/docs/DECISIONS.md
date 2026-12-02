@@ -61,3 +61,12 @@
 | Autenticació real i repositori privat | Decisió d'allotjament | Abans d'R2 |
 | Calibrar l'efecte Olga | Taules de l'enquesta de Gesop | R2 |
 | Mode resultats municipals 2027 | Desenvolupament | R3 |
+
+
+## Espai Profiles: vot per perfils (02/12/2026)
+
+- **Què és:** estimació del vot del 29N per edat, sexe, estudis i renda, i per secció censal (seccionat INE de 2026, 49 seccions). Model multinomial sobre els baròmetres del CEO de 2026 (REO1167 i REO1169), postestratificat amb l'INE (ADRH 2024, Cens 2021) i calibrat perquè cada secció sumi el recompte real del 29N.
+- **Dades internes:** les estimacions, la tipologia i la lectura estratègica són a `private/perfils-29n.json`, fora del repositori (decisió de l'equip, 02/12/2026). Si el fitxer no hi és en compilar, la pàgina ho diu i no mostra res més.
+- **Conseqüència per publicar:** el flux «Simuladors · publicar» de GitHub compila sense `private/`. Si es torna a executar, la pàgina publicada perd aquest espai fins que es torni a xifrar en local amb el fitxer.
+- **Seccionat:** el 2026 l'INE va renumerar o redibuixar 01-002, 01-014, 01-017, 01-018 i 02-028, i va crear 01-019 i 01-020. Els canvis respecte al 2023 es calculen per unitats comparables (01-014 + 01-019; 01-018 + 01-020 + 02-028).
+- **Avís per a Geography:** la geometria de 2024 (`geo-seccions.json`) numera al revés que els resultats les seccions 01-002 i 01-017. Ho mostren l'electorat i la població de l'INE. El mapa de les eleccions de 2023 i 2024 pinta aquestes dues seccions intercanviades. Pendent de corregir.

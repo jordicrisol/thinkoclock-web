@@ -20,7 +20,7 @@ export function Method() {
   const modified = JSON.stringify(params) !== JSON.stringify(DEFAULT_PARAMS) || JSON.stringify(sim) !== JSON.stringify(DEFAULT_SIM);
   return (
     <>
-      <p className="eb">06 · DATA &amp; METHODOLOGY</p>
+      <p className="eb">07 · DATA &amp; METHODOLOGY</p>
       <section className="block" style={{ marginTop: 10 }}>
         <header><h2 className="sec">El model en una frase</h2></header>
         <div className="prose">
