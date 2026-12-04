@@ -71,6 +71,22 @@
       "activa": true,
       "estat": "Pendent del baròmetre municipal del GESOP (gener de 2027)",
       "justificacio": "Prima personal de la candidata. L'equip la vol pujar dels +2 punts del simulador. Es calibrarà amb la diferència entre la intenció de vot municipal i la general del baròmetre (model/poll.py)."
+    },
+    {
+      "id": "H5",
+      "nom": "Retirada de l'Encarna (cap de llista dels Comuns): els Comuns perden 1,5 punts",
+      "tipus": "retirada",
+      "candidatura": "COM",
+      "punts": 1.5,
+      "cap_a": "PSC",
+      "fraccio": 0.5,
+      "forquilla": [
+        1.0,
+        2.0
+      ],
+      "activa": true,
+      "estat": "Supòsit de l'equip (04/12/2026); forquilla proposada 1–2 punts, sense dada que la verifiqui",
+      "justificacio": "La cap de llista històrica dels Comuns no repeteix. Les dades no mostren una prima personal gran: el 2023 els Comuns van treure a les municipals el 40% del seu vot de les generals, dins de la mitjana dels municipis comparables (Badalona 68%, Gavà 46%, Sant Boi 29%), i 3,6 punts menys del que esperava el model. Per això es proposa una pèrdua moderada, de 1 a 2 punts (central 1,5). La meitat va al PSC (l'espai més proper) i la resta es reparteix com a abstenció."
     }
   ],
   "participacio_equip": {

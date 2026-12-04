@@ -119,6 +119,7 @@ function Sensitivity() {
 
 const HYP: { k: keyof Hypotheses; label: string; origin: string; step: number; unit: string }[] = [
   { k: 'olgaEffect', label: 'H4 · Efecte alcaldessa (punts al PSC, d’ERC, Junts i Comuns)', origin: "Hipòtesi de l'equip · pendent del GESOP", step: 0.5, unit: 'p.' },
+  { k: 'comWithdrawal', label: 'H5 · Retirada de la cap de llista dels Comuns (punts que perden; la meitat al PSC)', origin: "Hipòtesi de l'equip · forquilla 1–2 punts", step: 0.5, unit: 'p.' },
   { k: 'ercWear', label: 'H2 · Fi del desgast del mandat anterior (punts d’ERC al PSC)', origin: "Hipòtesi de l'equip", step: 0.5, unit: 'p.' },
   { k: 'acLevel', label: 'H3 · Nivell d’Aliança Catalana (de Vox i PP; 0 = model)', origin: "Hipòtesi de l'equip · ref. PxC 2011: 5,6%", step: 0.5, unit: '%' },
   { k: 'localLists', label: 'Llistes locals sense equivalent general', origin: 'Observat (2023: 4,87%)', step: 0.1, unit: '%' },
@@ -150,9 +151,9 @@ function Controls() {
       </div>
       <div className="s6">
         <h3>Hipòtesis de context</h3>
-        <p className="xs mute" style={{ margin: '4px 0 8px' }}>H1–H4: supòsits de l'equip, separats del model i desactivats per defecte (valor 0). Participació i mobilització diferencial: actives per defecte (franja de l'equip de dades i efecte estimat amb dades).</p>
+        <p className="xs mute" style={{ margin: '4px 0 8px' }}>H1–H5: supòsits de l'equip, separats del model i desactivats per defecte (valor 0). Participació i mobilització diferencial: actives per defecte (franja de l'equip de dades i efecte estimat amb dades).</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '4px 0 10px' }}>
-          <button className="btn" onClick={() => actions.teamPreset()} disabled={isTeam}>Activar les hipòtesis de l'equip (H1–H4)</button>
+          <button className="btn" onClick={() => actions.teamPreset()} disabled={isTeam}>Activar les hipòtesis de l'equip (H1–H5)</button>
           <button className="btn" onClick={() => actions.resetParams()} disabled={JSON.stringify(params) === JSON.stringify(DEFAULT_PARAMS) && JSON.stringify(sim) === JSON.stringify(DEFAULT_SIM)}>Tornar al model v2.1</button>
         </div>
         {HYP.map((h) => (

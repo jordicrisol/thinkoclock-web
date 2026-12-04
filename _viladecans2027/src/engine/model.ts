@@ -31,6 +31,8 @@ export const MODEL_FAMILIES: ModelFamily[] = ['PSC', 'ERC', 'COM', 'PP', 'VOX', 
 export interface Hypotheses {
   /** Efecte alcaldessa: punts al PSC, presos d'ERC, Junts i Comuns (màx. 60% del seu vot). Hipòtesi H4 de l'equip. */
   olgaEffect: number;
+  /** Retirada de la cap de llista dels Comuns: punts que perden els Comuns; la meitat va al PSC i la resta, a l'abstenció. Hipòtesi H5. */
+  comWithdrawal: number;
   /** Fi del desgast del mandat anterior: punts que passen d'ERC al PSC. Hipòtesi H2 de l'equip. */
   ercWear: number;
   /** Nivell d'Aliança Catalana (% vàlids), pres de Vox i PP. 0 = el que dona el model. Hipòtesi H3 de l'equip. */
@@ -60,12 +62,12 @@ export const DEFAULT_PARAMS: ModelParams = {
     runs: runs[f] ?? false,
   }])) as Record<ModelFamily, FamilyParam>,
   hypotheses: {
-    olgaEffect: 0, ercWear: 0, acLevel: 0, localLists: 4.87,
+    olgaEffect: 0, comWithdrawal: 0, ercWear: 0, acLevel: 0, localLists: 4.87,
     turnout: TEAM_T.central, turnoutBand: (TEAM_T.maxim - TEAM_T.minim) / 2, turnoutEffect: MOTOR.mobilitzacio.elasticitat,
   },
 };
 
-/** Preset amb les hipòtesis de context de l'equip (H1–H4 de config/viladecans.json). No és el model. */
+/** Preset amb les hipòtesis de context de l'equip (H1–H5 de config/viladecans.json). No és el model. */
 export function teamPreset(): ModelParams {
   const p: ModelParams = structuredClone(DEFAULT_PARAMS);
   for (const h of MOTOR.hipotesis_context as { id: string; activa?: boolean; valor?: number; punts?: number; objectiu?: number }[]) {
@@ -74,6 +76,7 @@ export function teamPreset(): ModelParams {
     if (h.id === 'H2' && h.punts != null) p.hypotheses.ercWear = h.punts;
     if (h.id === 'H3' && h.objectiu != null) p.hypotheses.acLevel = h.objectiu;
     if (h.id === 'H4' && h.punts != null) p.hypotheses.olgaEffect = h.punts;
+    if (h.id === 'H5' && h.punts != null) p.hypotheses.comWithdrawal = h.punts;
   }
   return p;
 }
@@ -166,10 +169,17 @@ export function project(input: GeneralInput, params: ModelParams = DEFAULT_PARAM
   const k = (100 - blank) / total;
   for (const f in m) m[f as FamilyId]! *= k;
   steps.push({ label: 'Normalització (Cs, CUP i absents)', psc: m.PSC ?? 0 });
-  // Hipòtesis de context de l'equip (H2, H3, H4), en aquest ordre. Desactivades per defecte.
+  // Hipòtesis de context de l'equip (H2, H3, H4, H5), en aquest ordre. Desactivades per defecte.
   if (H.ercWear) shift(m, 'PSC', H.ercWear, ['ERC']);
   if (H.acLevel > 0 && params.families.AC.runs) shift(m, 'AC', H.acLevel - (m.AC ?? 0), ['VOX', 'PP']);
   if (H.olgaEffect) shift(m, 'PSC', H.olgaEffect, ['ERC', 'JUN', 'COM']);
+  if (H.comWithdrawal && (m.COM ?? 0) > 0) {
+    // Els Comuns perden punts: la meitat va al PSC; l'altra meitat és abstenció (es reparteix proporcionalment en renormalitzar).
+    const lost = Math.min(H.comWithdrawal, 0.6 * m.COM!);
+    m.COM! -= lost; m.PSC = (m.PSC ?? 0) + lost / 2;
+    const tot = Object.values(m).reduce((a, b) => a + (b ?? 0), 0), kk = (100 - blank) / tot;
+    for (const f in m) m[f as FamilyId]! *= kk;
+  }
   steps.push({ label: 'Hipòtesis de context', psc: m.PSC ?? 0 });
   mobilise(m, H.turnoutEffect * (TURNOUT_REF - H.turnout));
   steps.push({ label: 'Mobilització diferencial', psc: m.PSC ?? 0 });

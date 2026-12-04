@@ -69,6 +69,16 @@ def apply(h: dict, model, t, fam, others):
     if k == 'nivell':  # porta una candidatura a un % objectiu, prenent/cedint vots de les fonts indicades
         cur = fam.get(h['candidatura'], 0)
         return _shift(fam, others, h['candidatura'], h['objectiu'] - cur, h['des_de'])
+    if k == 'retirada':  # una candidatura perd `punts`: una fracció va a `cap_a` i la resta es reparteix (abstenció)
+        f = dict(fam); o = list(others); c = h['candidatura']
+        lost = min(h['punts'], 0.6 * f.get(c, 0))
+        f[c] -= lost
+        f[h['cap_a']] = f.get(h['cap_a'], 0) + h.get('fraccio', 0.5) * lost
+        rest = lost * (1 - h.get('fraccio', 0.5))
+        tot = sum(f.values()) + sum(o)
+        f = {kk: v * (tot + rest) / tot for kk, v in f.items()}
+        o = [v * (tot + rest) / tot for v in o]
+        return f, o
     raise ValueError(k)
 
 

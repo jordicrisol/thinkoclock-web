@@ -99,6 +99,16 @@ describe('Motor estadístic v2.1', () => {
     expect(t.hypotheses.olgaEffect).toBeGreaterThan(0);
     expect(t.families.PSC.beta).toBeLessThan(DEFAULT_PARAMS.families.PSC.beta);
   });
+  it("H5: els Comuns perden els punts indicats i la meitat va al PSC", () => {
+    const a = project(inputFromElection('G2023'), neutral);
+    const p = JSON.parse(JSON.stringify(neutral)); p.hypotheses.comWithdrawal = 2;
+    const b = project(inputFromElection('G2023'), p);
+    expect(b.shares.COM!).toBeLessThan(a.shares.COM! - 1.8);
+    expect(b.shares.PSC!).toBeGreaterThan(a.shares.PSC! + 0.9);
+    expect(Object.values(b.shares).reduce((x, y) => x + (y ?? 0), 0) + b.blank).toBeCloseTo(100, 6);
+    expect(DEFAULT_PARAMS.hypotheses.comWithdrawal).toBe(0);
+    expect(teamPreset().hypotheses.comWithdrawal).toBe(1.5);
+  });
   it('participació per defecte: franja de l\'equip de dades (49–53%)', () => {
     expect(DEFAULT_PARAMS.hypotheses.turnout).toBe(51);
     expect(DEFAULT_PARAMS.hypotheses.turnoutBand).toBe(2);
