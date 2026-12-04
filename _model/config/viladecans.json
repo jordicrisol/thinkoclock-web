@@ -2,5 +2,6 @@
   "nom": "Viladecans",
   "unions_seccions": [["02-028", "01-018"]],
   "nota_unions": "El 2026 l'INE va redibuixar 01-018, 01-020 i 02-028 (DECISIONS.md del simulador): es comparen en conjunt.",
-  "oferta2027": {"PSC": true, "ERC": true, "COM": true, "PP": true, "VOX": true, "JUN": true, "CS": false, "CUP": false}
+  "oferta2027": {"PSC": true, "PP": true, "COM": true, "VOX": true, "ERC": true, "JUN": true, "ALH": true, "AC": true, "CS": false, "CUP": false},
+  "nota_oferta": "Candidatures confirmades per l'equip (04/12/2026): PSC, PP, Comuns, Vox, ERC, Junts, Alhora, Aliança Catalana i altres (llistes locals)."
 }

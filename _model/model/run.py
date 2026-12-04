@@ -81,7 +81,9 @@ def main(slugs=None):
     blocks, pool = error_blocks(bt, SELECTED)
     rng = np.random.default_rng(SEED)
     resum = {}
-    for slug in slugs or municipalities():
+    # Projecció 2027 només on hi ha el recompte del 29N (dades29n/); la resta de municipis només entrenen el model
+    slugs = slugs or [m for m in municipalities() if 'G20261' in load(m)['eleccions']]
+    for slug in slugs:
         t = target_rows(P, slug)
         n_seats = int(P[(P.mun == slug) & (P.year == 2023)].n_seats.iloc[0])
         pt = assemble(t, model.predict(t)); pt_seats = seats_of(pt, n_seats)
@@ -131,7 +133,7 @@ def main(slugs=None):
         participacio=dict(kappa=round(kappa, 4), residus=[round(float(x), 3) for x in t_err]),
     ), open(os.path.join(OUT, 'motor_parametres.json'), 'w'), ensure_ascii=False)
     from . import scenarios
-    for slug in (slugs or municipalities()):
+    for slug in slugs:
         scenarios.run(model, P, bt, slug, scale, SELECTED).to_csv(os.path.join(OUT, f'escenaris_condicionals_{slug}.csv'), index=False)
     json.dump(dict(model=SELECTED, escala=scale, kappa_participacio=kappa, matriu=mat.reset_index().to_dict('records')),
               open(os.path.join(OUT, 'resum_motor.json'), 'w'), ensure_ascii=False, indent=1, default=float)

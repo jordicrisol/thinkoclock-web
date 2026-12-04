@@ -75,6 +75,8 @@ def load(slug: str) -> dict:
         fam = defaultdict(int)
         for c in j['candidatures']:
             f = c.get('familia') or 'OTH'
+            if (c.get('nom') or '').strip().lower() == 'alhora':
+                f = 'ALH'
             fam[f if f in FAMILIES else 'OTH'] += c.get('vots') or 0
         cand = sum(fam.values())
         out['eleccions']['G20261'] = dict(id='G20261', tipus='G', t=tkey('G20261'), cens=j['cens'], votants=j['votants'],

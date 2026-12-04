@@ -2,7 +2,7 @@
 
 Model de projecció de les municipals de 2027, comú per a tots els simuladors del repositori. Substitueix el
 motor exploratori v1.0 (β fixes per partit + ajustos manuals) per un model **estimat i validat fora de mostra**
-amb 8 municipis × 10 municipals (1987–2023).
+amb 12 municipis × 10 municipals (1987–2023): Viladecans, Gavà, Sant Boi, Cornellà, Esplugues, Badalona, Granollers, Lleida, Manresa, Mollet, Reus i Roses. El Prat i Castelldefels se n’exclouen per decisió de l’equip (comportament no comparable).
 
 ## Execució
 

@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import RidgeCV
 
-FAMS = ['PSC', 'ERC', 'JUN', 'COM', 'PP', 'CS', 'VOX', 'CUP']
+FAMS = ['PSC', 'ERC', 'JUN', 'COM', 'PP', 'CS', 'VOX', 'CUP', 'AC', 'ALH']
 
 
 def _f(x, d=0.0):
@@ -78,10 +78,10 @@ class G_SimuladorActual(Base):
     RATIO = {'PSC': .9, 'ERC': 1.5, 'COM': .6, 'PP': .65, 'VOX': .95, 'JUN': 1.1, 'CS': .8, 'CUP': .8}
 
     def entry_pred(self, r):
-        return self.RATIO[r.fam] * _f(r.g)
+        return self.RATIO.get(r.fam, 0.9) * (_f(r.g) or _f(r.a))
 
     def pred_row(self, r):
-        return r.m_prev + self.BETA[r.fam] * r.dgn
+        return r.m_prev + self.BETA.get(r.fam, 0.9) * r.dgn
 
 
 class S_Swing(Base):

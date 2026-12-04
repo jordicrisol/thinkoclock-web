@@ -1,4 +1,4 @@
 escenari,PSC_pct,PSC_regidors,PSC_p10,PSC_p90,prob_majoria,repartiment
-Central (model S2),21.2,7,4,10,0.005,PSC 7 · ERC 5 · JUN 5 · VOX 4 · PP 3 · REST 3
-Pendent propi del PSC al municipi (β=0.19),23.0,8,5,11,0.013,PSC 8 · ERC 5 · JUN 4 · VOX 4 · PP 3 · REST 3
-Central + hipòtesi equip: efecte alcaldessa +2 (d'ERC i Junts),23.2,8,5,11,0.017,PSC 8 · ERC 5 · JUN 4 · VOX 4 · PP 3 · REST 3
+Central (model S2),20.9,7,4,9,0.002,PSC 7 · ERC 5 · JUN 5 · VOX 4 · PP 3 · REST 3
+Pendent propi del PSC al municipi (β=0.19),23.0,8,5,10,0.006,PSC 8 · ERC 5 · JUN 4 · VOX 4 · PP 3 · REST 3
+Central + hipòtesi equip: efecte alcaldessa +2 (d'ERC i Junts),22.9,8,5,10,0.005,PSC 8 · ERC 5 · JUN 4 · VOX 4 · PP 3 · REST 3

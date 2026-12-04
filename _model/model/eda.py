@@ -71,7 +71,8 @@ def main():
     for fn in (figures.comparacio_models, figures.errors_per_any, figures.observat_estimat, figures.residus, figures.calibratge):
         fn()
     for m in municipalities():
-        figures.projeccio(m)
+        if os.path.exists(os.path.join(OUT, f'projeccio2027_{m}.json')):
+            figures.projeccio(m)
 
 
 if __name__ == '__main__':

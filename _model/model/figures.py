@@ -13,8 +13,8 @@ INK, INK2, GRID = '#191919', '#666666', '#e6e6e6'
 BLUE, ORANGE, AQUA, GRAY = '#257de0', '#f47230', '#00b894', '#b4b4b4'
 # Colors d'identitat dels partits: els mateixos del simulador (families.ts), per coherència amb l'eina
 PARTY = {'PSC': '#d8102a', 'ERC': '#e09b00', 'COM': '#7a3d9c', 'PP': '#1f63c6', 'VOX': '#4f9a2c', 'JUN': '#138f8c',
-         'CS': '#e8622a', 'CUP': '#b59b00', 'REST': '#8a8780'}
-NAME = {'PSC': 'PSC', 'ERC': 'ERC', 'COM': 'Comuns', 'PP': 'PP', 'VOX': 'Vox', 'JUN': 'Junts', 'CS': 'Cs', 'CUP': 'CUP', 'REST': 'Altres llistes'}
+         'CS': '#e8622a', 'CUP': '#b59b00', 'AC': '#3b4a5e', 'ALH': '#6b7f8e', 'REST': '#8a8780'}
+NAME = {'PSC': 'PSC', 'ERC': 'ERC', 'COM': 'Comuns', 'PP': 'PP', 'VOX': 'Vox', 'JUN': 'Junts', 'CS': 'Cs', 'CUP': 'CUP', 'AC': 'Aliança Cat.', 'ALH': 'Alhora', 'REST': 'Altres llistes'}
 SEL = 'S2 · Swing generals + autonòmiques'
 
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.edgecolor': GRID, 'axes.labelcolor': INK2,
@@ -102,7 +102,7 @@ def projeccio(slug='viladecans'):
         ax.scatter(c[f]['pct'], y, s=60, color=PARTY[f], edgecolor='white', lw=2, zorder=3)
         ax.text(c[f]['pct_p90'] + .8, y, f"{c[f]['pct']:.1f}%  ({c[f]['pct_p10']:.0f}–{c[f]['pct_p90']:.0f})", va='center', fontsize=8, color=INK)
     ax.set_yticks(range(len(fams)), [NAME[f] for f in reversed(fams)]); ax.set_xlim(0, 55); ax.grid(axis='y', visible=False)
-    ax.axvline(5, color=INK2, lw=.8, ls=(0, (2, 2))); ax.text(5.3, -.75, 'barrera 5%', fontsize=7, color=INK2)
+    ax.axvline(5, color=INK2, lw=.8, ls=(0, (2, 2))); ax.text(5.3, len(fams) - .55, 'barrera 5%', fontsize=7, color=INK2)
     ax.set_xlabel('% sobre vots vàlids · punt = estimació central · barra = interval predictiu del 80%')
     ax.set_title(f"{p['municipi']} 2027 · estimació del model S2", loc='left')
     _save(fig, f'06_projeccio_{slug}.png')
