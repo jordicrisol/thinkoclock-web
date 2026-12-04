@@ -39,7 +39,7 @@ export function StatusBar() {
       {live && input.scrutinized != null && <span>Escrutat: <b className="num">{String(input.scrutinized).replace('.', ',')}%</b></span>}
       {live && <span>Actualitzat: {dateTime(input.updatedAt)}</span>}
       {!live && <span>Es mostra la referència: <b>generals 23J 2023</b> traduïdes a municipals.</span>}
-      <span className="badge b-est">Resultat estimat · model exploratori v{MODEL_VERSION}</span>
+      <span className="badge b-est">Resultat estimat · motor estadístic v{MODEL_VERSION}</span>
       <a className="ctrl small" href="#night" style={{ marginLeft: 'auto' }}>{live ? 'Editar dades' : 'Introduir resultats del 29N'} →</a>
     </div>
   );
@@ -82,7 +82,7 @@ export function App() {
       <footer className="ft">
         <div className="wrap">
           <span><span className="logo"><b>THINK</b><i /><span>O'CLOCK</span></span> &nbsp;A Think O'Clock product</span>
-          <span>Eina d'escenaris. No és una enquesta ni un resultat oficial. Model exploratori v{MODEL_VERSION}.</span>
+          <span>Eina d'escenaris. No és una enquesta ni un resultat oficial. Motor estadístic v{MODEL_VERSION}.</span>
         </div>
       </footer>
     </>

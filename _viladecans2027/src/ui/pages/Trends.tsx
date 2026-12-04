@@ -96,7 +96,7 @@ export function Trends() {
           <p className="q">A les generals, el PSC ha anat del 24% al 43% a Viladecans. A les municipals s'ha quedat entre el 38% i el 40%. Línia contínua: dades oficials. Línia de punts: resultat introduït del 29N i estimació municipal 2027 amb la seva forquilla.</p></div>
           <div className="legend"><span><i style={{ background: 'var(--ink2)' }} />Generals</span><span><i style={{ background: color('PSC') }} />Municipals</span></div></header>
         <GenMun />
-        <p className="src">Fonts: Dades Obertes de Catalunya (Generalitat); generals 2023, Ministeri de l'Interior (amb vot exterior). Generals 2015 = 20D; 2019 = 28A (la més propera a les municipals de maig). Estimació: model exploratori v1.0.</p>
+        <p className="src">Fonts: Dades Obertes de Catalunya (Generalitat); generals 2023, Ministeri de l'Interior (amb vot exterior). Generals 2015 = 20D; 2019 = 28A (la més propera a les municipals de maig). Estimació: motor estadístic v2.0.</p>
       </section>
 
       <section className="block">

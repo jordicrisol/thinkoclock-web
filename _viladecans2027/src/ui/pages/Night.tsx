@@ -11,7 +11,7 @@ const guessFamily = (name: string): FamilyId => {
   const n = name.toLowerCase();
   if (/psc|psoe/.test(n)) return 'PSC'; if (/erc|esquerra/.test(n)) return 'ERC'; if (/vox/.test(n)) return 'VOX';
   if (/\bpp\b|popular/.test(n)) return 'PP'; if (/sumar|comuns|frente|podem/.test(n)) return 'COM'; if (/junts/.test(n)) return 'JUN';
-  if (/cup/.test(n)) return 'CUP'; if (/ciutadans|ciudadanos|c's|\bcs\b/.test(n)) return 'CS'; if (/aliança|alianca/.test(n)) return 'AC';
+  if (/cup/.test(n)) return 'CUP'; if (/ciutadans|ciudadanos|c's|\bcs\b/.test(n)) return 'CS'; if (/aliança|alianca/.test(n)) return 'AC'; if (/alhora/.test(n)) return 'ALH';
   return 'ALT';
 };
 

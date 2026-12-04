@@ -34,7 +34,7 @@ export function Overview() {
   const c = useComputed();
   const status = useStore((s) => s.input.status);
   const color = useColor();
-  const turnout = useStore((s) => s.params.hypotheses.turnoutRatio);
+  const turnout = useStore((s) => s.params.hypotheses.turnout);
   const p = c.proj.seats.PSC ?? 0, f = c.sim.forks.PSC!, d = p - 12;
   const STATUS = { empty: 'Sense dades', demo: 'escenari de demostració', provisional: 'dades provisionals', definitive: 'dades definitives' } as const;
   const fams = SEAT_ORDER.filter((k) => k !== 'LOC').filter((k) => (c.proj.shares[k] ?? 0) > 0.3 || M23_SEATS[k]).sort((a, b) => (c.proj.shares[b] ?? 0) - (c.proj.shares[a] ?? 0));
@@ -105,7 +105,7 @@ export function Overview() {
             </tbody>
           </table>
         </div>
-        <p className="src">Vots estimats amb una participació municipal del {Math.round(turnout * 100)}% dels votants de les generals. Ple de 2023: resultats oficials definitius.</p>
+        <p className="src">Vots estimats amb una participació municipal del {String(turnout).replace('.', ',')}% del cens (model de participació del motor v2.0). Ple de 2023: resultats oficials definitius.</p>
       </section>
     </>
   );

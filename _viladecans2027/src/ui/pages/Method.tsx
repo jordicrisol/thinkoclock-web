@@ -1,23 +1,25 @@
-import { ALL_ELECTIONS, PAIRS, byId, familyShares } from '../../data/elections';
+import { ALL_ELECTIONS, familyShares } from '../../data/elections';
 import { FAMILIES, EQUIVALENCES, type FamilyId } from '../../data/families';
 import { DEFAULT_PARAMS, MODEL_VERSION } from '../../engine/model';
 import { DEFAULT_SIM } from '../../engine/simulate';
+import MOTOR from '../../data/motor.json';
 import { useStore } from '../../state/store';
 import { pct, fmt, useColor } from '../format';
 
-// Correlacions descriptives calculades a partir de les dades (n = 3, no significatives)
-function stats(f: FamilyId) {
-  const pts = PAIRS.map(([g, m]) => [familyShares(byId(g))[f], familyShares(byId(m))[f]] as const).filter(([x, y]) => x != null && y != null) as [number, number][];
-  const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
-  const sxy = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0), sxx = pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), syy = pts.reduce((a, p) => a + (p[1] - my) ** 2, 0);
-  return { n, r: n > 2 ? sxy / Math.sqrt(sxx * syy) : null, slope: n > 1 ? sxy / sxx : null, ratios: pts.map(([x, y]) => y / x) };
-}
-const d2 = (x: number | null) => (x == null ? '–' : x.toFixed(2).replace('.', ','));
+const d2 = (x: number | null | undefined) => (x == null ? '–' : x.toFixed(2).replace('.', ','));
+
+/** Matriu comparativa de la validació retrospectiva (12 municipis, municipals 1995–2023). Font: _model/sortida/matriu_models.csv */
+const MATRIX: [string, number, number, number][] = [
+  ['S2 · Swing generals + autonòmiques (motor v2.0)', 3.32, 2.9, 27],
+  ['G · Simulador v1.0 (β fixes, sense efecte Olga)', 3.67, 3.4, 21],
+  ['A · Repetir la municipal anterior', 3.99, 3.8, 17],
+];
 
 export function Method() {
   const color = useColor();
   const params = useStore((s) => s.params), sim = useStore((s) => s.sim);
   const modified = JSON.stringify(params) !== JSON.stringify(DEFAULT_PARAMS) || JSON.stringify(sim) !== JSON.stringify(DEFAULT_SIM);
+  const H = MOTOR.hipotesis_context as { id: string; nom: string; estat: string; justificacio: string }[];
   return (
     <>
       <p className="eb">07 · DATA &amp; METHODOLOGY</p>
@@ -25,54 +27,46 @@ export function Method() {
         <header><h2 className="sec">El model en una frase</h2></header>
         <div className="prose">
           <p style={{ fontSize: 18 }}><span className="code">Municipal 2027 = Municipal 2023 + β × (Generals 29N − Generals 23J)</span></p>
-          <p>És un <b>model exploratori</b>: tradueix un resultat de generals a un escenari municipal a partir de com s'han relacionat totes dues eleccions a Viladecans el 2015, el 2019 i el 2023. <b>No és una predicció estadística validada.</b> Amb tres parells d'eleccions, cap correlació és estadísticament significativa.</p>
-          <p>Ordre de càlcul: (1) percentatges de les generals sobre vots vàlids, amb els ajustos del 29N; (2) aplicació de β per espai; (3) llistes locals fixes; (4) normalització al 100% dels vàlids (blanc inclòs); (5) hipòtesi de l'efecte Olga; (6) repartiment D'Hondt de 25 regidors amb barrera del 5%.</p>
+          <p>Motor estadístic <b>v{MODEL_VERSION}</b>. Els β no s'han fixat a mà: s'han estimat amb 12 municipis (Viladecans, Gavà, Sant Boi, Cornellà, Esplugues, Badalona, Granollers, Lleida, Manresa, Mollet, Reus i Roses) i 11 municipals, i s'han triat entre 17 models perquè és el que menys s'equivoca en eleccions que no ha vist. Al conjunt, al vot municipal hi arriben uns 6 de cada 10 punts del canvi a les generals, amb molta variació entre cicles.</p>
+          <p>Ordre de càlcul: (1) percentatges de les generals sobre vots vàlids; ERC i Comuns del 29N com a bloc (Podem anava amb ERC); (2) β per espai i ràtio d'entrada per a les candidatures noves (Aliança Catalana i Alhora); (3) llistes locals al % de 2023; (4) normalització al 100% dels vàlids (blanc inclòs); (5) hipòtesis de context de l'equip, només si s'activen; (6) D'Hondt de 25 regidors amb barrera del 5%.</p>
           {modified && <p className="callout">Ara mateix el model té <b>paràmetres modificats</b> respecte de la v{MODEL_VERSION} (Scenario Lab). Tots els resultats del producte els fan servir.</p>}
         </div>
       </section>
 
       <section className="block">
-        <header><div><h2 className="sec">Relacions observades i coeficients</h2><p className="q">Vot municipal respecte del vot general a Viladecans, per espai. Calculat a partir de les dades oficials.</p></div></header>
+        <header><div><h2 className="sec">Validació fora de mostra</h2><p className="q">Per a cada municipal de 1995 a 2023, el model s'entrena només amb les eleccions anteriors i s'avalua amb el resultat real.</p></div></header>
         <div className="scroll"><table className="tbl" style={{ minWidth: 640 }}>
-          <thead><tr><th>Espai</th><th>n</th><th>r de Pearson</th><th>Pendent</th><th>Ràtio M/G (2015 · 2019 · 2023)</th><th>β v{MODEL_VERSION}</th></tr></thead>
-          <tbody>{(['PSC', 'ERC', 'COM', 'PP', 'VOX', 'JUN'] as FamilyId[]).map((f) => { const s = stats(f); return (
-            <tr key={f}><td><span className="dot" style={{ background: color(f) }} />{FAMILIES[f].short}</td><td>{s.n}</td><td>{d2(s.r)}</td><td>{d2(s.slope)}</td><td>{s.ratios.map((x) => d2(x)).join(' · ')}</td><td><b>{d2(DEFAULT_PARAMS.families[f as keyof typeof DEFAULT_PARAMS.families].beta)}</b></td></tr>); })}</tbody>
+          <thead><tr><th>Model</th><th>Error mitjà (punts)</th><th>Regidors mal assignats per ple</th><th>Encert exacte de la 1a força</th></tr></thead>
+          <tbody>{MATRIX.map(([n, e, s, h]) => <tr key={n}><td style={{ textAlign: 'left' }}>{n}</td><td>{d2(e)}</td><td>{String(s).replace('.', ',')}</td><td>{h}%</td></tr>)}</tbody>
         </table></div>
-        <p className="src">Totes les eleccions són oficials i completes (Generalitat; generals 2023 de l'Interior, amb vot exterior). Vox no es va presentar el 2015 i Cs no ho va fer a les generals 2023, per això en aquests espais n és menor. Els β s'han fixat a partir dels pendents observats, arrodonits cap a la prudència. ERC: el vot municipal es va estancar entre 2019 (17,8%) i 2023 (19,0%) mentre a les generals queia del 12,4% al 8,1%.</p>
+        <p className="src">A Viladecans, el motor v2.0 va sobreestimar el PSC +3,2 punts el 2019 i +8,5 el 2023 (les autonòmiques de 2021 l'havien disparat); el v1.0, +3,3 i +1,1. Informe complet: «Viladecans 2027 · Revisió del model estadístic» i _model/ al repositori.</p>
       </section>
 
       <section className="block">
-        <header><div><h2 className="sec">Hipòtesis manuals</h2><p className="q">Paràmetres del briefing original que no surten de les dades oficials. Es poden modificar al Scenario Lab, però el valor de referència no canvia sense registrar-ho.</p></div></header>
+        <header><div><h2 className="sec">Coeficients</h2><p className="q">β: part del canvi a les generals que arriba a les municipals. Ràtio: vot municipal / vot supramunicipal per a candidatures que es presenten per primer cop.</p></div></header>
+        <div className="scroll"><table className="tbl" style={{ minWidth: 520 }}>
+          <thead><tr><th>Espai</th><th>β v{MODEL_VERSION}</th><th>Ràtio d'entrada</th><th>Es presenta el 2027</th></tr></thead>
+          <tbody>{(Object.keys(DEFAULT_PARAMS.families) as (keyof typeof DEFAULT_PARAMS.families)[]).map((f) => { const p = DEFAULT_PARAMS.families[f]; return (
+            <tr key={f}><td><span className="dot" style={{ background: color(f as FamilyId) }} />{FAMILIES[f as FamilyId].short}</td><td>{d2(p.beta)}</td><td>{d2(p.ratio)}</td><td>{p.runs ? 'Sí' : 'No'}</td></tr>); })}</tbody>
+        </table></div>
+        <p className="src">Oferta confirmada per l'equip (04/12/2026): PSC, PP, Comuns, Vox, ERC, Junts, Alhora, Aliança Catalana i altres. Aliança no té cap dada municipal a Viladecans: la seva estimació (ràtio × Parlament 2024, 1,4%) és la més feble.</p>
+      </section>
+
+      <section className="block">
+        <header><div><h2 className="sec">Hipòtesis de context de l'equip</h2><p className="q">No formen part del model i estan desactivades per defecte. Al Scenario Lab es poden activar totes alhora o una a una.</p></div></header>
         <div className="scroll"><table className="tbl" style={{ minWidth: 640 }}>
-          <thead><tr><th>Hipòtesi</th><th>Valor v{MODEL_VERSION}</th><th style={{ textAlign: 'left' }}>Origen</th><th style={{ textAlign: 'left' }}>Efecte</th></tr></thead>
-          <tbody>
-            <tr><td>Efecte Olga</td><td>+2 punts</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Lectura de l'equip: vot de canvi que captava ERC i catalanisme de centre</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Alt. Es pren d'ERC i Junts fins al 50% del seu vot</td></tr>
-            <tr><td>Podemos dins ERC</td><td>3 punts</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Pacte ERC–Podem per al 29N; Podemos 5,3% al Prat a les europees 2024</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Mitjà. Passa d'ERC a l'espai Comuns abans del model</td></tr>
-            <tr><td>Exvotants CUP dins ERC</td><td>148 vots</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>60% dels 246 vots de la CUP el 23J</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Mínim (&lt; 0,1 punts)</td></tr>
-            <tr><td>Cs, CUP, Aliança Catalana</td><td>No es presenten</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Previsió per al 2027</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>El 3,4% de Cs es reparteix en normalitzar</td></tr>
-            <tr><td>Llistes locals</td><td>4,9%</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Observat el 2023 (4,87%)</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Compten per a la barrera; sense escons</td></tr>
-          </tbody></table></div>
+          <thead><tr><th>Hipòtesi</th><th style={{ textAlign: 'left' }}>En què es basa</th><th style={{ textAlign: 'left' }}>Estat</th></tr></thead>
+          <tbody>{H.map((h) => <tr key={h.id}><td style={{ textAlign: 'left', whiteSpace: 'normal' }}><b>{h.id}</b> · {h.nom}</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>{h.justificacio}</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>{h.estat}</td></tr>)}</tbody>
+        </table></div>
       </section>
 
       <section className="block">
         <header><h2 className="sec">Simulació i incertesa</h2></header>
         <div className="prose">
-          <p>{fmt(DEFAULT_SIM.n)} simulacions Monte Carlo amb llavor configurable ({DEFAULT_SIM.seed}). A cada simulació s'afegeix un error al vot municipal estimat i es torna a fer el repartiment:</p>
-          <ul style={{ paddingLeft: 18 }}>
-            <li>PSC: error normal, σ = {String(DEFAULT_SIM.sigmaPSC).replace('.', ',')} punts (l'error màxim observat a la prova cap enrere, ±3,2, amb marge).</li>
-            <li>ERC: {String(DEFAULT_SIM.ercCorr).replace('.', ',')} × error del PSC + error normal σ = {String(DEFAULT_SIM.sigmaERC).replace('.', ',')}. A la prova cap enrere, el model fallava en sentit contrari per al PSC i l'ERC.</li>
-            <li>Resta: error normal σ = {String(DEFAULT_SIM.otherA).replace('.', ',')} + {String(DEFAULT_SIM.otherB).replace('.', ',')} × percentatge de la candidatura.</li>
-            <li>Un espai per sota del 0,05% desapareix; després es renormalitza al 100%. La barrera del 5% s'aplica a cada simulació.</li>
-          </ul>
-          <p><b>Forquilla</b> = percentils 10 i 90 dels escenaris simulats (80% central). <b>Terminologia:</b> «percentatge d'escenaris simulats amb majoria absoluta». No és una probabilitat electoral calibrada.</p>
-          <p>Paràmetres actuals: σ PSC {String(sim.sigmaPSC).replace('.', ',')} · correlació ERC {String(sim.ercCorr).replace('.', ',')} · {fmt(sim.n)} simulacions · llavor {sim.seed}.</p>
-        </div>
-      </section>
-
-      <section className="block">
-        <header><h2 className="sec">Prova cap enrere</h2></header>
-        <div className="prose">
-          <p>Aplicant el model sense hipòtesis manuals a eleccions conegudes (municipal anterior + β × canvi a les generals), l'error del PSC ha estat de −1,2 punts (2019) i +2,9 punts (2023); el de l'ERC, de −6,0 i −2,3 punts (el model el subestima: té un vot local propi); el dels Comuns, de −1,3 i +0,5 punts. Validació automàtica (tests): el motor D'Hondt reprodueix exactament els plens de 2015 i 2023 a partir dels vots oficials, i amb el 23J sense hipòtesis el model torna les municipals de 2023.</p>
+          <p>{fmt(DEFAULT_SIM.n)} simulacions amb llavor configurable ({DEFAULT_SIM.seed}). Cada simulació pren el conjunt d'errors que el model va cometre en un municipi i una municipal del passat i l'aplica a l'estimació. Així es conserva com es mouen els partits entre ells i la mida real dels errors. Després es renormalitza i es torna a fer el repartiment amb la barrera del 5%.</p>
+          <p>Els errors s'escalen amb la mida de cada candidatura. Factor d'escala calibrat ({String(DEFAULT_SIM.scale).replace('.', ',')}): a la validació, els intervals del 80% van contenir el resultat real en el 81% dels casos (regidors: 90%).</p>
+          <p><b>Forquilla</b> = percentils 10 i 90 dels escenaris simulats. <b>Terminologia:</b> «percentatge d'escenaris simulats amb majoria absoluta», no una probabilitat de guanyar.</p>
+          <p>Paràmetres actuals: escala {String(sim.scale).replace('.', ',')} · {fmt(sim.n)} simulacions · llavor {sim.seed}. Participació: {String(params.hypotheses.turnout).replace('.', ',')}% del cens (model T1; interval del 80%: {String(MOTOR.participacio.p10).replace('.', ',')}–{String(MOTOR.participacio.p90).replace('.', ',')}%).</p>
         </div>
       </section>
 
@@ -88,20 +82,19 @@ export function Method() {
         <section className="block s6">
           <header><h2 className="sec">Limitacions</h2></header>
           <ul className="prose" style={{ paddingLeft: 18 }}>
-            <li>Només tres parells general–municipal. Correlacions descriptives.</li>
-            <li>β calibrats amb les mateixes eleccions de la prova (dins de la mostra).</li>
-            <li>Municipals 2019 incompletes (PP, Vox, Junts).</li>
-            <li>Comuns tractats com un bloc tot i les llistes separades el 2015 i el 2019.</li>
-            <li>L'efecte de la candidatura de 2027 és un paràmetre manual.</li>
-            <li>No preveu llistes noves ni canvis de candidatura d'altres partits.</li>
-            <li>Sense geometries censals: no hi ha mapa.</li>
+            <li>Només 5 cicles amb generals noves entre dues municipals; el trasvàs varia molt d'un cicle a l'altre.</li>
+            <li>La pujada de participació del 29N (+13,5 punts) supera el màxim observat (+9,9).</li>
+            <li>ERC i Podem van junts el 29N: es tracten com a bloc amb els Comuns.</li>
+            <li>Els efectes de candidatura no es poden identificar amb aquestes dades (enquesta del GESOP pendent).</li>
+            <li>La sèrie pròpia del PSC de Viladecans indica un trasvàs menor (0,06 ± 0,35), però no és distingible de la mitjana.</li>
           </ul>
         </section>
         <section className="block s6">
           <header><h2 className="sec">Versions del model</h2></header>
           <table className="tbl"><tbody>
-            <tr><td><b>v1.0</b> · 28/11/2026</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Motor independent i testat. β ERC 0,25 (estancament). Efecte Olga +2 (ERC i Junts). Podemos i CUP dins ERC. Correcció PSC→ERC retirada.</td></tr>
-            <tr><td>v0 · 28/11/2026</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Simulador inicial (pàgina única). Correcció de biaix de 2,5 punts PSC→ERC, retirada perquè tractava com a creixement la resistència del vot municipal d'ERC.</td></tr>
+            <tr><td><b>v2.0</b> · 04/12/2026</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Motor estimat i validat fora de mostra (12 municipis). Incertesa empírica calibrada. Hipòtesis de l'equip separades i desactivades per defecte. Aliança Catalana i Alhora a l'oferta.</td></tr>
+            <tr><td>v1.0 · 28/11/2026</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>β fixes a mà (PSC 0,10). Efecte Olga +2. Podemos i CUP dins ERC. σ PSC 3,5 punts.</td></tr>
+            <tr><td>v0 · 28/11/2026</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>Simulador inicial (pàgina única).</td></tr>
           </tbody></table>
           <h3 style={{ marginTop: 18 }}>Equivalències entre candidatures</h3>
           <ul className="small" style={{ paddingLeft: 18 }}>{EQUIVALENCES.map((q) => <li key={q.family} style={{ marginTop: 6 }}><b>{FAMILIES[q.family].short}:</b> {q.note}</li>)}</ul>

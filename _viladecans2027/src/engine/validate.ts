@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const FAM = z.enum(['PSC', 'ERC', 'COM', 'PP', 'VOX', 'JUN', 'CS', 'CUP', 'AC', 'LOC', 'ALT']);
+const FAM = z.enum(['PSC', 'ERC', 'COM', 'PP', 'VOX', 'JUN', 'CS', 'CUP', 'AC', 'ALH', 'LOC', 'ALT']);
 export const CandidateSchema = z.object({ id: z.string(), name: z.string().min(1), family: FAM, votes: z.number().int().min(0) });
 export const ResultsFileSchema = z.object({
   election: z.string().optional(),

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { DEFAULT_PARAMS, type CandidateInput, type ModelParams } from '../engine/model';
+import { DEFAULT_PARAMS, teamPreset, type CandidateInput, type ModelParams } from '../engine/model';
 import R29N from '../data/resultat29n.json';
 import { DEFAULT_SIM, type SimParams } from '../engine/simulate';
 
@@ -17,30 +17,30 @@ export interface State {
 let uid = 0;
 const id = () => `c${Date.now().toString(36)}${(uid++).toString(36)}`;
 
-/** Plantilla de candidatures del 29N a Viladecans (Aliança Catalana i CUP no es presenten). */
+/** Plantilla de candidatures del 29N a Viladecans (Aliança Catalana i CUP no es presenten a les generals). */
 export const TEMPLATE_29N = (): CandidateInput[] => [
   ['PSC', 'PSC'], ['PP', 'PP'], ['Vox', 'VOX'], ['Sumar / Frente Amplio', 'COM'], ['ERC + Podem', 'ERC'],
-  ['Junts', 'JUN'], ['Alhora', 'ALT'], ['PACMA', 'ALT'], ['Altres', 'ALT'],
+  ['Junts', 'JUN'], ['Alhora', 'ALH'], ['PACMA', 'ALT'], ['Altres', 'ALT'],
 ].map(([name, family]) => ({ id: id(), name, family: family as CandidateInput['family'], votes: 0 }));
 
 /** Escenari de demostració FICTICI (no són resultats reals). */
 export const DEMO_29N = (): NightInput => ({
   census: 49800, blank: 330, null: 260, scrutinized: 100, status: 'demo', updatedAt: new Date().toISOString(), source: 'Escenari de demostració fictici',
-  candidates: ([[ 'PSC', 'PSC', 13100], ['PP', 'PP', 7000], ['Vox', 'VOX', 5700], ['Sumar / Frente Amplio', 'COM', 2600], ['ERC + Podem', 'ERC', 3100], ['Junts', 'JUN', 900], ['Alhora', 'ALT', 90], ['PACMA', 'ALT', 280], ['Altres', 'ALT', 350]] as const)
+  candidates: ([[ 'PSC', 'PSC', 13100], ['PP', 'PP', 7000], ['Vox', 'VOX', 5700], ['Sumar / Frente Amplio', 'COM', 2600], ['ERC + Podem', 'ERC', 3100], ['Junts', 'JUN', 900], ['Alhora', 'ALH', 90], ['PACMA', 'ALT', 280], ['Altres', 'ALT', 350]] as const)
     .map(([name, family, votes]) => ({ id: id(), name, family, votes })),
 });
 
 const EMPTY = (): NightInput => ({ blank: 0, null: 0, candidates: TEMPLATE_29N(), status: 'empty' });
 /** Resultat del 29N fixat a l'eina (escrutini del Ministeri al 100%): és l'entrada per defecte, sense dependre de cap lectura externa. */
 export const RESULT_29N = (): NightInput => ({ ...(R29N as Omit<NightInput, 'candidates'>), candidates: R29N.candidates.map((c) => ({ id: id(), name: c.name, family: c.family as CandidateInput['family'], votes: c.votes })) });
-const KEY = 'viladecans2027.v1';
-const fresh = (): State => ({ v: 1, rev: 0, input: RESULT_29N(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
+const KEY = 'viladecans2027.v2'; // v2: motor estadístic 2.0 (paràmetres nous; els desats amb la v1 no són compatibles)
+const fresh = (): State => ({ v: 2, rev: 0, input: RESULT_29N(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
 
 function load(): State { const st = loadRaw(); if (!hasData(st.input) || st.input.status === 'demo') st.input = RESULT_29N(); return st; }
 function loadRaw(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.v === 1 && s.input && s.params) return { ...fresh(), ...s, present: false };
+    if (s && s.v === 2 && s.input && s.params) return { ...fresh(), ...s, present: false };
   } catch { /* emmagatzematge no disponible */ }
   return fresh();
 }
@@ -68,6 +68,7 @@ export const actions = {
   replaceInput(i: NightInput, note: string) { setState((s) => ({ ...s, rev: s.rev + 1, input: { ...i, updatedAt: new Date().toISOString() } })); commitLog(note); },
   clear() { setState((s) => ({ ...s, rev: s.rev + 1, input: EMPTY() })); },
   setParams(p: ModelParams) { setState((s) => ({ ...s, params: p })); },
+  teamPreset() { setState((s) => ({ ...s, params: teamPreset() })); },
   resetParams() { setState((s) => ({ ...s, params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM } })); },
   setSim(sp: SimParams) { setState((s) => ({ ...s, sim: sp })); },
   setTheme(t: State['theme']) { setState((s) => ({ ...s, theme: t })); },

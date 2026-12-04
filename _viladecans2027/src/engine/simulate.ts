@@ -1,41 +1,59 @@
 import type { FamilyId } from '../data/families';
 import { project, type GeneralInput, type ModelParams, DEFAULT_PARAMS } from './model';
-import { mulberry32, gaussian } from './rng';
+import { dhondt } from './dhondt';
+import { mulberry32 } from './rng';
+import MOTOR from '../data/motor.json';
 
 /**
- * Simulació Monte Carlo (paràmetres del briefing original, documentats a docs/METHODOLOGY.md):
- *  - Error del PSC ~ N(0, σ_PSC), σ_PSC = 3,5 punts (error màxim observat a la prova cap enrere, amb marge).
- *  - Error d'ERC = −0,6 · error_PSC + N(0, 1,5): el model falla en sentit contrari per a tots dos (observat 2019 i 2023).
- *  - Resta: N(0, 0,5 + 0,045 · %), proporcional a la mida de la candidatura.
- *  - Restriccions: un espai que queda per sota del 0,05% desapareix; després es renormalitza al 100% dels vàlids.
- *  - Candidatures sota el 5%: no obtenen escons (barrera aplicada a cada simulació).
- *  - Llavor configurable: mateixa llavor, mateix resultat.
+ * Simulació v2.0 · bootstrap per blocs dels errors fora de mostra del model (substitueix σ_PSC = 3,5).
+ *  - Cada simulació pren el vector d'errors sencer d'un municipi i una municipal del passat (12 municipis, 1995–2023):
+ *    es conserva la correlació entre partits.
+ *  - Errors estandarditzats z = error / √(p·(100−p)); s'apliquen a la projecció amb la mateixa escala.
+ *  - Una família sense valor al bloc pren un error a l'atzar del seu historial (o del global si en té <15).
+ *  - Factor d'escala calibrat: els intervals del 80% van cobrir el 80% dels resultats reals a la validació.
+ *  - Després es renormalitza i s'aplica D'Hondt amb la barrera del 5%. Llavor configurable.
  */
-export interface SimParams { n: number; seed: number; sigmaPSC: number; ercCorr: number; sigmaERC: number; otherA: number; otherB: number }
-export const DEFAULT_SIM: SimParams = { n: 2000, seed: 20261129, sigmaPSC: 3.5, ercCorr: -0.6, sigmaERC: 1.5, otherA: 0.5, otherB: 0.045 };
+export interface SimParams { n: number; seed: number; scale: number }
+export const DEFAULT_SIM: SimParams = { n: 2000, seed: MOTOR.llavor, scale: MOTOR.escala_errors };
 
 export interface SimResult {
   n: number;
   seed: number;
-  pscSeatsHist: Record<number, number>;        // nombre de regidors PSC → freqüència
-  majorityShare: number;                        // % d'escenaris simulats amb 13 o més
+  pscSeatsHist: Record<number, number>;
+  majorityShare: number;
   forks: Partial<Record<FamilyId, { seats: [number, number]; share: [number, number]; median: number }>>;
 }
 
+const BLOCKS = MOTOR.blocs_errors as Record<string, number>[];
+const POOL = MOTOR.errors_per_familia as Record<string, number[]>;
 const q = (a: number[], x: number) => { const b = [...a].sort((u, v) => u - v); return b[Math.min(b.length - 1, Math.floor(x * b.length))]; };
+const sd = (p: number) => { const c = Math.min(99.5, Math.max(0.5, p)); return Math.sqrt(c * (100 - c)); };
 
 export function simulate(input: GeneralInput, params: ModelParams = DEFAULT_PARAMS, sp: SimParams = DEFAULT_SIM): SimResult {
   const rand = mulberry32(sp.seed);
+  const pick = (a: number[]) => a[Math.floor(rand() * a.length)];
+  const base = project(input, params);
+  const fams = (Object.keys(base.shares) as FamilyId[]).filter((f) => f !== 'LOC');
   const S: Record<string, number[]> = {}, P: Record<string, number[]> = {}, hist: Record<number, number> = {};
   let maj = 0;
-  const fams: FamilyId[] = ['PSC', 'ERC', 'COM', 'PP', 'VOX', 'JUN', 'CS', 'CUP', 'AC'];
   for (let i = 0; i < sp.n; i++) {
-    const e = gaussian(rand) * sp.sigmaPSC;
-    const r = project(input, params, (f, v) => (f === 'PSC' ? e : f === 'ERC' ? sp.ercCorr * e + gaussian(rand) * sp.sigmaERC : gaussian(rand) * (sp.otherA + sp.otherB * v)));
-    for (const f of fams) { (S[f] ??= []).push(r.seats[f] ?? 0); (P[f] ??= []).push(r.shares[f] ?? 0); }
-    const p = r.seats.PSC ?? 0; hist[p] = (hist[p] ?? 0) + 1; if (p >= 13) maj++;
+    const b = BLOCKS[Math.floor(rand() * BLOCKS.length)];
+    const v: Record<string, number> = {};
+    for (const f of fams) {
+      const p = base.shares[f]!;
+      const z = b[f] ?? pick((POOL[f]?.length ?? 0) >= 15 ? POOL[f] : POOL._);
+      v[f] = Math.max(0.05, p + sp.scale * z * sd(p));
+    }
+    const loc = base.shares.LOC ?? 0;
+    const vl = Math.max(0, loc + sp.scale * pick(POOL._) * sd(loc));
+    const k = (100 - base.blank) / (Object.values(v).reduce((a, x) => a + x, 0) + vl);
+    for (const f of fams) v[f] *= k;
+    const dh = dhondt(fams.map((f) => ({ id: f, votes: v[f] })), base.blank + vl * k);
+    for (const f of fams) { (S[f] ??= []).push(dh.seats[f] ?? 0); (P[f] ??= []).push(v[f]); }
+    const p = dh.seats.PSC ?? 0; hist[p] = (hist[p] ?? 0) + 1; if (p >= 13) maj++;
   }
   const forks: SimResult['forks'] = {};
-  for (const f of fams) if (P[f].some((x) => x > 0)) forks[f] = { seats: [q(S[f], 0.1), q(S[f], 0.9)], share: [q(P[f], 0.1), q(P[f], 0.9)], median: q(S[f], 0.5) };
+  for (const f of fams) forks[f] = { seats: [q(S[f], 0.1), q(S[f], 0.9)], share: [q(P[f], 0.1), q(P[f], 0.9)], median: q(S[f], 0.5) };
+  if (!forks.PSC) forks.PSC = { seats: [0, 0], share: [0, 0], median: 0 };
   return { n: sp.n, seed: sp.seed, pscSeatsHist: hist, majorityShare: (100 * maj) / sp.n, forks };
 }

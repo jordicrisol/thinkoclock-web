@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { dhondt } from './dhondt';
-import { project, DEFAULT_PARAMS, inputFromElection, gapToMajority, type ModelParams } from './model';
+import { project, DEFAULT_PARAMS, inputFromElection, gapToMajority, teamPreset, type ModelParams } from './model';
+import MOTOR from '../data/motor.json';
+import R29N from '../data/resultat29n.json';
 import { simulate, DEFAULT_SIM } from './simulate';
 import { checkInput, parseCsv, ResultsFileSchema } from './validate';
 import { byId, familySeats, ELECTIONS } from '../data/elections';
@@ -57,33 +59,40 @@ describe("D'Hondt amb casos coneguts", () => {
   });
 });
 
-describe('Model exploratori', () => {
+describe('Motor estadístic v2.0', () => {
   const neutral: ModelParams = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
-  neutral.hypotheses.olgaEffect = 0; neutral.hypotheses.podemInErc = 0; neutral.hypotheses.cupVotesInErc = 0; neutral.hypotheses.localLists = 4.87;
-  neutral.families.CS.runs = true;
+  neutral.families.CS.runs = true; neutral.families.AC.runs = false; neutral.families.ALH.runs = false;
 
-  it('amb el 23J i sense hipòtesis, torna exactament les municipals de 2023', () => {
+  it('amb el 23J (sense canvi a les generals) i l\'oferta de 2023, torna exactament les municipals de 2023', () => {
     const r = project(inputFromElection('G2023'), neutral);
     expect(r.shares.PSC!).toBeCloseTo(38.2, 1);
     expect(r.shares.ERC!).toBeCloseTo(18.99, 1);
     expect(r.seats).toMatchObject({ PSC: 12, ERC: 5, PP: 3, VOX: 3, COM: 2 });
+  });
+  it('prova d\'acceptació: reprodueix la projecció central de _model (Python) amb el 29N', () => {
+    const r = project({ ...R29N, candidates: R29N.candidates.map((c, i) => ({ id: String(i), name: c.name, family: c.family as never, votes: c.votes })) });
+    for (const [f, ref] of Object.entries(MOTOR.referencia)) {
+      expect(Math.abs((r.shares[f as never] ?? 0) - ref.pct)).toBeLessThan(0.2);
+      expect(r.seats[f] ?? 0).toBe(ref.regidors);
+    }
   });
   it('els percentatges (amb blanc) sumen 100', () => {
     const r = project(inputFromElection('G2023'));
     const s = Object.values(r.shares).reduce((a, b) => a + (b ?? 0), 0) + r.blank;
     expect(s).toBeCloseTo(100, 6);
   });
-  it("l'efecte Olga suma al PSC el que treu d'ERC i Junts", () => {
+  it("l'efecte alcaldessa suma al PSC el que treu d'ERC, Junts i Comuns", () => {
     const a = project(inputFromElection('G2023'), neutral);
     const p = JSON.parse(JSON.stringify(neutral)); p.hypotheses.olgaEffect = 2;
     const b = project(inputFromElection('G2023'), p);
     expect(b.shares.PSC! - a.shares.PSC!).toBeCloseTo(2, 6);
-    expect(a.shares.ERC! + a.shares.JUN! - b.shares.ERC! - b.shares.JUN!).toBeCloseTo(2, 6);
+    expect(a.shares.ERC! + a.shares.JUN! + a.shares.COM! - b.shares.ERC! - b.shares.JUN! - b.shares.COM!).toBeCloseTo(2, 6);
   });
-  it("no aplica els ajustos del 29N a les eleccions històriques", () => {
-    const a = project(inputFromElection('G2023'));
-    const p = JSON.parse(JSON.stringify(DEFAULT_PARAMS)); p.hypotheses.podemInErc = 0; p.hypotheses.cupVotesInErc = 0;
-    expect(project(inputFromElection('G2023'), p).shares.ERC).toBeCloseTo(a.shares.ERC!, 9);
+  it('les hipòtesis de l\'equip estan desactivades per defecte i el preset les activa', () => {
+    expect(DEFAULT_PARAMS.hypotheses.olgaEffect).toBe(0);
+    const t = teamPreset();
+    expect(t.hypotheses.olgaEffect).toBeGreaterThan(0);
+    expect(t.families.PSC.beta).toBeLessThan(DEFAULT_PARAMS.families.PSC.beta);
   });
   it('la distància a la majoria és coherent amb els escons', () => {
     const r = project(inputFromElection('G2023'), neutral);
@@ -97,6 +106,12 @@ describe('Simulació', () => {
   it('és reproduïble amb la mateixa llavor', () => {
     const i = inputFromElection('G2023'), sp = { ...DEFAULT_SIM, n: 300 };
     expect(simulate(i, DEFAULT_PARAMS, sp)).toEqual(simulate(i, DEFAULT_PARAMS, sp));
+  });
+  it('la forquilla del PSC amb el 29N coincideix amb la de _model (±1 regidor)', () => {
+    const i = { ...R29N, candidates: R29N.candidates.map((c, k) => ({ id: String(k), name: c.name, family: c.family as never, votes: c.votes })) };
+    const r = simulate(i, DEFAULT_PARAMS, { ...DEFAULT_SIM, n: 3000 });
+    expect(Math.abs(r.forks.PSC!.seats[0] - MOTOR.referencia.PSC.p10)).toBeLessThanOrEqual(1);
+    expect(Math.abs(r.forks.PSC!.seats[1] - MOTOR.referencia.PSC.p90)).toBeLessThanOrEqual(1);
   });
   it("la distribució suma el nombre de simulacions", () => {
     const r = simulate(inputFromElection('G2023'), DEFAULT_PARAMS, { ...DEFAULT_SIM, n: 300 });

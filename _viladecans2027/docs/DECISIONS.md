@@ -70,3 +70,15 @@
 - **Conseqüència per publicar:** el flux «Simuladors · publicar» de GitHub compila sense `private/`. Si es torna a executar, la pàgina publicada perd aquest espai fins que es torni a xifrar en local amb el fitxer.
 - **Seccionat:** el 2026 l'INE va renumerar o redibuixar 01-002, 01-014, 01-017, 01-018 i 02-028, i va crear 01-019 i 01-020. Els canvis respecte al 2023 es calculen per unitats comparables (01-014 + 01-019; 01-018 + 01-020 + 02-028).
 - **Avís per a Geography:** la geometria de 2024 (`geo-seccions.json`) numera al revés que els resultats les seccions 01-002 i 01-017. Ho mostren l'electorat i la població de l'INE. El mapa de les eleccions de 2023 i 2024 pinta aquestes dues seccions intercanviades. Pendent de corregir.
+
+## Motor estadístic v2.0 (04/12/2026)
+
+- **Substitueix el model exploratori v1.0.** El motor (`src/engine/model.ts`, `simulate.ts`) implementa el model S2 de `_model/` (Python), estimat i validat fora de mostra amb 12 municipis. Paràmetres a `src/data/motor.json`, generat amb `scripts/import_motor.py` després de `cd _model && python -m model.run`.
+- **Fórmula:** Municipal 2023 + β × (generals 29N − generals 23J), amb β estimats (PSC 0,73; comú 0,63). ERC i Comuns del 29N com a bloc (Podem anava amb ERC): es retiren les hipòtesis «Podemos dins ERC» i «exvotants CUP».
+- **Oferta 2027 (equip, 04/12/2026):** PSC, PP, Comuns, Vox, ERC, Junts, Alhora, Aliança Catalana i altres. Cs i CUP no. Aliança i Alhora: ràtio d'entrada × darrer resultat supramunicipal. Nova família `ALH` (Alhora).
+- **Hipòtesis de context de l'equip (H1–H4), separades i desactivades per defecte.** Botó «Activar les hipòtesis de l'equip» al Scenario Lab: β PSC 0,44 (Baix Llobregat), desgast +2 (ERC → PSC), Aliança al 4% (de Vox i PP), efecte alcaldessa +3 (d'ERC, Junts i Comuns). L'efecte Olga passa a ser H4 i per defecte val 0.
+- **Simulació:** bootstrap per blocs dels errors fora de mostra (escala 1,0, calibrada al 80%), en lloc de σ PSC 3,5. Forquilla per defecte: 7–13 regidors.
+- **Participació:** % del cens (model T1, 59,5%), en lloc de la ràtio sobre els votants de les generals. Només afecta els vots absoluts.
+- **Estat desat:** la clau de `localStorage` passa a `viladecans2027.v2`; els paràmetres desats amb la v1 no es carreguen.
+- **Proves:** 22 tests, inclosa la d'acceptació (reprodueix la projecció de `_model` amb el 29N: %, regidors i forquilla ±1).
+- **Pendent de publicar:** cal compilar i xifrar en local amb `private/perfils-29n.json` (el flux de GitHub perd l'espai Profiles).
