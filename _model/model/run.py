@@ -135,6 +135,15 @@ def main(slugs=None):
     from . import scenarios
     for slug in slugs:
         scenarios.run(model, P, bt, slug, scale, SELECTED).to_csv(os.path.join(OUT, f'escenaris_condicionals_{slug}.csv'), index=False)
+    # Hipòtesis de context de l'equip (separades del model), on n'hi hagi definides a config/<slug>.json
+    from . import context
+    for slug in slugs:
+        cfgp = os.path.join(os.path.dirname(__file__), '..', 'config', f'{slug}.json')
+        if os.path.exists(cfgp) and json.load(open(cfgp)).get('hipotesis_context'):
+            ctx, _ = context.run(model, P, bt, slug, scale, SELECTED, resum[slug]['participacio']['central'])
+            ctx.to_csv(os.path.join(OUT, f'escenaris_context_{slug}.csv'), index=False)
+            context.sensitivity(model, P, slug, resum[slug]['participacio']['central']).to_csv(
+                os.path.join(OUT, f'sensibilitat_context_{slug}.csv'), index=False)
     json.dump(dict(model=SELECTED, escala=scale, kappa_participacio=kappa, matriu=mat.reset_index().to_dict('records')),
               open(os.path.join(OUT, 'resum_motor.json'), 'w'), ensure_ascii=False, indent=1, default=float)
     return P, bt, mat, resum, scale, cal, tb

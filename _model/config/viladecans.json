@@ -1,7 +1,76 @@
 {
   "nom": "Viladecans",
-  "unions_seccions": [["02-028", "01-018"]],
+  "unions_seccions": [
+    [
+      "02-028",
+      "01-018"
+    ]
+  ],
   "nota_unions": "El 2026 l'INE va redibuixar 01-018, 01-020 i 02-028 (DECISIONS.md del simulador): es comparen en conjunt.",
-  "oferta2027": {"PSC": true, "PP": true, "COM": true, "VOX": true, "ERC": true, "JUN": true, "ALH": true, "AC": true, "CS": false, "CUP": false},
-  "nota_oferta": "Candidatures confirmades per l'equip (04/12/2026): PSC, PP, Comuns, Vox, ERC, Junts, Alhora, Aliança Catalana i altres (llistes locals)."
+  "oferta2027": {
+    "PSC": true,
+    "PP": true,
+    "COM": true,
+    "VOX": true,
+    "ERC": true,
+    "JUN": true,
+    "ALH": true,
+    "AC": true,
+    "CS": false,
+    "CUP": false
+  },
+  "nota_oferta": "Candidatures confirmades per l'equip (04/12/2026): PSC, PP, Comuns, Vox, ERC, Junts, Alhora, Aliança Catalana i altres (llistes locals).",
+  "hipotesis_context": [
+    {
+      "id": "H1",
+      "nom": "Trasvàs del PSC propi del Baix Llobregat (β = 0,44)",
+      "tipus": "beta_psc",
+      "valor": 0.44,
+      "activa": true,
+      "estat": "Estimat amb dades (5 municipis del Baix Llobregat); diferència no significativa respecte del conjunt",
+      "justificacio": "Al Baix Llobregat, al PSC li arriben uns 4 de cada 10 punts del canvi a les generals, contra els 7 que fa servir el model central."
+    },
+    {
+      "id": "H2",
+      "nom": "Fi del desgast del mandat anterior: 2 punts d'ERC tornen al PSC",
+      "tipus": "trasvas",
+      "cap_a": "PSC",
+      "punts": 2.0,
+      "des_de": [
+        "ERC"
+      ],
+      "activa": true,
+      "estat": "Supòsit de l'equip; sense dada que el verifiqui",
+      "justificacio": "El 2023 ERC va treure 7,2 punts més a les municipals que a les autonòmiques de 2024 (19,0% vs 11,8%). Es suposa que una part d'aquest diferencial era vot de càstig a un mandat desgastat."
+    },
+    {
+      "id": "H3",
+      "nom": "Aliança Catalana al 4%, sense regidor (vot de Vox i PP)",
+      "tipus": "nivell",
+      "candidatura": "AC",
+      "objectiu": 4.0,
+      "des_de": [
+        "VOX",
+        "PP"
+      ],
+      "activa": true,
+      "estat": "Supòsit de l'equip; referència històrica de la Plataforma per Catalunya",
+      "justificacio": "La Plataforma per Catalunya va treure el 5,6% a les municipals de 2011 (1.271 vots, 1 regidor) i el 2,4% el 2015. Aliança va fer l'1,4% al Parlament de 2024. Per sota del 5%, aquests vots no obtenen regidor i abaixen el preu de cada escó."
+    },
+    {
+      "id": "H4",
+      "nom": "Efecte alcaldessa +3 punts (d'ERC, Junts i Comuns)",
+      "tipus": "trasvas",
+      "cap_a": "PSC",
+      "punts": 3.0,
+      "des_de": [
+        "ERC",
+        "JUN",
+        "COM"
+      ],
+      "activa": true,
+      "estat": "Pendent del baròmetre municipal del GESOP (gener de 2027)",
+      "justificacio": "Prima personal de la candidata. L'equip la vol pujar dels +2 punts del simulador. Es calibrarà amb la diferència entre la intenció de vot municipal i la general del baròmetre (model/poll.py)."
+    }
+  ]
 }

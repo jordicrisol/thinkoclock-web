@@ -141,3 +141,24 @@ def espacial(moran: pd.DataFrame):
     ax.set_xlim(0, .6); ax.grid(axis='y', visible=False); ax.set_xlabel('I de Moran dels canvis diferencials per secció (mediana)')
     ax.set_title('Autocorrelació espacial: les seccions no són independents', loc='left')
     _save(fig, '09_diagnostic_espacial.png')
+
+
+def escala_context(slug='viladecans'):
+    """Escala d'hipòtesis acumulades: vots que falten al PSC per al regidor 13 (i 12)."""
+    r = pd.read_csv(os.path.join(OUT, f'escenaris_context_{slug}.csv'))
+    r = r[r.tipus.isin(['model', 'acumulada'])].reset_index(drop=True)
+    labels = ['Model central (S2)', '+ Trasvàs del Baix Llobregat', '+ Fi del desgast (ERC → PSC, 2 pts)',
+              '+ Aliança al 4% sense regidor', '+ Efecte alcaldessa +3']
+    fig, ax = plt.subplots(figsize=(8, 3.9))
+    y = np.arange(len(r))[::-1]
+    v13 = r.vots_per_13.clip(lower=0)
+    ax.barh(y, v13, color=PARTY['PSC'], height=.55, label='Vots que falten per al regidor 13 (majoria)')
+    ax.scatter(r.vots_per_12.clip(lower=0), y, color=INK, s=28, zorder=3, label='Vots que falten per al regidor 12')
+    for yi, (_, row) in zip(y, r.iterrows()):
+        txt = f"{row.PSC_pct:.1f}% · {int(row.PSC_regidors)} regidors · majoria en el {100 * row.prob_majoria:.0f}% · falten {int(max(row.vots_per_13, 0)):,} vots".replace(',', '.')
+        ax.text(max(row.vots_per_13, 0) + 60, yi, txt, va='center', fontsize=8, color=INK)
+    ax.set_yticks(y, labels[:len(r)]); ax.set_xlim(0, 6200); ax.grid(axis='y', visible=False)
+    ax.set_xlabel('Vots (participació del 59,5%, uns 30.600 vots vàlids)')
+    ax.legend(fontsize=8, loc='upper center', bbox_to_anchor=(.4, -.18), ncol=2)
+    ax.set_title('Viladecans 2027 · hipòtesis de context acumulades i vots per a la majoria', loc='left')
+    _save(fig, f'10_context_{slug}.png')

@@ -73,6 +73,8 @@ def main():
     for m in municipalities():
         if os.path.exists(os.path.join(OUT, f'projeccio2027_{m}.json')):
             figures.projeccio(m)
+        if os.path.exists(os.path.join(OUT, f'escenaris_context_{m}.csv')):
+            figures.escala_context(m)
 
 
 if __name__ == '__main__':

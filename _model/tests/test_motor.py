@@ -42,3 +42,17 @@ def test_shares_sumen_100():
         s = shares(e)
         tot = sum(v for k, v in s.items() if np.isfinite(v)) + 100 * e['fam'].get('MIX', 0) / e['valids']
         assert abs(tot - 100) < 0.6, (e['id'], tot)
+
+
+def test_enquesta_vot_dividit_i_combinacio():
+    import pandas as pd
+    from model.poll import split_ticket, combine, recall_weighted
+    # 100 entrevistes sintètiques: 10 votants generals d'ERC votarien PSC a les municipals, 2 de PSC votarien ERC
+    rows = [('PSC', 'PSC')] * 40 + [('PSC', 'ERC')] * 10 + [('ERC', 'PSC')] * 2 + [('ERC', 'ERC')] * 20 + [('PP', 'PP')] * 28
+    df = pd.DataFrame(rows, columns=['idv_mun', 'rec_gen26'])
+    s = split_ticket(df)
+    assert abs(s['saldo_punts'] - 8.0) < 1e-9
+    c = combine({'PSC': 33.0, 'ERC': 20.0}, {'PSC': 40.0, 'ERC': 18.0}, n_eff=600)
+    assert 33 < c.set_index('candidatura').combinat['PSC'] < 40
+    est = recall_weighted(df, {'PSC': 45, 'ERC': 25, 'PP': 30})
+    assert abs(est.sum() - 100) < 1e-6
