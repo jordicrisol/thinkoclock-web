@@ -65,7 +65,8 @@ def apply(h: dict, model, t, fam, others):
         d = a['fam']['PSC'] - fam['PSC']
         return _shift(fam, others, 'PSC', d, [f for f in fam if f != 'PSC'])
     if k == 'trasvas':
-        return _shift(fam, others, h['cap_a'], h['punts'], h['des_de'])
+        src = [f for f in fam if f != h['cap_a']] if h['des_de'] == ['*'] else h['des_de']
+        return _shift(fam, others, h['cap_a'], h['punts'], src)
     if k == 'nivell':  # porta una candidatura a un % objectiu, prenent/cedint vots de les fonts indicades
         cur = fam.get(h['candidatura'], 0)
         return _shift(fam, others, h['candidatura'], h['objectiu'] - cur, h['des_de'])

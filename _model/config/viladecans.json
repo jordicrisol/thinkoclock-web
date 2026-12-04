@@ -32,10 +32,10 @@
     },
     {
       "id": "H2",
-      "nom": "Fi del desgast del mandat anterior: 2 punts d'ERC tornen al PSC",
+      "nom": "Fi del desgast del mandat anterior: 1 punt d'ERC torna al PSC",
       "tipus": "trasvas",
       "cap_a": "PSC",
-      "punts": 2.0,
+      "punts": 1.0,
       "des_de": [
         "ERC"
       ],
@@ -45,10 +45,10 @@
     },
     {
       "id": "H3",
-      "nom": "Aliança Catalana al 4%, sense regidor (vot de Vox i PP)",
+      "nom": "Aliança Catalana al 3,5%, sense regidor (vot de Vox i PP)",
       "tipus": "nivell",
       "candidatura": "AC",
-      "objectiu": 4.0,
+      "objectiu": 3.5,
       "des_de": [
         "VOX",
         "PP"
@@ -59,10 +59,10 @@
     },
     {
       "id": "H4",
-      "nom": "Efecte alcaldessa +3 punts (d'ERC, Junts i Comuns)",
+      "nom": "Efecte alcaldessa +2 punts (d'ERC, Junts i Comuns)",
       "tipus": "trasvas",
       "cap_a": "PSC",
-      "punts": 3.0,
+      "punts": 2.0,
       "des_de": [
         "ERC",
         "JUN",
@@ -70,14 +70,14 @@
       ],
       "activa": true,
       "estat": "Pendent del baròmetre municipal del GESOP (gener de 2027)",
-      "justificacio": "Prima personal de la candidata. L'equip la vol pujar dels +2 punts del simulador. Es calibrarà amb la diferència entre la intenció de vot municipal i la general del baròmetre (model/poll.py)."
+      "justificacio": "Prima personal de la candidata. L'equip la fixa en +2 punts (revisió del 04/12/2026). Es calibrarà amb la diferència entre la intenció de vot municipal i la general del baròmetre (model/poll.py)."
     },
     {
       "id": "H5",
-      "nom": "Retirada de l'Encarna (cap de llista dels Comuns): els Comuns perden 1,5 punts",
+      "nom": "Retirada de l'Encarna (cap de llista dels Comuns): els Comuns perden 1 punt",
       "tipus": "retirada",
       "candidatura": "COM",
-      "punts": 1.5,
+      "punts": 1.0,
       "cap_a": "PSC",
       "fraccio": 0.5,
       "forquilla": [
@@ -87,6 +87,19 @@
       "activa": true,
       "estat": "Supòsit de l'equip (04/12/2026); forquilla proposada 1–2 punts, sense dada que la verifiqui",
       "justificacio": "La cap de llista històrica dels Comuns no repeteix. Les dades no mostren una prima personal gran: el 2023 els Comuns van treure a les municipals el 40% del seu vot de les generals, dins de la mitjana dels municipis comparables (Badalona 68%, Gavà 46%, Sant Boi 29%), i 3,6 punts menys del que esperava el model. Per això es proposa una pèrdua moderada, de 1 a 2 punts (central 1,5). La meitat va al PSC (l'espai més proper) i la resta es reparteix com a abstenció."
+    },
+    {
+      "id": "H6",
+      "nom": "El PP consolida part de l'avenç del 29N: +2 punts",
+      "tipus": "trasvas",
+      "cap_a": "PP",
+      "punts": 2.0,
+      "des_de": [
+        "*"
+      ],
+      "activa": true,
+      "estat": "Supòsit de l'equip (04/12/2026)",
+      "justificacio": "El 29N el PP va passar del 15,7% al 19,2% a Viladecans i Vox del 10,2% al 13,4%. El model només en trasllada una part a les municipals i, amb Aliança restant vot a la dreta, PP i Vox repetirien els 6 regidors de 2023. L'equip considera que el PP en reté més: +2 punts, presos proporcionalment de la resta."
     }
   ],
   "participacio_equip": {

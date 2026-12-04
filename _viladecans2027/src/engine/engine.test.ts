@@ -107,7 +107,8 @@ describe('Motor estadístic v2.1', () => {
     expect(b.shares.PSC!).toBeGreaterThan(a.shares.PSC! + 0.9);
     expect(Object.values(b.shares).reduce((x, y) => x + (y ?? 0), 0) + b.blank).toBeCloseTo(100, 6);
     expect(DEFAULT_PARAMS.hypotheses.comWithdrawal).toBe(0);
-    expect(teamPreset().hypotheses.comWithdrawal).toBe(1.5);
+    expect(teamPreset().hypotheses.comWithdrawal).toBe(1);
+    expect(teamPreset().hypotheses.ppGain).toBe(2);
   });
   it('participació per defecte: franja de l\'equip de dades (49–53%)', () => {
     expect(DEFAULT_PARAMS.hypotheses.turnout).toBe(51);
