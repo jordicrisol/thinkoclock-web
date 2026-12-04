@@ -1,0 +1,61 @@
+{
+ "vots": {
+  "id": "ntc4-rnwr",
+  "nom": "Processos electorals - Vots",
+  "actualitzat": 1793792223,
+  "columnes": [
+   "index_autonumeric",
+   "id_eleccio",
+   "nom_eleccio",
+   "id_nivell_territorial",
+   "nom_nivell_territorial",
+   "territori_codi",
+   "territori_nom",
+   "districte",
+   "secci_",
+   "mesa",
+   "candidatura_codi",
+   "candidatura_denominacio",
+   "candidatura_sigles",
+   "candidat_posicio",
+   "agrupacio_codi",
+   "agrupacio_denominacio",
+   "agrupacio_sigles",
+   "vots",
+   "escons",
+   "candidatura_color",
+   "candidatura_logotip"
+  ]
+ },
+ "participacio": {
+  "id": "irrv-2mfc",
+  "nom": "Processos electorals - Participació",
+  "actualitzat": 1750409463,
+  "columnes": [
+   "index_autonumeric",
+   "id_eleccio",
+   "nom_eleccio",
+   "id_nivell_territorial",
+   "nom_nivell_territorial",
+   "territori_codi",
+   "territori_nom",
+   "districte",
+   "seccio",
+   "mesa",
+   "cens_electoral",
+   "padro",
+   "escons",
+   "nombre_meses",
+   "votants",
+   "abstencio",
+   "vots_nuls",
+   "vots_blancs",
+   "vots_candidatures",
+   "vots_valids",
+   "vots_primer_avan",
+   "hora_primer_avan",
+   "vots_segon_avan",
+   "hora_segon_avan"
+  ]
+ }
+}
