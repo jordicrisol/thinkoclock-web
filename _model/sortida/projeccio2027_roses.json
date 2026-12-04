@@ -1,0 +1,238 @@
+{
+ "municipi": "Roses",
+ "slug": "roses",
+ "model": "S2 · Swing generals + autonòmiques",
+ "versio_motor": "2.0",
+ "escala_incertesa": 1.1,
+ "regidors": 17,
+ "majoria": 9,
+ "cens_referencia": 11912,
+ "oferta2027": {
+  "PSC": true,
+  "ERC": true,
+  "JUN": true,
+  "COM": false,
+  "PP": true,
+  "CS": false,
+  "VOX": true,
+  "CUP": false
+ },
+ "participacio": {
+  "central": 56.9,
+  "p10": 47.9,
+  "p90": 63.0,
+  "model": "T1: participació municipal anterior + κ·(canvi de participació a les generals)",
+  "kappa": 0.578
+ },
+ "candidatures": {
+  "PSC": {
+   "pct": 20.39,
+   "pct_p10": 12.65,
+   "pct_p90": 29.45,
+   "vots": 1400,
+   "vots_p10": 803,
+   "vots_p90": 1988,
+   "regidors": 4,
+   "regidors_mediana": 4,
+   "regidors_p10": 2,
+   "regidors_p90": 6,
+   "prob_majoria": 0.002,
+   "prob_primera_forca": 0.328,
+   "distribucio_regidors": {
+    "1": 0.023,
+    "2": 0.1542,
+    "3": 0.2754,
+    "4": 0.2792,
+    "5": 0.158,
+    "6": 0.0654,
+    "7": 0.037,
+    "8": 0.0056,
+    "9": 0.0022
+   }
+  },
+  "ERC": {
+   "pct": 22.56,
+   "pct_p10": 16.12,
+   "pct_p90": 30.35,
+   "vots": 1549,
+   "vots_p10": 1039,
+   "vots_p90": 2032,
+   "regidors": 4,
+   "regidors_mediana": 4,
+   "regidors_p10": 3,
+   "regidors_p90": 6,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.51,
+   "distribucio_regidors": {
+    "1": 0.0002,
+    "2": 0.0568,
+    "3": 0.1934,
+    "4": 0.3894,
+    "5": 0.2152,
+    "6": 0.1134,
+    "7": 0.0286,
+    "8": 0.003
+   }
+  },
+  "JUN": {
+   "pct": 14.15,
+   "pct_p10": 9.55,
+   "pct_p90": 18.97,
+   "vots": 972,
+   "vots_p10": 612,
+   "vots_p90": 1277,
+   "regidors": 2,
+   "regidors_mediana": 2,
+   "regidors_p10": 1,
+   "regidors_p90": 3,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.046,
+   "distribucio_regidors": {
+    "0": 0.0158,
+    "1": 0.0874,
+    "2": 0.4532,
+    "3": 0.3524,
+    "4": 0.0688,
+    "5": 0.0058,
+    "6": 0.004,
+    "7": 0.0114,
+    "8": 0.001,
+    "9": 0.0002
+   }
+  },
+  "PP": {
+   "pct": 9.63,
+   "pct_p10": 1.7,
+   "pct_p90": 17.56,
+   "vots": 661,
+   "vots_p10": 104,
+   "vots_p90": 1188,
+   "regidors": 1,
+   "regidors_mediana": 1,
+   "regidors_p10": 0,
+   "regidors_p90": 3,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.079,
+   "distribucio_regidors": {
+    "0": 0.1882,
+    "1": 0.417,
+    "2": 0.2372,
+    "3": 0.0748,
+    "4": 0.0476,
+    "5": 0.0226,
+    "6": 0.0126
+   }
+  },
+  "VOX": {
+   "pct": 11.8,
+   "pct_p10": 5.84,
+   "pct_p90": 17.35,
+   "vots": 811,
+   "vots_p10": 377,
+   "vots_p90": 1165,
+   "regidors": 2,
+   "regidors_mediana": 2,
+   "regidors_p10": 1,
+   "regidors_p90": 3,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.037,
+   "distribucio_regidors": {
+    "0": 0.0748,
+    "1": 0.2576,
+    "2": 0.4504,
+    "3": 0.15,
+    "4": 0.0426,
+    "5": 0.0166,
+    "6": 0.0068,
+    "7": 0.0012
+   }
+  }
+ },
+ "altres_llistes": {
+  "pct": 19.94,
+  "regidors_central": 4
+ },
+ "blanc_pct": 1.54,
+ "alternatives": {
+  "A · Persistència": {
+   "PSC": 22.12,
+   "ERC": 24.16,
+   "JUN": 15.03,
+   "PP": 8.19,
+   "VOX": 8.67
+  },
+  "G · Simulador actual (β fixes)": {
+   "PSC": 20.73,
+   "ERC": 22.41,
+   "JUN": 13.54,
+   "PP": 9.49,
+   "VOX": 13.11
+  },
+  "F2 · Composicional generals + autonòmiques": {
+   "PSC": 21.57,
+   "ERC": 21.58,
+   "JUN": 14.45,
+   "PP": 9.09,
+   "VOX": 11.12
+  },
+  "S · Swing estimat (dgn)": {
+   "PSC": 20.26,
+   "ERC": 22.35,
+   "JUN": 14.04,
+   "PP": 9.67,
+   "VOX": 12.33
+  }
+ },
+ "entrades": [
+  {
+   "fam": "PSC",
+   "m_prev": 21.741,
+   "g": 30.791,
+   "gn": 32.841,
+   "dgn": -2.049,
+   "a": 26.557,
+   "an": 26.557,
+   "dan": 0.0
+  },
+  {
+   "fam": "ERC",
+   "m_prev": 23.74,
+   "g": 8.556,
+   "gn": 10.393,
+   "dgn": -1.837,
+   "a": 9.852,
+   "an": 9.852,
+   "dan": 0.0
+  },
+  {
+   "fam": "JUN",
+   "m_prev": 14.77,
+   "g": 11.18,
+   "gn": 12.176,
+   "dgn": -0.996,
+   "a": 21.471,
+   "an": 21.471,
+   "dan": 0.0
+  },
+  {
+   "fam": "PP",
+   "m_prev": 8.046,
+   "g": 19.923,
+   "gn": 17.51,
+   "dgn": 2.413,
+   "a": 12.761,
+   "an": 12.761,
+   "dan": 0.0
+  },
+  {
+   "fam": "VOX",
+   "m_prev": 8.525,
+   "g": 19.419,
+   "gn": 13.761,
+   "dgn": 5.658,
+   "a": 12.547,
+   "an": 12.547,
+   "dan": 0.0
+  }
+ ]
+}

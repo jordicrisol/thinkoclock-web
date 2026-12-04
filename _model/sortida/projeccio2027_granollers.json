@@ -1,0 +1,324 @@
+{
+ "municipi": "Granollers",
+ "slug": "granollers",
+ "model": "S2 · Swing generals + autonòmiques",
+ "versio_motor": "2.0",
+ "escala_incertesa": 1.1,
+ "regidors": 25,
+ "majoria": 13,
+ "cens_referencia": 46217,
+ "oferta2027": {
+  "PSC": true,
+  "ERC": true,
+  "JUN": true,
+  "COM": true,
+  "PP": true,
+  "CS": false,
+  "VOX": true,
+  "CUP": true
+ },
+ "participacio": {
+  "central": 58.4,
+  "p10": 49.3,
+  "p90": 64.4,
+  "model": "T1: participació municipal anterior + κ·(canvi de participació a les generals)",
+  "kappa": 0.578
+ },
+ "candidatures": {
+  "PSC": {
+   "pct": 37.32,
+   "pct_p10": 27.65,
+   "pct_p90": 47.88,
+   "vots": 10207,
+   "vots_p10": 7054,
+   "vots_p90": 12927,
+   "regidors": 12,
+   "regidors_mediana": 11,
+   "regidors_p10": 8,
+   "regidors_p90": 15,
+   "prob_majoria": 0.305,
+   "prob_primera_forca": 0.998,
+   "distribucio_regidors": {
+    "6": 0.0096,
+    "7": 0.0322,
+    "8": 0.0852,
+    "9": 0.1266,
+    "10": 0.1566,
+    "11": 0.1394,
+    "12": 0.1458,
+    "13": 0.1182,
+    "14": 0.0816,
+    "15": 0.0376,
+    "16": 0.0292,
+    "17": 0.0174,
+    "18": 0.0174,
+    "19": 0.0026,
+    "20": 0.0006
+   }
+  },
+  "ERC": {
+   "pct": 13.06,
+   "pct_p10": 8.07,
+   "pct_p90": 18.59,
+   "vots": 3573,
+   "vots_p10": 2022,
+   "vots_p90": 4968,
+   "regidors": 4,
+   "regidors_mediana": 4,
+   "regidors_p10": 2,
+   "regidors_p90": 5,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.007,
+    "1": 0.0492,
+    "2": 0.1382,
+    "3": 0.2928,
+    "4": 0.2768,
+    "5": 0.1512,
+    "6": 0.0682,
+    "7": 0.0142,
+    "8": 0.0024
+   }
+  },
+  "JUN": {
+   "pct": 11.46,
+   "pct_p10": 7.24,
+   "pct_p90": 15.78,
+   "vots": 3135,
+   "vots_p10": 1861,
+   "vots_p90": 4170,
+   "regidors": 3,
+   "regidors_mediana": 3,
+   "regidors_p10": 2,
+   "regidors_p90": 5,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.0316,
+    "1": 0.0152,
+    "2": 0.2426,
+    "3": 0.4226,
+    "4": 0.1854,
+    "5": 0.0806,
+    "6": 0.005,
+    "7": 0.001,
+    "8": 0.0048,
+    "9": 0.0052,
+    "10": 0.0042,
+    "11": 0.0018
+   }
+  },
+  "COM": {
+   "pct": 4.35,
+   "pct_p10": 0.47,
+   "pct_p90": 9.85,
+   "vots": 1190,
+   "vots_p10": 117,
+   "vots_p90": 2528,
+   "regidors": 0,
+   "regidors_mediana": 0,
+   "regidors_p10": 0,
+   "regidors_p90": 3,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.691,
+    "1": 0.0838,
+    "2": 0.1178,
+    "3": 0.0762,
+    "4": 0.0288,
+    "5": 0.0016,
+    "6": 0.0008
+   }
+  },
+  "PP": {
+   "pct": 8.9,
+   "pct_p10": 1.5,
+   "pct_p90": 16.27,
+   "vots": 2435,
+   "vots_p10": 395,
+   "vots_p90": 4161,
+   "regidors": 2,
+   "regidors_mediana": 2,
+   "regidors_p10": 0,
+   "regidors_p90": 5,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.201,
+    "1": 0.1262,
+    "2": 0.3272,
+    "3": 0.1944,
+    "4": 0.048,
+    "5": 0.042,
+    "6": 0.0294,
+    "7": 0.0122,
+    "8": 0.016,
+    "9": 0.0036
+   }
+  },
+  "VOX": {
+   "pct": 7.56,
+   "pct_p10": 2.42,
+   "pct_p90": 12.29,
+   "vots": 2068,
+   "vots_p10": 638,
+   "vots_p90": 3270,
+   "regidors": 2,
+   "regidors_mediana": 2,
+   "regidors_p10": 0,
+   "regidors_p90": 3,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.002,
+   "distribucio_regidors": {
+    "0": 0.2592,
+    "1": 0.1336,
+    "2": 0.3718,
+    "3": 0.1456,
+    "4": 0.0516,
+    "5": 0.0186,
+    "6": 0.0096,
+    "7": 0.0074,
+    "8": 0.002,
+    "9": 0.0006
+   }
+  },
+  "CUP": {
+   "pct": 3.84,
+   "pct_p10": 0.06,
+   "pct_p90": 7.74,
+   "vots": 1049,
+   "vots_p10": 17,
+   "vots_p90": 2061,
+   "regidors": 0,
+   "regidors_mediana": 0,
+   "regidors_p10": 0,
+   "regidors_p90": 2,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.675,
+    "1": 0.1634,
+    "2": 0.106,
+    "3": 0.0428,
+    "4": 0.0128
+   }
+  }
+ },
+ "altres_llistes": {
+  "pct": 12.14,
+  "regidors_central": 2
+ },
+ "blanc_pct": 1.37,
+ "alternatives": {
+  "A · Persistència": {
+   "PSC": 41.5,
+   "ERC": 12.24,
+   "JUN": 11.84,
+   "COM": 3.84,
+   "PP": 6.49,
+   "VOX": 5.75,
+   "CUP": 4.95
+  },
+  "G · Simulador actual (β fixes)": {
+   "PSC": 39.47,
+   "ERC": 12.09,
+   "JUN": 10.9,
+   "COM": 4.62,
+   "PP": 8.84,
+   "VOX": 8.16,
+   "CUP": 2.93
+  },
+  "F2 · Composicional generals + autonòmiques": {
+   "PSC": 37.22,
+   "ERC": 13.21,
+   "JUN": 11.5,
+   "COM": 4.14,
+   "PP": 7.82,
+   "VOX": 7.41,
+   "CUP": 5.06
+  },
+  "S · Swing estimat (dgn)": {
+   "PSC": 37.17,
+   "ERC": 13.05,
+   "JUN": 11.39,
+   "COM": 4.38,
+   "PP": 9.01,
+   "VOX": 7.85,
+   "CUP": 3.69
+  }
+ },
+ "entrades": [
+  {
+   "fam": "PSC",
+   "m_prev": 41.036,
+   "g": 31.883,
+   "gn": 38.746,
+   "dgn": -6.863,
+   "a": 30.833,
+   "an": 30.833,
+   "dan": 0.0
+  },
+  {
+   "fam": "ERC",
+   "m_prev": 12.105,
+   "g": 13.391,
+   "gn": 12.358,
+   "dgn": 1.033,
+   "a": 13.425,
+   "an": 13.425,
+   "dan": 0.0
+  },
+  {
+   "fam": "JUN",
+   "m_prev": 11.71,
+   "g": 10.211,
+   "gn": 11.016,
+   "dgn": -0.805,
+   "a": 21.825,
+   "an": 21.825,
+   "dan": 0.0
+  },
+  {
+   "fam": "COM",
+   "m_prev": 3.797,
+   "g": 13.339,
+   "gn": 12.31,
+   "dgn": 1.029,
+   "a": 4.568,
+   "an": 4.568,
+   "dan": 0.0
+  },
+  {
+   "fam": "PP",
+   "m_prev": 6.417,
+   "g": 16.098,
+   "gn": 12.602,
+   "dgn": 3.496,
+   "a": 10.361,
+   "an": 10.361,
+   "dan": 0.0
+  },
+  {
+   "fam": "VOX",
+   "m_prev": 5.689,
+   "g": 10.1,
+   "gn": 7.153,
+   "dgn": 2.947,
+   "a": 7.133,
+   "an": 7.133,
+   "dan": 0.0
+  },
+  {
+   "fam": "CUP",
+   "m_prev": 4.894,
+   "g": 0.0,
+   "gn": 2.374,
+   "dgn": -2.374,
+   "a": 3.699,
+   "an": 3.699,
+   "dan": 0.0
+  }
+ ]
+}

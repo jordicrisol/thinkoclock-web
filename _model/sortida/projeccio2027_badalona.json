@@ -1,0 +1,279 @@
+{
+ "municipi": "Badalona",
+ "slug": "badalona",
+ "model": "S2 · Swing generals + autonòmiques",
+ "versio_motor": "2.0",
+ "escala_incertesa": 1.1,
+ "regidors": 27,
+ "majoria": 14,
+ "cens_referencia": 157428,
+ "oferta2027": {
+  "PSC": true,
+  "ERC": true,
+  "JUN": true,
+  "COM": true,
+  "PP": true,
+  "CS": false,
+  "VOX": true,
+  "CUP": false
+ },
+ "participacio": {
+  "central": 65.9,
+  "p10": 56.9,
+  "p90": 72.0,
+  "model": "T1: participació municipal anterior + κ·(canvi de participació a les generals)",
+  "kappa": 0.578
+ },
+ "candidatures": {
+  "PSC": {
+   "pct": 9.24,
+   "pct_p10": 3.62,
+   "pct_p90": 17.75,
+   "vots": 9591,
+   "vots_p10": 3458,
+   "vots_p90": 16660,
+   "regidors": 2,
+   "regidors_mediana": 2,
+   "regidors_p10": 0,
+   "regidors_p90": 5,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.1976,
+    "1": 0.0862,
+    "2": 0.2696,
+    "3": 0.2268,
+    "4": 0.107,
+    "5": 0.0816,
+    "6": 0.0312
+   }
+  },
+  "ERC": {
+   "pct": 7.74,
+   "pct_p10": 3.71,
+   "pct_p90": 12.08,
+   "vots": 8034,
+   "vots_p10": 3667,
+   "vots_p90": 12469,
+   "regidors": 2,
+   "regidors_mediana": 2,
+   "regidors_p10": 0,
+   "regidors_p90": 3,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.2282,
+    "1": 0.1222,
+    "2": 0.3634,
+    "3": 0.23,
+    "4": 0.041,
+    "5": 0.0146,
+    "6": 0.0006
+   }
+  },
+  "JUN": {
+   "pct": 4.35,
+   "pct_p10": 1.42,
+   "pct_p90": 7.1,
+   "vots": 4513,
+   "vots_p10": 1509,
+   "vots_p90": 7041,
+   "regidors": 0,
+   "regidors_mediana": 0,
+   "regidors_p10": 0,
+   "regidors_p90": 2,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.6636,
+    "1": 0.208,
+    "2": 0.113,
+    "4": 0.003,
+    "5": 0.0112,
+    "6": 0.0012
+   }
+  },
+  "COM": {
+   "pct": 13.28,
+   "pct_p10": 6.93,
+   "pct_p90": 22.4,
+   "vots": 13790,
+   "vots_p10": 6608,
+   "vots_p90": 21832,
+   "regidors": 4,
+   "regidors_mediana": 3,
+   "regidors_p10": 2,
+   "regidors_p90": 7,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.0718,
+    "1": 0.017,
+    "2": 0.1664,
+    "3": 0.3542,
+    "4": 0.1424,
+    "5": 0.095,
+    "6": 0.0408,
+    "7": 0.0838,
+    "8": 0.0258,
+    "9": 0.001,
+    "10": 0.0012,
+    "11": 0.0006
+   }
+  },
+  "PP": {
+   "pct": 60.2,
+   "pct_p10": 51.14,
+   "pct_p90": 68.02,
+   "vots": 62517,
+   "vots_p10": 49506,
+   "vots_p90": 72114,
+   "regidors": 19,
+   "regidors_mediana": 19,
+   "regidors_p10": 16,
+   "regidors_p90": 22,
+   "prob_majoria": 0.98,
+   "prob_primera_forca": 1.0,
+   "distribucio_regidors": {
+    "11": 0.0004,
+    "12": 0.0012,
+    "13": 0.0188,
+    "14": 0.022,
+    "15": 0.036,
+    "16": 0.1068,
+    "17": 0.1062,
+    "18": 0.1734,
+    "19": 0.1776,
+    "20": 0.1804,
+    "21": 0.0738,
+    "22": 0.0928,
+    "23": 0.007,
+    "24": 0.0014,
+    "25": 0.0022
+   }
+  },
+  "VOX": {
+   "pct": 2.61,
+   "pct_p10": 0.06,
+   "pct_p90": 5.49,
+   "vots": 2715,
+   "vots_p10": 57,
+   "vots_p90": 5676,
+   "regidors": 0,
+   "regidors_mediana": 0,
+   "regidors_p10": 0,
+   "regidors_p90": 1,
+   "prob_majoria": 0.0,
+   "prob_primera_forca": 0.0,
+   "distribucio_regidors": {
+    "0": 0.87,
+    "1": 0.0536,
+    "2": 0.0504,
+    "3": 0.0182,
+    "4": 0.007,
+    "5": 0.0008
+   }
+  }
+ },
+ "altres_llistes": {
+  "pct": 1.33,
+  "regidors_central": 0
+ },
+ "blanc_pct": 1.27,
+ "alternatives": {
+  "A · Persistència": {
+   "PSC": 14.66,
+   "ERC": 7.63,
+   "JUN": 4.78,
+   "COM": 13.14,
+   "PP": 55.86,
+   "VOX": 1.35
+  },
+  "G · Simulador actual (β fixes)": {
+   "PSC": 13.1,
+   "ERC": 7.25,
+   "JUN": 4.05,
+   "COM": 12.61,
+   "PP": 57.35,
+   "VOX": 3.13
+  },
+  "F2 · Composicional generals + autonòmiques": {
+   "PSC": 11.31,
+   "ERC": 6.9,
+   "JUN": 3.88,
+   "COM": 11.9,
+   "PP": 62.14,
+   "VOX": 1.42
+  },
+  "S · Swing estimat (dgn)": {
+   "PSC": 9.21,
+   "ERC": 7.7,
+   "JUN": 4.3,
+   "COM": 13.22,
+   "PP": 60.15,
+   "VOX": 2.83
+  }
+ },
+ "entrades": [
+  {
+   "fam": "PSC",
+   "m_prev": 14.615,
+   "g": 32.448,
+   "gn": 40.663,
+   "dgn": -8.215,
+   "a": 35.232,
+   "an": 35.232,
+   "dan": 0.0
+  },
+  {
+   "fam": "ERC",
+   "m_prev": 7.603,
+   "g": 9.778,
+   "gn": 9.651,
+   "dgn": 0.127,
+   "a": 12.277,
+   "an": 12.277,
+   "dan": 0.0
+  },
+  {
+   "fam": "JUN",
+   "m_prev": 4.764,
+   "g": 4.484,
+   "gn": 5.2,
+   "dgn": -0.716,
+   "a": 12.753,
+   "an": 12.753,
+   "dan": 0.0
+  },
+  {
+   "fam": "COM",
+   "m_prev": 13.101,
+   "g": 15.659,
+   "gn": 15.455,
+   "dgn": 0.204,
+   "a": 6.123,
+   "an": 6.123,
+   "dan": 0.0
+  },
+  {
+   "fam": "PP",
+   "m_prev": 55.694,
+   "g": 22.922,
+   "gn": 16.64,
+   "dgn": 6.283,
+   "a": 15.915,
+   "an": 15.915,
+   "dan": 0.0
+  },
+  {
+   "fam": "VOX",
+   "m_prev": 1.343,
+   "g": 10.185,
+   "gn": 8.019,
+   "dgn": 2.166,
+   "a": 8.973,
+   "an": 8.973,
+   "dan": 0.0
+  }
+ ]
+}
