@@ -13,10 +13,17 @@ import MOTOR from '../data/motor.json';
  *   Llistes locals: el seu % de 2023. Blanc: el de 2023. Normalització a 100 i D'Hondt.
  * El senyal autonòmic del model S2 és zero el 2027 (les autonòmiques de 2024 són les més properes a la
  * municipal de 2023), per això no hi apareix.
+ *
+ * v2.1 (04/12/2026) · Participació i mobilització diferencial:
+ *   - Participació per defecte: franja de l'equip de dades de TOC, 49–53% (central 51%), en lloc del 59,5% del model T1.
+ *   - ΔPSC = e · (participació T1 − participació suposada), presa proporcionalment de la resta de candidatures.
+ *     e = 0,38 punts de PSC per punt de participació (model/mobilitzacio.py: residus fora de mostra del S2 de
+ *     12 municipis, 1995–2023, efectes fixos de municipi; p = 0,01). Amb menys participació, el PSC hi guanya.
+ *   - A la simulació, cada escenari sorteja una participació dins de la franja i hi aplica el mateix efecte.
  * Les hipòtesis de context de l'equip (efecte alcaldessa, desgast, Aliança) són controls separats i, per defecte,
  * desactivades: el resultat per defecte és el del model.
  */
-export const MODEL_VERSION = '2.0';
+export const MODEL_VERSION = '2.1';
 
 export type ModelFamily = 'PSC' | 'ERC' | 'COM' | 'PP' | 'VOX' | 'JUN' | 'CS' | 'CUP' | 'AC' | 'ALH';
 export const MODEL_FAMILIES: ModelFamily[] = ['PSC', 'ERC', 'COM', 'PP', 'VOX', 'JUN', 'CS', 'CUP', 'AC', 'ALH'];
@@ -30,8 +37,12 @@ export interface Hypotheses {
   acLevel: number;
   /** % de vàlids de les llistes locals sense equivalent general (2023: 4,87%). */
   localLists: number;
-  /** Participació municipal (% del cens). Per defecte, la del model de participació (T1). Només afecta els vots absoluts. */
+  /** Participació municipal suposada (% del cens). Per defecte, el centre de la franja de l'equip de dades (51%). */
   turnout: number;
+  /** Amplada de la franja de participació (± punts) que es sorteja a la simulació. Per defecte ±2 (49–53%). */
+  turnoutBand: number;
+  /** Mobilització diferencial: punts de PSC per cada punt de participació per sota de la del model T1 (59,5%). 0 = sense efecte. */
+  turnoutEffect: number;
 }
 export interface FamilyParam { beta: number; ratio: number; runs: boolean }
 export interface ModelParams { families: Record<ModelFamily, FamilyParam>; hypotheses: Hypotheses }
@@ -39,13 +50,19 @@ export interface ModelParams { families: Record<ModelFamily, FamilyParam>; hypot
 const coef = MOTOR.coeficients as Record<string, { beta_generals: number }>;
 const ratio = MOTOR.ratio_entrada as Record<string, number>;
 const runs = MOTOR.oferta2027 as Record<string, boolean>;
+/** Participació que el model S2 du implícita (model de participació T1 amb el 29N). Referència de la mobilització diferencial. */
+export const TURNOUT_REF = MOTOR.participacio.central;
+const TEAM_T = MOTOR.participacio_equip;
 export const DEFAULT_PARAMS: ModelParams = {
   families: Object.fromEntries(MODEL_FAMILIES.map((f) => [f, {
     beta: +(coef[f]?.beta_generals ?? MOTOR.coeficients_comuns.beta_generals).toFixed(2),
     ratio: +(ratio[f] ?? MOTOR.ratio_entrada_comuna).toFixed(2),
     runs: runs[f] ?? false,
   }])) as Record<ModelFamily, FamilyParam>,
-  hypotheses: { olgaEffect: 0, ercWear: 0, acLevel: 0, localLists: 4.87, turnout: MOTOR.participacio.central },
+  hypotheses: {
+    olgaEffect: 0, ercWear: 0, acLevel: 0, localLists: 4.87,
+    turnout: TEAM_T.central, turnoutBand: (TEAM_T.maxim - TEAM_T.minim) / 2, turnoutEffect: MOTOR.mobilitzacio.elasticitat,
+  },
 };
 
 /** Preset amb les hipòtesis de context de l'equip (H1–H4 de config/viladecans.json). No és el model. */
@@ -119,6 +136,12 @@ export function shift(m: Partial<Record<FamilyId, number>>, to: FamilyId, pts: n
   m[to] = (m[to] ?? 0) + t;
 }
 
+/** Mobilització diferencial: `pts` punts al PSC (negatiu: en perd), presos proporcionalment de totes les altres candidatures i llistes. */
+export function mobilise(m: Partial<Record<FamilyId, number>>, pts: number) {
+  if (!pts) return;
+  shift(m, 'PSC', pts, (Object.keys(m) as FamilyId[]).filter((f) => f !== 'PSC'));
+}
+
 /** Projecta el vot municipal a partir d'un vot general. `noise` es manté per compatibilitat (la simulació pertorba després). */
 export function project(input: GeneralInput, params: ModelParams = DEFAULT_PARAMS, noise?: (f: FamilyId, v: number) => number): Projection {
   const H = params.hypotheses;
@@ -148,6 +171,8 @@ export function project(input: GeneralInput, params: ModelParams = DEFAULT_PARAM
   if (H.acLevel > 0 && params.families.AC.runs) shift(m, 'AC', H.acLevel - (m.AC ?? 0), ['VOX', 'PP']);
   if (H.olgaEffect) shift(m, 'PSC', H.olgaEffect, ['ERC', 'JUN', 'COM']);
   steps.push({ label: 'Hipòtesis de context', psc: m.PSC ?? 0 });
+  mobilise(m, H.turnoutEffect * (TURNOUT_REF - H.turnout));
+  steps.push({ label: 'Mobilització diferencial', psc: m.PSC ?? 0 });
   const census = input.census && !input.historical ? input.census : CENSUS_29N;
   const municipalValid = census * (H.turnout / 100) * (1 - NULL_RATE_M23);
   const entries = (Object.keys(m) as FamilyId[]).filter((f) => f !== 'LOC').map((f) => ({ id: f, votes: (m[f]! / 100) * municipalValid }));

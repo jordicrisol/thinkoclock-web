@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { dhondt } from './dhondt';
-import { project, DEFAULT_PARAMS, inputFromElection, gapToMajority, teamPreset, type ModelParams } from './model';
+import { project, DEFAULT_PARAMS, inputFromElection, gapToMajority, teamPreset, TURNOUT_REF, type ModelParams } from './model';
 import MOTOR from '../data/motor.json';
 import R29N from '../data/resultat29n.json';
 import { simulate, DEFAULT_SIM } from './simulate';
@@ -59,9 +59,14 @@ describe("D'Hondt amb casos coneguts", () => {
   });
 });
 
-describe('Motor estadístic v2.0', () => {
+describe('Motor estadístic v2.1', () => {
   const neutral: ModelParams = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
   neutral.families.CS.runs = true; neutral.families.AC.runs = false; neutral.families.ALH.runs = false;
+  neutral.hypotheses.turnoutEffect = 0;
+  /** Model S2 pur (el que reprodueix _model en Python): sense mobilització diferencial ni franja de participació. */
+  const s2: ModelParams = JSON.parse(JSON.stringify(DEFAULT_PARAMS));
+  s2.hypotheses.turnoutEffect = 0; s2.hypotheses.turnoutBand = 0;
+  const in29 = () => ({ ...R29N, candidates: R29N.candidates.map((c, i) => ({ id: String(i), name: c.name, family: c.family as never, votes: c.votes })) });
 
   it('amb el 23J (sense canvi a les generals) i l\'oferta de 2023, torna exactament les municipals de 2023', () => {
     const r = project(inputFromElection('G2023'), neutral);
@@ -70,7 +75,7 @@ describe('Motor estadístic v2.0', () => {
     expect(r.seats).toMatchObject({ PSC: 12, ERC: 5, PP: 3, VOX: 3, COM: 2 });
   });
   it('prova d\'acceptació: reprodueix la projecció central de _model (Python) amb el 29N', () => {
-    const r = project({ ...R29N, candidates: R29N.candidates.map((c, i) => ({ id: String(i), name: c.name, family: c.family as never, votes: c.votes })) });
+    const r = project(in29(), s2);
     for (const [f, ref] of Object.entries(MOTOR.referencia)) {
       expect(Math.abs((r.shares[f as never] ?? 0) - ref.pct)).toBeLessThan(0.2);
       expect(r.seats[f] ?? 0).toBe(ref.regidors);
@@ -94,6 +99,20 @@ describe('Motor estadístic v2.0', () => {
     expect(t.hypotheses.olgaEffect).toBeGreaterThan(0);
     expect(t.families.PSC.beta).toBeLessThan(DEFAULT_PARAMS.families.PSC.beta);
   });
+  it('participació per defecte: franja de l\'equip de dades (49–53%)', () => {
+    expect(DEFAULT_PARAMS.hypotheses.turnout).toBe(51);
+    expect(DEFAULT_PARAMS.hypotheses.turnoutBand).toBe(2);
+    expect(DEFAULT_PARAMS.hypotheses.turnoutEffect).toBeGreaterThan(0);
+  });
+  it('mobilització diferencial: amb menys participació el PSC hi guanya, i en perd amb més', () => {
+    const a = project(in29(), s2), b = project(in29());
+    const e = DEFAULT_PARAMS.hypotheses.turnoutEffect * (TURNOUT_REF - 51);
+    expect(b.shares.PSC! - a.shares.PSC!).toBeCloseTo(e, 6);
+    const hi = JSON.parse(JSON.stringify(DEFAULT_PARAMS)); hi.hypotheses.turnout = TURNOUT_REF + 5;
+    expect(project(in29(), hi).shares.PSC!).toBeLessThan(a.shares.PSC!);
+    const s = Object.values(b.shares).reduce((x, y) => x + (y ?? 0), 0) + b.blank;
+    expect(s).toBeCloseTo(100, 6);
+  });
   it('la distància a la majoria és coherent amb els escons', () => {
     const r = project(inputFromElection('G2023'), neutral);
     const g = gapToMajority(r.shares, r.blank)!;
@@ -109,7 +128,8 @@ describe('Simulació', () => {
   });
   it('la forquilla del PSC amb el 29N coincideix amb la de _model (±1 regidor)', () => {
     const i = { ...R29N, candidates: R29N.candidates.map((c, k) => ({ id: String(k), name: c.name, family: c.family as never, votes: c.votes })) };
-    const r = simulate(i, DEFAULT_PARAMS, { ...DEFAULT_SIM, n: 3000 });
+    const p: ModelParams = JSON.parse(JSON.stringify(DEFAULT_PARAMS)); p.hypotheses.turnoutEffect = 0; p.hypotheses.turnoutBand = 0;
+    const r = simulate(i, p, { ...DEFAULT_SIM, n: 3000 });
     expect(Math.abs(r.forks.PSC!.seats[0] - MOTOR.referencia.PSC.p10)).toBeLessThanOrEqual(1);
     expect(Math.abs(r.forks.PSC!.seats[1] - MOTOR.referencia.PSC.p90)).toBeLessThanOrEqual(1);
   });

@@ -72,5 +72,12 @@
       "estat": "Pendent del baròmetre municipal del GESOP (gener de 2027)",
       "justificacio": "Prima personal de la candidata. L'equip la vol pujar dels +2 punts del simulador. Es calibrarà amb la diferència entre la intenció de vot municipal i la general del baròmetre (model/poll.py)."
     }
-  ]
+  ],
+  "participacio_equip": {
+    "minim": 49.0,
+    "maxim": 53.0,
+    "central": 51.0,
+    "font": "Equip de dades i anàlisi de Think O'Clock (04/12/2026)",
+    "nota": "Participació municipal suposada per al maig de 2027. Substitueix la del model de participació (59,5%) com a valor per defecte del simulador."
+  }
 }

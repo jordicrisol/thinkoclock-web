@@ -1,0 +1,32 @@
+{
+ "elasticitat": 0.384,
+ "principal": {
+  "especificacio": "residu S2 del PSC ~ sorpresa de participació + efectes fixos de municipi",
+  "e": -0.384,
+  "se": 0.15,
+  "p": 0.011,
+  "n": 94
+ },
+ "comprovacions": {
+  "sense_efectes_fixos": {
+   "e": -0.383,
+   "se": 0.138,
+   "p": 0.006,
+   "n": 94
+  },
+  "efectes_fixos_any": {
+   "e": -0.175,
+   "se": 0.246,
+   "p": 0.477,
+   "n": 94
+  },
+  "baix_llobregat": {
+   "e": -0.151,
+   "se": 0.144,
+   "p": 0.295,
+   "n": 40
+  },
+  "seccions_viladecans_transversal": -0.694
+ },
+ "lectura": "Per cada punt que la participació municipal queda per sota del que preveu el model de participació, el PSC treu de mitjana uns 0,4 punts més del que projecta el model (12 municipis, 1995-2023). És un efecte robust amb efectes fixos de municipi, però més feble i no significatiu si es controla per l'any (part de l'efecte és l'onada estatal) i només amb el Baix Llobregat."
+}

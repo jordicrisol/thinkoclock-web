@@ -33,14 +33,14 @@ export const DEMO_29N = (): NightInput => ({
 const EMPTY = (): NightInput => ({ blank: 0, null: 0, candidates: TEMPLATE_29N(), status: 'empty' });
 /** Resultat del 29N fixat a l'eina (escrutini del Ministeri al 100%): és l'entrada per defecte, sense dependre de cap lectura externa. */
 export const RESULT_29N = (): NightInput => ({ ...(R29N as Omit<NightInput, 'candidates'>), candidates: R29N.candidates.map((c) => ({ id: id(), name: c.name, family: c.family as CandidateInput['family'], votes: c.votes })) });
-const KEY = 'viladecans2027.v2'; // v2: motor estadístic 2.0 (paràmetres nous; els desats amb la v1 no són compatibles)
-const fresh = (): State => ({ v: 2, rev: 0, input: RESULT_29N(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
+const KEY = 'viladecans2027.v3'; // v3: motor 2.1 (participació de l'equip i mobilització diferencial; els paràmetres desats abans no són compatibles)
+const fresh = (): State => ({ v: 3, rev: 0, input: RESULT_29N(), params: structuredClone(DEFAULT_PARAMS), sim: { ...DEFAULT_SIM }, log: [], theme: 'auto', present: false });
 
 function load(): State { const st = loadRaw(); if (!hasData(st.input) || st.input.status === 'demo') st.input = RESULT_29N(); return st; }
 function loadRaw(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.v === 2 && s.input && s.params) return { ...fresh(), ...s, present: false };
+    if (s && s.v === 3 && s.input && s.params) return { ...fresh(), ...s, present: false };
   } catch { /* emmagatzematge no disponible */ }
   return fresh();
 }

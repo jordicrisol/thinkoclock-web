@@ -105,7 +105,7 @@ export function Overview() {
             </tbody>
           </table>
         </div>
-        <p className="src">Vots estimats amb una participació municipal del {String(turnout).replace('.', ',')}% del cens (model de participació del motor v2.0). Ple de 2023: resultats oficials definitius.</p>
+        <p className="src">Vots estimats amb una participació municipal del {String(turnout).replace('.', ',')}% del cens (franja de l’equip de dades de TOC, 49–53%; amb menys participació el PSC hi guanya: mobilització diferencial, motor v2.1). Ple de 2023: resultats oficials definitius.</p>
       </section>
     </>
   );

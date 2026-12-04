@@ -122,7 +122,9 @@ const HYP: { k: keyof Hypotheses; label: string; origin: string; step: number; u
   { k: 'ercWear', label: 'H2 · Fi del desgast del mandat anterior (punts d’ERC al PSC)', origin: "Hipòtesi de l'equip", step: 0.5, unit: 'p.' },
   { k: 'acLevel', label: 'H3 · Nivell d’Aliança Catalana (de Vox i PP; 0 = model)', origin: "Hipòtesi de l'equip · ref. PxC 2011: 5,6%", step: 0.5, unit: '%' },
   { k: 'localLists', label: 'Llistes locals sense equivalent general', origin: 'Observat (2023: 4,87%)', step: 0.1, unit: '%' },
-  { k: 'turnout', label: 'Participació municipal (només vots absoluts)', origin: 'Model T1 (interval 80%: 50–66%)', step: 0.5, unit: '%' },
+  { k: 'turnout', label: 'Participació municipal suposada (central)', origin: "Equip de dades de TOC: 49–53% · model T1: 59,5%", step: 0.5, unit: '%' },
+  { k: 'turnoutBand', label: 'Franja de participació a la simulació (± punts)', origin: 'Equip de dades de TOC (49–53%)', step: 0.5, unit: 'p.' },
+  { k: 'turnoutEffect', label: 'Mobilització diferencial (punts de PSC per punt de participació per sota del 59,5%)', origin: 'Estimat: 12 municipis, 1995–2023 (p = 0,01; Baix Llobregat: 0,15)', step: 0.05, unit: 'p.' },
 ];
 
 function Controls() {
@@ -148,10 +150,10 @@ function Controls() {
       </div>
       <div className="s6">
         <h3>Hipòtesis de context</h3>
-        <p className="xs mute" style={{ margin: '4px 0 8px' }}>Supòsits de l'equip, separats del model. Per defecte, desactivats (valor 0).</p>
+        <p className="xs mute" style={{ margin: '4px 0 8px' }}>H1–H4: supòsits de l'equip, separats del model i desactivats per defecte (valor 0). Participació i mobilització diferencial: actives per defecte (franja de l'equip de dades i efecte estimat amb dades).</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '4px 0 10px' }}>
           <button className="btn" onClick={() => actions.teamPreset()} disabled={isTeam}>Activar les hipòtesis de l'equip (H1–H4)</button>
-          <button className="btn" onClick={() => actions.resetParams()} disabled={JSON.stringify(params) === JSON.stringify(DEFAULT_PARAMS) && JSON.stringify(sim) === JSON.stringify(DEFAULT_SIM)}>Tornar al model v2.0</button>
+          <button className="btn" onClick={() => actions.resetParams()} disabled={JSON.stringify(params) === JSON.stringify(DEFAULT_PARAMS) && JSON.stringify(sim) === JSON.stringify(DEFAULT_SIM)}>Tornar al model v2.1</button>
         </div>
         {HYP.map((h) => (
           <div key={h.k} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 110px', gap: 10, alignItems: 'center', padding: '7px 0', borderBottom: '1px solid var(--line2)' }}>
@@ -191,7 +193,7 @@ export function Lab() {
         </section>
       </div>
       <section className="block">
-        <header><div><h2 className="sec">Controls del model</h2><p className="q">Els canvis s'apliquen a tot el producte i queden marcats com a modificats. Els valors de referència són els del motor estadístic v2.0.</p></div></header>
+        <header><div><h2 className="sec">Controls del model</h2><p className="q">Els canvis s'apliquen a tot el producte i queden marcats com a modificats. Els valors de referència són els del motor estadístic v2.1.</p></div></header>
         <Controls />
       </section>
     </>
