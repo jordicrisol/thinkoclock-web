@@ -79,7 +79,7 @@ part['G'].append([2026.9, r(100 * T26['voters'] / T26['census'])])
 geo = {'s26': [{'s': f['s'], 'g': f['g']} for f in geo26 if f['s'] in sec26]}
 out = {'resultat': resultat, 'participacio29n': r(100 * T26['voters'] / T26['census']), 'participacio23J': r(100 * T23['voters'] / T23['census']),
        'votants': [T23['voters'], T26['voters']], 'saldos': saldos, 'seccions': seccions, 'tipusCompte': compte, 'serie': serie,
-       'participacio': part, 'geo': geo, 'M2023': {k: v for k, v in TM['votes'].items()}}
+       'participacio': part, 'geo': geo, 'cens29': T26['census'], 'M2023': {k: v for k, v in TM['votes'].items()}}
 # model de perfils (privat, fora del repositori públic)
 pf = os.path.join(R, '_infera/privat/viladecans/perfils-29n.json')
 if os.path.exists(pf):

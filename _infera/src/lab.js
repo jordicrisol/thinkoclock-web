@@ -1,6 +1,6 @@
 // Laboratori d'hipòtesis del panell INFERA: recalcula amb el motor del municipi i publica l'escenari a l'informe del client.
 import { scenario, get, set } from './scenario.js';
-import { col, n0, n1, pc, sg, esc, hbars, hemicycle } from './lib.js';
+import { col, n0, n1, pc, sg, esc, hbars, hemicycle, ramp } from './lib.js';
 const REPO = 'jordicrisol/thinkoclock-web';
 const $ = (s, r = document) => r.querySelector(s);
 const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
@@ -59,16 +59,16 @@ export function wireLab(root, m, M) {
     out.innerHTML = `<div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">
       <div class="kpi"><div class="v">${pc(s.pct)}</div><div class="l">vot ${P} · ref. ${pc(ref.pct)}</div></div>
       <div class="kpi"><div class="v">${s.ple[P] || 0}${d(s.ple[P] || 0, ref.ple[P] || 0)}</div><div class="l">regidors · forquilla ${s.forquilla}</div></div>
-      <div class="kpi"><div class="v">${s.probMajoria}%</div><div class="l">escenaris amb majoria · ref. ${ref.probMajoria}%</div></div>
-      <div class="kpi"><div class="v">${s.falten ? (s.falten.central ? '≈' + n0(s.falten.central) : 'Majoria') : '—'}</div><div class="l">vots que falten · ${s.falten ? n0(s.falten.baixa) + '–' + n0(s.falten.alta) : ''}</div></div></div>
+      ${s.probSegona != null ? `<div class="kpi"><div class="v">${s.probSegona}%</div><div class="l">${P} segona força · PSC majoria ${s.probMajoria}% (ref. ${ref.probMajoria}%)</div></div>` : `<div class="kpi"><div class="v">${s.probMajoria}%</div><div class="l">escenaris amb majoria · ref. ${ref.probMajoria}%</div></div>`}
+      <div class="kpi"><div class="v">${s.falten ? (s.falten.central ? '≈' + n0(s.falten.central) : 'Majoria') : '—'}</div><div class="l">vots per al regidor següent · ${s.falten ? n0(s.falten.baixa) + (s.falten.alta ? '–' + n0(s.falten.alta) : ' · amb participació alta, ja hi és') : ''}</div></div></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start"><div>${hemicycle(s.ple, M.total, { w: 380, majority: M.majoria })}</div>
-      <div>${hbars(s.pas.map((x, i) => ({ label: x.label, v: x.pct, ref: ref.pas[i].pct, color: i === s.pas.length - 1 ? col(P) : 'rgba(227,36,43,.45)', txt: pc(x.pct) })), { w: 470, rowH: 28, lab: 200, refLabel: 'Validat', max: Math.max(50, ...s.pas.map((x) => x.pct)) })}</div></div>`;
+      <div>${hbars(s.pas.map((x, i) => ({ label: x.label, v: x.pct, ref: ref.pas.find((r) => r.label === x.label)?.pct, color: i === s.pas.length - 1 ? col(P) : ramp(col(P), .45), txt: pc(x.pct) })), { w: 470, rowH: 28, lab: 200, refLabel: 'Validat', max: Math.max(50, ...s.pas.map((x) => x.pct)) })}</div></div>`;
   };
   let tm; const sched = () => { clearTimeout(tm); tm = setTimeout(draw, 60); };
   const sync = () => box.querySelectorAll('input[type=range]').forEach((r) => { r.value = get(params, r.dataset.k); $(`[data-out="${r.dataset.k}"]`, box).textContent = n2v(+r.value, +r.dataset.st) + (r.dataset.u ? ' ' + r.dataset.u : ''); });
   box.addEventListener('input', (e) => { const r = e.target.closest('input[type=range]'); if (!r) return; set(params, r.dataset.k, +r.value); $(`[data-out="${r.dataset.k}"]`, box).textContent = n2v(+r.value, +r.dataset.st) + (r.dataset.u ? ' ' + r.dataset.u : ''); box.querySelector('.chips .on')?.classList.remove('on'); sched(); });
   box.querySelector('.chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; box.querySelector('.chips .on')?.classList.remove('on'); b.classList.add('on');
-    params = b.dataset.p === 'model' ? Object.assign(M.modelOnly(), {}) : M.validated(); if (b.dataset.p === 'model') { const v = M.validated(); params.hypotheses.turnout = v.hypotheses.turnout; params.hypotheses.turnoutEffect = v.hypotheses.turnoutEffect; } sync(); draw(); });
+    params = b.dataset.p === 'model' ? Object.assign(M.modelOnly(), {}) : M.validated(); if (b.dataset.p === 'model' && !M.scenario) { const v = M.validated(); params.hypotheses.turnout = v.hypotheses.turnout; params.hypotheses.turnoutEffect = v.hypotheses.turnoutEffect; } sync(); draw(); });
   draw();
   const msg = $('#pub-msg', box);
   const say = (t, ok) => { msg.innerHTML = t; msg.style.color = ok == null ? '' : ok ? 'var(--ok)' : '#ff9b9b'; };
@@ -79,7 +79,7 @@ export function wireLab(root, m, M) {
   }
   $('#pub', box).addEventListener('click', async () => {
     try { const pw = await prep(); say('Calculant 5.000 simulacions…'); await new Promise((r) => setTimeout(r, 30));
-      const sc = scenario(M, params, { n: 5000 }); const foto = [...box.querySelectorAll('[data-foto]')].map((i) => i.value.trim());
+      const sc = scenario(M, params, { n: 5000 }); sc.hist = undefined; const foto = [...box.querySelectorAll('[data-foto]')].map((i) => i.value.trim());
       const enc = await encrypt({ slug: m.slug, publicat: new Date().toISOString(), params, sc, foto }, pw);
       const path = `infera/${m.slug}/escenari.enc`, cur = await gh(path);
       const body = { message: `INFERA: escenari publicat a l'informe de ${m.nom} [skip ci]`, content: btoa(JSON.stringify(enc)), ...(cur ? { sha: cur.sha } : {}) };

@@ -2,6 +2,7 @@
 export const get = (o, k) => k.split('.').reduce((a, x) => a?.[x], o);
 export const set = (o, k, v) => { const p = k.split('.'); const l = p.pop(); p.reduce((a, x) => a[x], o)[l] = v; };
 export function scenario(M, params, { n = 2000 } = {}) {
+  if (M.scenario) return M.scenario(params, { n });
   const P = M.partit, H = params.hypotheses;
   const pr = M.project(M.input, params);
   const sim = M.simulate(M.input, params, { n, seed: 20270528, scale: 1 });

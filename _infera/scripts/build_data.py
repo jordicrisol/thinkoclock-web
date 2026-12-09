@@ -118,6 +118,20 @@ for p in sorted(glob.glob(os.path.join(R, '_infera/privat/informes/*.json'))):
                   'backtest': bt_cli, 'participacioHist': c['participacio'], 'r29': r29m, 'generals29n': gen,
                   'seccions': c['seccions'], 'corrSeccio': csec, 'informe': os.path.exists(os.path.join(R, '_infera/privat', inf['slug'], 'informe.json'))})
 
+# bases del motor S2 per municipi (fila 2027 del panel): per als laboratoris del panell
+bases = {}
+for m in NOMS:
+    rr = [r for r in panel if r['mun'] == m and r['year'] == '2027']
+    if not rr or not os.path.exists(os.path.join(S, f'projeccio2027_{m}.json')): continue
+    e = json.load(open(os.path.join(R, f'_dades-electorals/municipis/{m}/eleccions.json')))['eleccions']
+    m23 = next(x for x in e if x['id'] == 'M20231')
+    of = json.load(open(os.path.join(S, f'projeccio2027_{m}.json')))['oferta2027']
+    bases[m] = {'fams': [{'fam': r['fam'], 'm_prev': f(r['m_prev'], 4) or 0, 'g': f(r['g'], 4) or 0, 'gn': f(r['gn'], 4) or 0, 'a': f(r['a'], 4) or 0, 'ran': bool(of.get(r['fam'], False))} for r in rr],
+                'gn': {r['fam']: f(r['gn'], 4) or 0 for r in rr}, 'loc': f(rr[0]['oth_prev'], 4), 'blank': f(rr[0]['blank_prev'], 4),
+                'nullRate': m23['nuls'] / m23['votants'], 'census': int(rr[0]['cens']), 'bloc': True,
+                'turnoutModel': json.load(open(os.path.join(S, f'projeccio2027_{m}.json')))['participacio']['central']}
+os.makedirs(os.path.join(R, '_infera/src/informes'), exist_ok=True)
+json.dump(bases, open(os.path.join(R, '_infera/src/informes/bases.json'), 'w'), ensure_ascii=False)
 out = {'generat': __import__('datetime').date.today().isoformat(), 'global': glob_, 'municipis': munis}
 os.makedirs(os.path.join(R, '_infera/src'), exist_ok=True)
 json.dump(out, open(os.path.join(R, '_infera/src/data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
