@@ -1,15 +1,14 @@
 // Informe interactiu d'un municipi (infera/<municipi>): la presentació definitiva convertida en pàgina,
 // amb mapes per secció, explorador de perfils i el pas a pas de la projecció.
-import { scenario } from './scenario.js';
+import { escenari } from './engine.js';
 import { col, nom, n0, n1, pc, sg, esc, initTip, hbars, divbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 
 const FAMN = { Comuns: 'COM', Junts: 'JUN', Vox: 'VOX', Altres: 'ALT' };
 const $ = (s, r = document) => r.querySelector(s);
 
-export async function render(I0, D, MOT) {
+export async function render(I0, D, F0, B) {
   setRampBg([255, 255, 255]); initTip();
-  const base = scenario(MOT, MOT.validated(), { n: 5000 });
-  draw(I0, D, base, null);
+  draw(I0, D, escenari(F0, B, { n: 5000 }), { foto: F0.foto, inicial: true });
   // escenari publicat des del panell INFERA (xifrat amb la contrasenya del client)
   try {
     const K = `infera-${I0.slug}-pw`; const pw = sessionStorage.getItem(K) || localStorage.getItem(K); if (!pw) return;
@@ -18,8 +17,8 @@ export async function render(I0, D, MOT) {
     const b = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
     const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u(E.salt), iterations: E.it, hash: 'SHA-256' }, b, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     const J = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u(E.iv) }, k, u(E.ct))));
-    if (J.slug !== I0.slug || !J.sc) return;
-    const y = scrollY; draw(I0, D, J.sc, J); scrollTo(0, y);
+    if (J.slug !== I0.slug || !J.hipotesis) return;
+    const y = scrollY; draw(I0, D, escenari({ ...F0, hipotesis: J.hipotesis }, B, { n: 5000 }), J); scrollTo(0, y);
   } catch (e) { console.warn('escenari publicat no disponible', e); }
 }
 
@@ -37,7 +36,7 @@ function draw(I0, D, SC, PUB) {
   const S = D.seccions, F = D.geo.s26; const TM = (SC.turnout[0] + SC.turnout[1]) / 2; const NM = (f) => (I.noms && I.noms[f]) || nom(f); const MO = { skip: I.mapSkip || 0 };
   const ids = Object.keys(S).sort();
   const p = { ...I.projeccio, pct: SC.pct, vots: SC.vots, ple: SC.ple, forquilla: SC.forquilla, probMajoria: SC.probMajoria,
-    pas: SC.pas.map((x, i) => [x.label, SC.text?.pas?.[i] || '', x.pct, x.d]), afegeix: SC.text?.afegeix || '',
+    pas: SC.pas.map((x) => [x.label, x.txt || '', x.pct, x.d]), afegeix: SC.afegeix || '',
     interval: SC.interval ? `entre el ${pc(SC.interval[0])} i el ${pc(SC.interval[1])}` : '' };
   const TR = `${TK.t0}–${TK.t1}%`;
 
@@ -183,7 +182,7 @@ function draw(I0, D, SC, PUB) {
   </section>
   <footer class="end"><div><div style="font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8">${esc(I.client)} · ${esc(I.titol)}</div><h2>Gràcies</h2><p>${esc(I.tancament)}</p></div>
     <div style="text-align:right">${I.laboratori ? `<a class="btn w" href="${I.laboratori}" target="_blank" rel="noopener">Obrir el laboratori d'escenaris ↗</a>` : ''}<p style="margin-top:16px;font-size:14px;opacity:.85">THINK O'CLOCK · Consultoria política i estratègia electoral</p></div></footer>
-  <div class="conf">Confidencial${PUB ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
+  <div class="conf">Confidencial${PUB && !PUB.inicial ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
   // mapes
   const bindDetail = (box, out) => { const h = (e) => { const t = e.target.closest('path[data-tip]'); if (!t) return; const sid = t.dataset.s; if (sid) out.innerHTML = detail(sid); };

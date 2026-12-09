@@ -1,11 +1,12 @@
 // INFERA · panell central: dades electorals globals i gestor de cada municipi (correlacions i hipòtesis).
 import { labHTML, wireLab } from './lab.js';
+import { escenari, omple, TIPUS as HT } from './engine.js';
 import { col, nom, n0, n1, n2, pc, sg, esc, initTip, hbars, lines, hemicycle, ramp, table } from './lib.js';
 const $ = (s, r = document) => r.querySelector(s);
 const TIPUS = { dada: 'Estimat amb dades', suposit: "Supòsit de l'equip", pendent: 'Pendent de calibrar' };
 const FAMS = ['PSC', 'ERC', 'JUN', 'COM', 'PP', 'VOX', 'CUP', 'CS'];
 
-export function render(D, MOTORS = {}) {
+export function render(D, FITXES = {}, BASES = {}) {
   const G = D.global, M = D.municipis;
   document.body.innerHTML = `<header class="top"><a class="brand" href="#global"><b>INFER<span>A</span></b><small>Think O'Clock · intel·ligència electoral</small></a>
     <nav class="nav" id="nav"></nav><span class="sp"></span><span class="meta">Dades: ${esc(D.generat)}</span></header><main id="main"></main>`;
@@ -82,7 +83,7 @@ export function render(D, MOTORS = {}) {
     const amb = new Set(M.map((m) => m.mun));
     return `<section class="hero" style="grid-template-columns:1fr"><div><div class="eyebrow">Municipis</div><h1>Gestor de <em>municipis</em></h1><p class="lead">Cada municipi amb informe tancat té el seu gestor (correlacions, hipòtesis i projecció) i la seva pàgina de client a infera/&lt;municipi&gt;.</p></div></section>
       <div class="mcards">${M.map((m) => `<a class="mc" href="#m/${m.slug}"><span class="bar" style="background:${col(m.partit)}"></span><span class="badge ok">● ${esc(m.estat)}</span><h4>${esc(m.nom)}</h4><div class="cl">${esc(m.client)} · ${esc(m.candidat)}</div>
-        <div class="row"><div><b>${m.onsom.ple[m.partit]}</b><span>regidors ${esc(m.partit)} (on som)</span></div><div><b>${esc(m.fotografia.desitjable)}</b><span>desitjable</span></div><div><b>${m.hipotesis.length}</b><span>hipòtesis</span></div></div></a>`).join('')}</div>
+        <div class="row">${(() => { const F = FITXES[m.slug], sc = escenari(F, BASES[F.mun], { n: 300 }); return `<div><b>${sc.ple[m.partit] || 0}</b><span>regidors ${esc(m.partit)} (informe)</span></div><div><b>${esc((F.foto || [])[2] || '')}</b><span>desitjable</span></div><div><b>${F.hipotesis.length}</b><span>hipòtesis</span></div>`; })()}</div></a>`).join('')}</div>
       <div class="sec"><h3>Simuladors sense informe tancat</h3><span class="ln"></span></div>
       <div class="others">${G.cobertura.filter((c) => c.simulador && !amb.has(c.slug)).map((c) => `<a href="https://thinkoclock.eu/${c.simulador}/" target="_blank" rel="noopener">${esc(c.nom)} ↗</a>`).join('')}</div>
       <div class="sec"><h3>Al model, sense simulador</h3><span class="ln"></span></div>
@@ -91,11 +92,12 @@ export function render(D, MOTORS = {}) {
 
   // ======================= GESTOR D'UN MUNICIPI =======================
   function muni(m) {
+    const F0 = FITXES[m.slug], B = BASES[F0.mun], SC0 = escenari(F0, B, { n: 800 });
     const cp = m.partit, mod = m.model.cand[cp] || {};
     const famsH = ORDH(m.historia);
     const hist = lines(famsH.map((f) => ({ label: nom(f), color: col(f), pts: Object.entries(m.historia[f]).map(([y, v]) => [+y, v]).filter((p) => p[1] > 0) })), { w: 1240, h: 300, ymin: 0, ymax: 60, yt: [0, 15, 30, 45, 60], xt: [1987, 1995, 2003, 2011, 2019, 2023] });
-    const cmp = Object.keys(m.model.cand).filter((f) => m.model.cand[f].pct > 1 || m.onsom.ple[f]).map((f) => { const c = m.model.cand[f];
-      return { f, real: (m.historia[f] || {})[2023], g: m.generals29n[f], mod: c.pct, p10: c.p10, p90: c.p90, reg: c.reg, eq: m.onsom.ple[f] || 0 }; });
+    const cmp = Object.keys(m.model.cand).filter((f) => m.model.cand[f].pct > 1 || SC0.ple[f]).map((f) => { const c = m.model.cand[f];
+      return { f, real: (m.historia[f] || {})[2023], g: m.generals29n[f], mod: c.pct, p10: c.p10, p90: c.p90, reg: c.reg, eq: SC0.ple[f] || 0 }; });
     const dot = cmpChart(cmp);
     const bl = Object.entries(m.betaLocal).filter(([f]) => FAMS.includes(f));
     const beta = betaChart(bl.map(([f, v]) => ({ f, ...v, g: m.betaGlobal[f] })));
@@ -109,25 +111,14 @@ export function render(D, MOTORS = {}) {
     const dmax = Math.max(...dist.map((d) => d[1])); const dw = 520;
     let hist2 = ''; dist.forEach(([k, v], i) => { const bh = 140 * v / dmax, x = 30 + (k - dist[0][0]) * ((dw - 40) / (dist.length + 1)); const bwid = (dw - 40) / (dist.length + 1) - 3;
       hist2 += `<rect x="${x}" y="${150 - bh}" width="${bwid}" height="${bh}" rx="3" fill="${k >= m.majoria ? col(cp) : ramp(col(cp), .5)}" data-tip="<b>${k} regidors</b>: ${pc(v * 100)} dels escenaris"/><text x="${x + bwid / 2}" y="166" text-anchor="middle" class="ax">${k}</text>`; });
-    const ncnt = (t) => m.hipotesis.filter((h) => h.tipus === t).length;
     return `<section class="mhead"><div class="t"><div class="eyebrow" style="color:${col(cp)}">${esc(m.client)} · ${esc(m.estat)} · ${esc(m.data)}</div><h1>${esc(m.nom)}</h1><div class="who">${esc(m.candidat)} · ple de ${m.ple} (majoria ${m.majoria}) · ${m.seccions} seccions</div></div>
       ${m.informe ? `<a class="btn" href="./${m.slug}/" target="_blank" rel="noopener">Informe del client ↗</a>` : '<span class="badge">Informe interactiu en preparació</span>'}<a class="btn g" href="${m.simulador}" target="_blank" rel="noopener">Simulador ↗</a></section>
     <div class="grid">
-      ${MOTORS[m.slug] ? labHTML(m, MOTORS[m.slug]) : ''}
-      <div class="card c5"><h2>Fotografia del vot</h2><p class="q">La lectura validada amb l'equip.</p>
-        <div class="foto"><div><span>Terra</span><b>${esc(m.fotografia.terra)}</b><small>regidors</small></div><div class="on"><span>On som</span><b>${esc(m.fotografia.onsom)}</b><small>regidors</small></div><div><span>Desitjable</span><b>${esc(m.fotografia.desitjable)}</b><small>regidors</small></div></div>
-        <div class="facts"><div class="fact"><b>${pc(m.onsom.pct)}</b><span>vot ${esc(cp)} estimat${m.onsom.vots ? ` · ≈${n0(m.onsom.vots)} vots` : ''}</span></div>
-        <div class="fact"><b>${m.onsom.forquilla.join('–')}</b><span>regidors (8 de cada 10 escenaris)</span></div>
-        <div class="fact"><b>≈${n0(m.onsom.falten.central)}</b><span>vots que falten (${n0(m.onsom.falten.baixa)}–${n0(m.onsom.falten.alta)})</span></div>
-        <div class="fact"><b>${m.onsom.probMajoria != null ? pc(m.onsom.probMajoria * 100, 0) : pc(m.onsom.probSegona * 100, 0)}</b><span>${m.onsom.probMajoria != null ? 'escenaris amb majoria' : 'escenaris com a segona força'}</span></div></div>
-        <p class="note">${esc(m.onsom.nota)}</p></div>
+      ${labHTML(m)}
+      <div class="card c5"><h2>Fotografia del vot</h2><p class="q">Amb la fitxa d'hipòtesis actual (es recalcula quan la canvies al laboratori).</p><div id="live-foto">${fotoHTML(SC0, F0)}</div></div>
       <div class="card c7"><h2>Ple: on som vs 2023</h2><p class="q">Escenari de l'equip (esquerra) i ple sortint de 2023 (dreta).</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px"><div>${hemicycle(m.onsom.ple, m.ple, { w: 360, majority: m.majoria })}</div><div>${hemicycle(m.ple2023, m.ple, { w: 360, majority: m.majoria })}</div></div></div>
-      <div class="card c12"><h2>Hipòtesis</h2><p class="q">Què és dada i què és supòsit. Les hipòtesis de l'equip es calibraran amb enquesta quan n'hi hagi.</p>
-        <div class="hsum">${Object.entries(TIPUS).map(([k, t]) => `<span class="tag ${k}">${ncnt(k)} · ${t}</span>`).join('')}</div>
-        <div class="hyps">${m.hipotesis.map((h) => `<div class="hyp"><div class="h"><span class="id">${esc(h.id)}</span><span class="n">${esc(h.nom)}</span><span class="tag ${h.tipus}">${TIPUS[h.tipus]}</span></div>${h.nota ? `<p>${esc(h.nota)}</p>` : ''}</div>`).join('')}</div></div>
-      <div class="card c7"><h2>Pas a pas · ${esc(cp)}</h2><p class="q">De la darrera municipal a l'estimació de l'equip.</p>
-        ${hbars(m.pas.map(([t, v, r], i) => ({ label: t, v, color: i === m.pas.length - 1 ? col(cp) : ramp(col(cp), .45), txt: `${pc(v)} · ${r} reg.` })), { w: 640, rowH: 32, lab: 230, max: Math.max(...m.pas.map((x) => x[1])) * 1.15 })}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px"><div id="live-ple">${hemicycle(SC0.ple, m.ple, { w: 360, majority: m.majoria })}</div><div>${hemicycle(m.ple2023, m.ple, { w: 360, majority: m.majoria })}</div></div></div>
+      <div class="card c12"><h2>Hipòtesis</h2><p class="q">Què és dada i què és supòsit, amb el valor actual de la fitxa.</p><div id="live-hyp">${hypHTML(F0)}</div></div>
       <div class="card c5"><h2>Regidors ${esc(cp)} · model només dades</h2><p class="q">Distribució en 5.000 simulacions del motor (sense hipòtesis de l'equip). Color ple: majoria.</p>
         <svg viewBox="0 0 ${dw} 172">${hist2}</svg><p class="note">Mediana ${mod.reg} regidors · ${pc(mod.pct)} (${pc(mod.p10)}–${pc(mod.p90)}) · majoria ${pc((mod.maj || 0) * 100, 0)} · primera força ${pc((mod.primera || 0) * 100, 0)}.</p></div>
       <div class="card c12"><h2>2023, 29N, model i equip</h2><p class="q">Punt blanc: municipals 2023. Rombe: generals del 29N. Barra: interval del 80% del model, amb el punt central. Número: regidors de l'escenari de l'equip.</p>${dot}</div>
@@ -139,6 +130,15 @@ export function render(D, MOTORS = {}) {
       <div class="card c12"><h2>Sèrie municipal</h2><p class="q">Vot a les municipals per família, 1983–2023.</p>${hist}</div>
     </div>`;
   }
+  function fotoHTML(sc, F) { const P = F.partit, f = F.foto || [];
+    return `<div class="foto"><div><span>Terra</span><b>${esc(f[0] || '')}</b><small>regidors</small></div><div class="on"><span>On som</span><b>${esc(f[1] || '')}</b><small>regidors</small></div><div><span>Desitjable</span><b>${esc(f[2] || '')}</b><small>regidors</small></div></div>
+      <div class="facts"><div class="fact"><b>${pc(sc.pct)}</b><span>vot ${esc(P)} · ≈${n0(sc.vots)} vots · ${sc.ple[P] || 0} regidors</span></div><div class="fact"><b>${sc.forquilla}</b><span>regidors (8 de cada 10 escenaris)</span></div>
+      <div class="fact"><b>${sc.falten ? (sc.falten.central ? '≈' + n0(sc.falten.central) : 'Ja hi és') : '—'}</b><span>vots per al regidor ${F.objectiu === 'seguent' ? 'següent' : F.majoria}${sc.falten ? ` (${n0(sc.falten.baixa)}–${n0(sc.falten.alta)})` : ''}</span></div>
+      <div class="fact"><b>${F.partitMajoria && F.partitMajoria !== P ? sc.probSegona : sc.probMajoria}%</b><span>${F.partitMajoria && F.partitMajoria !== P ? `escenaris com a segona força · ${F.partitMajoria} majoria ${sc.probMajoria}%` : 'escenaris amb majoria'}</span></div></div>`; }
+  function hypHTML(F) { const val = (h) => { const c = h.control?.camp || HT[h.tipus].camp; const v = c.split('.').reduce((a, k) => a?.[k], h); return v == null ? '' : `${String(Math.round(v * 100) / 100).replace('.', ',')}${h.control?.unitat ? ' ' + h.control.unitat : ''}`; };
+    const cnt = (t) => F.hipotesis.filter((h) => h.estat === t && h.actiu !== false).length;
+    return `<div class="hsum">${Object.entries(TIPUS).map(([k, t]) => `<span class="tag ${k}">${cnt(k)} · ${t}</span>`).join('')}</div>
+      <div class="hyps">${F.hipotesis.map((h) => `<div class="hyp" style="${h.actiu === false ? 'opacity:.45' : ''}"><div class="h"><span class="id">${esc(h.id)}</span><span class="n">${esc(h.nom)}${h.actiu === false ? ' (desactivada)' : ''}</span><b style="font:700 14px var(--mono)">${val(h)}</b><span class="tag ${h.estat}">${TIPUS[h.estat]}</span></div>${h.nota ? `<p>${esc(h.nota)}</p>` : ''}</div>`).join('')}</div>`; }
   function ORDH(h) { return ['PSC', 'ERC', 'JUN', 'COM', 'PP', 'VOX', 'CUP', 'CS', 'LOC'].filter((f) => h[f] && Object.values(h[f]).some((v) => v > 3)); }
   function cmpChart(rows) {
     const w = 980, lab = 90, rh = 34, mx = Math.ceil(Math.max(...rows.flatMap((r) => [r.real || 0, r.g || 0, r.p90 || 0])) / 10) * 10, X = (v) => lab + (w - lab - 80) * v / mx;
@@ -161,7 +161,7 @@ export function render(D, MOTORS = {}) {
     return `<svg viewBox="0 0 ${w} ${rows.length * rh + 20}">${o}</svg>`;
   }
   function wire(main) {
-    const h = location.hash; if (h.startsWith('#m/')) { const mm = M.find((x) => x.slug === h.slice(3)); if (mm && MOTORS[mm.slug]) wireLab(main, mm, MOTORS[mm.slug]); }
+    const h = location.hash; if (h.startsWith('#m/')) { const mm = M.find((x) => x.slug === h.slice(3)); if (mm && FITXES[mm.slug]) { const F0 = FITXES[mm.slug]; wireLab(main, mm, F0, BASES[F0.mun], (sc, F) => { const L = (id) => main.querySelector(id); if (!L('#live-foto')) return; L('#live-foto').innerHTML = fotoHTML(sc, F); L('#live-ple').innerHTML = hemicycle(sc.ple, mm.ple, { w: 360, majority: mm.majoria }); L('#live-hyp').innerHTML = hypHTML(F); }); } }
     const sc = $('#scatter', main); if (!sc) return; let f = 'PSC', mu = '';
     const draw = () => sc.innerHTML = scatter(f, mu); draw();
     $('#sc-f').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('#sc-f .on').classList.remove('on'); b.classList.add('on'); f = b.dataset.f; draw(); });

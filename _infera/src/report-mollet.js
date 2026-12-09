@@ -1,11 +1,14 @@
 // Informe interactiu «Mollet després del 29N» (client ERC Mollet), a partir de la presentació definitiva.
+import { escenari } from './engine.js';
 import { COL, col, nom, n0, n1, n2, pc, sg, esc, initTip, hbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 const $ = (s, r = document) => r.querySelector(s);
 const NAVY = '#0f1b33';
+let SD = null; // escenari només amb dades
 
-export async function render(I0, D, MOT) {
+export async function render(I0, D, F0, B) {
   setRampBg([255, 255, 255]); initTip();
-  draw(I0, D, I0.snapshot, null);
+  const off = { ...F0, hipotesis: F0.hipotesis.map((h) => ({ ...h, actiu: false })) }; SD = escenari(off, B, { n: 5000 });
+  draw(I0, D, escenari(F0, B, { n: 5000 }), { foto: F0.foto, inicial: true });
   try { // escenari publicat des del panell INFERA
     const K = `infera-${I0.slug}-pw`; const pw = sessionStorage.getItem(K) || localStorage.getItem(K); if (!pw) return;
     const r = await fetch('escenari.enc?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
@@ -13,7 +16,7 @@ export async function render(I0, D, MOT) {
     const b = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
     const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u(E.salt), iterations: E.it, hash: 'SHA-256' }, b, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     const J = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u(E.iv) }, k, u(E.ct))));
-    if (J.slug !== I0.slug || !J.sc) return; const y = scrollY; draw(I0, D, J.sc, J); scrollTo(0, y);
+    if (J.slug !== I0.slug || !J.hipotesis) return; const y = scrollY; draw(I0, D, escenari({ ...F0, hipotesis: J.hipotesis }, B, { n: 5000 }), J); scrollTo(0, y);
   } catch (e) { console.warn('escenari publicat no disponible', e); }
 }
 
@@ -23,7 +26,7 @@ function draw(I0, D, SC, PUB) {
   const TK = { erc: mine, forq: SC.forquilla.replace('–', ' i '), falten: n0(F.central), majPSC: SC.probMajoria };
   const fill = (x) => typeof x === 'string' ? x.replace(/\{\{(\w+)\}\}/g, (m, k) => TK[k] ?? m) : Array.isArray(x) ? x.map(fill) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fill(v)])) : x;
   const I = fill(I0), S = D.seccions, G = D.geo.s26, ids = Object.keys(S).sort();
-  const foto = PUB?.foto?.length ? PUB.foto : [String(I0.snapshot.ple.ERC - 1), String(I0.snapshot.ple.ERC), String(I0.snapshot.ple.ERC + 1)];
+  const foto = PUB?.foto || ['', '', ''];
   const T0 = n1(SC.turnout[0]).replace(',0', ''), T1 = n1(SC.turnout[1]).replace(',0', ''), TR = `${T0}–${T1}%`;
   const TM = (SC.turnout[0] + SC.turnout[1]) / 2;
   // capes de mapa
@@ -75,15 +78,15 @@ function draw(I0, D, SC, PUB) {
       <div class="side"><p>El 29N va votar el <b>${n0(D.participacio29n)}%</b>. A les municipals, el 61% el 2019 i el 50% el 2023.</p><p>Cada punt de participació són uns <b>390 votants</b>. Per cada punt per sota del previst, ERC perd 0,25 punts i el PSC en guanya 0,38.</p></div></div>
       <p class="src">Votants sobre cens. Mobilització diferencial estimada amb 12 municipis (1995–2023), amb efectes fixos de municipi; no és significativa si es controla per l'any.</p></div>
     <div class="slide"><h2>${mine} regidors d'ERC${(SC.ple.PSC || 0) >= 13 ? ' i un PSC a la vora de la majoria' : ' i un PSC sense majoria'}</h2>
-      <div class="row"><div><div style="max-width:600px;margin:0 auto">${hemicycle(SC.ple, 25, { w: 600, majority: 13 })}</div><p class="src" style="text-align:center">Majoria absoluta: 13 de 25.${SC.ac ? ` Aliança Catalana queda al ${n2(SC.ac)}%, just per sota de la barrera del 5%.` : ''}</p></div>
+      <div class="row"><div><div style="max-width:600px;margin:0 auto">${hemicycle(SC.ple, 25, { w: 600, majority: 13 })}</div><p class="src" style="text-align:center">Majoria absoluta: 13 de 25.${SC.shares.AC && !SC.ple.AC ? ` Aliança Catalana queda al ${n2(SC.shares.AC)}%, per sota de la barrera del 5%.` : ''}</p></div>
       <div class="stats"><div><b style="color:${C}">${pc(SC.pct)}</b><span>del vot per a ERC: uns ${n0(SC.vots)} vots amb una participació del ${n1(TM).replace(',0', '')}% (3.130 el 2023)</span></div><div><b style="color:${C}">${SC.probSegona}%</b><span>dels escenaris, ERC és segona força</span></div><div><b style="color:${C}">${SC.probMajoria}%</b><span>dels escenaris, el PSC té majoria absoluta. En el ${100 - SC.probMajoria}%, necessita un soci</span></div></div></div>
-      <p class="src"><b>Què hi afegeix l'equip:</b> ${esc(SC.text?.afegeix || '')}. Marge d'error: ±2,4 punts en el vot d'ERC (error mitjà del mètode en 86 municipals). A Mollet, l'error mitjà entre 2015 i 2023 ha estat de 4,4 punts per a ERC i de 3,4 per al PSC.</p></div>
+      <p class="src"><b>Què hi afegeix l'equip:</b> ${esc(SC.afegeix || '')}. Marge d'error: ±2,4 punts en el vot d'ERC (error mitjà del mètode en 86 municipals). A Mollet, l'error mitjà entre 2015 i 2023 ha estat de 4,4 punts per a ERC i de 3,4 per al PSC.</p></div>
     <div class="slide"><h2>Sense majoria absoluta, ERC és el soci que la garanteix</h2>
-      <div class="row"><div>${hbars(coal.map(([t, v], i) => ({ label: t.replace(' (majoria del mandat actual)', ''), v, ref: I.nomesDades.coalicions[i] ?? null, color: t.includes('ERC') ? C : '#8b8c90', txt: `${v}%` })), { w: 640, rowH: 38, lab: 170, max: 100, fmt: (v) => v + '%', refLabel: 'Només amb dades' })}</div>
+      <div class="row"><div>${hbars(coal.map(([t, v], i) => ({ label: t.replace(' (majoria del mandat actual)', ''), v, ref: SD?.coalicions[i]?.[1] ?? null, color: t.includes('ERC') ? C : '#8b8c90', txt: `${v}%` })), { w: 640, rowH: 38, lab: 170, max: 100, fmt: (v) => v + '%', refLabel: 'Només amb dades' })}</div>
       <div class="side"><p><b>El PSC necessita un soci en ${Math.round((100 - SC.probMajoria) / 10)} de cada 10 escenaris.</b></p><p>Els Comuns, avui, no ho asseguren: passen de 3 a ${SC.ple.COM || 0} regidors.</p></div></div>
-      <p class="src">% dels 5.000 escenaris simulats en què cada combinació suma almenys 13 regidors. La marca és el valor només amb dades (participació del model, 57,9%).</p></div>
+      <p class="src">% dels 5.000 escenaris simulats en què cada combinació suma almenys 13 regidors. La marca és el valor només amb dades (sense hipòtesis i amb la participació del model).</p></div>
     <div class="slide"><h2>El nostre terra, on som i el que volem</h2>
-      <div class="foto"><div class="a"><b>${esc(foto[0])}</b><h4>El nostre terra</h4><p>El que dona el model només amb dades: ${esc(I.nomesDades.terra)}, els mateixos que el 2023.</p></div>
+      <div class="foto"><div class="a"><b>${esc(foto[0])}</b><h4>El nostre terra</h4><p>El que dona el model només amb dades: ${pc(SD.pct)} i ${SD.ple[P] || 0} regidors (entre ${SD.forquilla.replace('–', ' i ')}).</p></div>
         <div class="b" style="background:#f7d3bf"><b>${esc(foto[1])}</b><h4>On estimem que som</h4><p>Amb el 29N i una participació del ${n1(TM).replace(',0', '')}%: ${pc(SC.pct)} i uns ${n0(SC.vots)} vots.${SC.coixi ? ` El regidor ${mine} té un coixí d'uns ${n0(SC.coixi)} vots.` : ''}</p></div>
         <div class="c" style="background:${C}"><b>${esc(foto[2])}</b><h4>El desitjable</h4><p>${F.central ? `Ens falten ≈ ${n0(F.central)} vots: ${n0(F.baixa)} amb una participació del ${T0}%; ${F.alta ? `${n0(F.alta)} amb el ${T1}%` : `amb el ${T1}%, ja hi som`}. Uns ${n0(Math.round(F.central / 31))} vots per secció censal.` : 'Amb aquest escenari ja hi som.'}</p></div></div>
       <p class="src">Vots que falten: vots addicionals d'ERC perquè el regidor següent li toqui per D'Hondt, amb la resta de partits com a l'escenari de l'equip.</p></div>
@@ -106,7 +109,7 @@ function draw(I0, D, SC, PUB) {
       <div class="dark" style="background:${NAVY};margin-top:16px;padding:18px"><p style="margin:0"><b style="color:#fff">Document confidencial.</b> ${esc(I.confidencial)}</p></div></div>
   </section>
   <footer class="end" style="background:#f1dccb;color:${NAVY}"><div><h2 style="color:${C}">Gràcies.</h2><p>${esc(I.titol)} · desembre de 2026</p></div><div style="text-align:right"><p style="font:700 22px var(--mono)">THINK | O'CLOCK</p></div></footer>
-  <div class="conf">Confidencial${PUB ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
+  <div class="conf">Confidencial${PUB && !PUB.inicial ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
   document.documentElement.style.setProperty('--c', C); document.documentElement.style.setProperty('--bg', '#f8f1e9');
   const setM = (k) => { const x = map(k); $('#m').innerHTML = x.svg; $('#ml').innerHTML = x.legend; }; setM('erc');
