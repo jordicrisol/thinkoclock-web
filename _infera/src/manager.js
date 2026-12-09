@@ -1,10 +1,11 @@
 // INFERA · panell central: dades electorals globals i gestor de cada municipi (correlacions i hipòtesis).
+import { labHTML, wireLab } from './lab.js';
 import { col, nom, n0, n1, n2, pc, sg, esc, initTip, hbars, lines, hemicycle, ramp, table } from './lib.js';
 const $ = (s, r = document) => r.querySelector(s);
 const TIPUS = { dada: 'Estimat amb dades', suposit: "Supòsit de l'equip", pendent: 'Pendent de calibrar' };
 const FAMS = ['PSC', 'ERC', 'JUN', 'COM', 'PP', 'VOX', 'CUP', 'CS'];
 
-export function render(D) {
+export function render(D, MOTORS = {}) {
   const G = D.global, M = D.municipis;
   document.body.innerHTML = `<header class="top"><a class="brand" href="#global"><b>INFER<span>A</span></b><small>Think O'Clock · intel·ligència electoral</small></a>
     <nav class="nav" id="nav"></nav><span class="sp"></span><span class="meta">Dades: ${esc(D.generat)}</span></header><main id="main"></main>`;
@@ -112,6 +113,7 @@ export function render(D) {
     return `<section class="mhead"><div class="t"><div class="eyebrow" style="color:${col(cp)}">${esc(m.client)} · ${esc(m.estat)} · ${esc(m.data)}</div><h1>${esc(m.nom)}</h1><div class="who">${esc(m.candidat)} · ple de ${m.ple} (majoria ${m.majoria}) · ${m.seccions} seccions</div></div>
       ${m.informe ? `<a class="btn" href="./${m.slug}/" target="_blank" rel="noopener">Informe del client ↗</a>` : '<span class="badge">Informe interactiu en preparació</span>'}<a class="btn g" href="${m.simulador}" target="_blank" rel="noopener">Simulador ↗</a></section>
     <div class="grid">
+      ${MOTORS[m.slug] ? labHTML(m, MOTORS[m.slug]) : ''}
       <div class="card c5"><h2>Fotografia del vot</h2><p class="q">La lectura validada amb l'equip.</p>
         <div class="foto"><div><span>Terra</span><b>${esc(m.fotografia.terra)}</b><small>regidors</small></div><div class="on"><span>On som</span><b>${esc(m.fotografia.onsom)}</b><small>regidors</small></div><div><span>Desitjable</span><b>${esc(m.fotografia.desitjable)}</b><small>regidors</small></div></div>
         <div class="facts"><div class="fact"><b>${pc(m.onsom.pct)}</b><span>vot ${esc(cp)} estimat${m.onsom.vots ? ` · ≈${n0(m.onsom.vots)} vots` : ''}</span></div>
@@ -159,6 +161,7 @@ export function render(D) {
     return `<svg viewBox="0 0 ${w} ${rows.length * rh + 20}">${o}</svg>`;
   }
   function wire(main) {
+    const h = location.hash; if (h.startsWith('#m/')) { const mm = M.find((x) => x.slug === h.slice(3)); if (mm && MOTORS[mm.slug]) wireLab(main, mm, MOTORS[mm.slug]); }
     const sc = $('#scatter', main); if (!sc) return; let f = 'PSC', mu = '';
     const draw = () => sc.innerHTML = scatter(f, mu); draw();
     $('#sc-f').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('#sc-f .on').classList.remove('on'); b.classList.add('on'); f = b.dataset.f; draw(); });

@@ -1,16 +1,43 @@
 // Informe interactiu d'un municipi (infera/<municipi>): la presentació definitiva convertida en pàgina,
 // amb mapes per secció, explorador de perfils i el pas a pas de la projecció.
+import { scenario } from './scenario.js';
 import { col, nom, n0, n1, pc, sg, esc, initTip, hbars, divbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 
 const FAMN = { Comuns: 'COM', Junts: 'JUN', Vox: 'VOX', Altres: 'ALT' };
 const $ = (s, r = document) => r.querySelector(s);
 
-export function render(I, D) {
-  setRampBg([255, 255, 255]);
+export async function render(I0, D, MOT) {
+  setRampBg([255, 255, 255]); initTip();
+  const base = scenario(MOT, MOT.validated(), { n: 5000 });
+  draw(I0, D, base, null);
+  // escenari publicat des del panell INFERA (xifrat amb la contrasenya del client)
+  try {
+    const K = `infera-${I0.slug}-pw`; const pw = sessionStorage.getItem(K) || localStorage.getItem(K); if (!pw) return;
+    const r = await fetch('escenari.enc?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+    const E = await r.json(); const u = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
+    const b = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u(E.salt), iterations: E.it, hash: 'SHA-256' }, b, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const J = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u(E.iv) }, k, u(E.ct))));
+    if (J.slug !== I0.slug || !J.sc) return;
+    const y = scrollY; draw(I0, D, J.sc, J); scrollTo(0, y);
+  } catch (e) { console.warn('escenari publicat no disponible', e); }
+}
+
+function draw(I0, D, SC, PUB) {
+  // valors de l'escenari dins dels textos ({{psc}}, {{falten}}…)
+  const P0 = I0.partit, psc = SC.ple[P0] || 0, FA = SC.falten || {};
+  const TK = { psc, pct: n1(SC.pct), falten: n0(FA.central), baixa: n0(FA.baixa), alta: n0(FA.alta), t0: n1(SC.turnout[0]).replace(',0', ''), t1: n1(SC.turnout[1]).replace(',0', ''),
+    perSeccio: n0(Math.round((FA.central || 0) / (I0.projeccio.seccions || 47))) };
+  const fill = (x) => typeof x === 'string' ? x.replace(/\{\{(\w+)\}\}/g, (m, k) => TK[k] ?? m) : Array.isArray(x) ? x.map(fill) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fill(v)])) : x;
+  const I = fill(I0);
+  if (PUB?.foto) I.projeccio.foto = I.projeccio.foto.map((f, i) => [PUB.foto[i] || f[0], f[1], f[2]]);
   document.documentElement.style.setProperty('--c', I.color);
-  const S = D.seccions, F = D.geo.s26; const NM = (f) => (I.noms && I.noms[f]) || nom(f); const MO = { skip: I.mapSkip || 0 };
+  const S = D.seccions, F = D.geo.s26; const TM = (SC.turnout[0] + SC.turnout[1]) / 2; const NM = (f) => (I.noms && I.noms[f]) || nom(f); const MO = { skip: I.mapSkip || 0 };
   const ids = Object.keys(S).sort();
-  const p = I.projeccio;
+  const p = { ...I.projeccio, pct: SC.pct, vots: SC.vots, ple: SC.ple, forquilla: SC.forquilla, probMajoria: SC.probMajoria,
+    pas: SC.pas.map((x, i) => [x.label, SC.text?.pas?.[i] || '', x.pct, x.d]), afegeix: SC.text?.afegeix || '',
+    interval: SC.interval ? `entre el ${pc(SC.interval[0])} i el ${pc(SC.interval[1])}` : '' };
+  const TR = `${TK.t0}–${TK.t1}%`;
 
   // ---------------- capes de mapa ----------------
   const q = (vals, k = 5) => { const v = vals.filter((x) => x != null).sort((a, b) => a - b); return Array.from({ length: k - 1 }, (_, i) => v[Math.floor(v.length * (i + 1) / k)]); };
@@ -115,16 +142,16 @@ export function render(I, D) {
       <p class="src">Validació: municipals de 1995 a 2023 de 12 municipis; error mitjà del mètode escollit, 3,3 punts per partit. Hipòtesis de l'equip pendents de contrastar amb el baròmetre municipal del GESOP (gener de 2027).</p></div>
     <div class="slide"><h2>Del ${pc(p.pas[0][2])} de 2023 al ${pc(p.pct)}: pas a pas</h2>
       <div class="pas" id="pas">${p.pas.map(([t, s, v, d]) => `<div class="st"><div><b>${esc(t)}</b><small>${esc(s)}</small></div><div class="bar"><i style="width:0" data-w="${v * 2}"></i></div><div class="v">${pc(v)}</div><div class="d">${d == null ? '' : sg(d)}</div></div>`).join('')}
-        <div class="res"><b>${p.ple.PSC} regidors</b><span>Després ho repetim 5.000 vegades amb els errors reals que el mètode ha comès en el passat: en 8 de cada 10 casos surten entre ${p.forquilla} regidors, i la majoria absoluta en un ${p.probMajoria}%.</span></div></div>
+        <div class="res"><b>${psc} regidors</b><span>Després ho repetim 5.000 vegades amb els errors reals que el mètode ha comès en el passat: en 8 de cada 10 casos surten entre ${p.forquilla} regidors, i la majoria absoluta en un ${p.probMajoria}%.</span></div></div>
       <p class="src">Vot del PSC sobre vots vàlids; barres sobre una escala del 0 al 50%. ${esc(p.pasNota)}</p></div>
-    <div class="slide"><h2>A les municipals vota menys gent. Per al 2027: 49–53%</h2>
-      <div class="row"><div>${lines([['M', 'Municipals', col('PSC')], ['G', 'Generals', '#3b3c40'], ['A', 'Autonòmiques', '#9a9ba0'], ['E', 'Europees', '#c9c6be']].map(([k, l, c]) => ({ label: l, color: c, pts: D.participacio[k] || [], dots: k === 'M' || k === 'G' })), { w: 660, h: 300, ymin: 30, ymax: 90, yt: [30, 45, 60, 75, 90], xt: [1979, 1991, 2003, 2015, 2027], xmax: 2028, band: { x0: 2026.6, x1: 2027.4, y0: 49, y1: 53, color: col('PSC'), tip: '<b>Maig 2027</b>: 49–53%' } })}</div>
-      <div class="side"><div class="stats"><div><b>49–53%</b><span>participació que preveu l'equip de dades de Think O'Clock per al maig de 2027</span></div></div>
+    <div class="slide"><h2>A les municipals vota menys gent. Per al 2027: ${TR}</h2>
+      <div class="row"><div>${lines([['M', 'Municipals', col('PSC')], ['G', 'Generals', '#3b3c40'], ['A', 'Autonòmiques', '#9a9ba0'], ['E', 'Europees', '#c9c6be']].map(([k, l, c]) => ({ label: l, color: c, pts: D.participacio[k] || [], dots: k === 'M' || k === 'G' })), { w: 660, h: 300, ymin: 30, ymax: 90, yt: [30, 45, 60, 75, 90], xt: [1979, 1991, 2003, 2015, 2027], xmax: 2028, band: { x0: 2026.6, x1: 2027.4, y0: SC.turnout[0], y1: SC.turnout[1], color: col('PSC'), tip: `<b>Maig 2027</b>: ${TR}` } })}</div>
+      <div class="side"><div class="stats"><div><b>${TR}</b><span>participació que preveu l'equip de dades de Think O'Clock per al maig de 2027</span></div></div>
       <p style="margin-top:14px">El 29N va votar el ${n0(D.participacio29n)}%. A les municipals, el 60% el 2019 i el 52% el 2023.</p><p>Cada punt de participació són uns <b>520 votants</b>. Amb menys participació, <b>el PSC hi guanya</b>: el seu vot és el més mobilitzat.</p></div></div>
       <p class="src">Votants sobre cens, sense vot exterior. Mobilització diferencial estimada amb 12 municipis (1995–2023): uns 0,4 punts de PSC per cada punt menys de participació.</p></div>
-    <div class="slide"><h2>${p.ple.PSC} regidors, a un de la majoria</h2>
+    <div class="slide"><h2>${psc} regidors${psc >= p.majoria ? ': majoria absoluta' : `, a ${p.majoria - psc === 1 ? 'un' : p.majoria - psc} de la majoria`}</h2>
       <div class="row"><div><div style="max-width:600px;margin:0 auto">${hemicycle(p.ple, p.total, { w: 600, majority: p.majoria, ghost: p.majoria })}</div><p class="src" style="text-align:center">El cercle discontinu marca el regidor ${p.majoria}, el de la majoria.</p></div>
-      <div class="stats"><div><b>${pc(p.pct)}</b><span>del vot estimat per al PSC: uns ${n0(p.vots)} vots amb una participació del 51%</span></div><div><b>${p.forquilla}</b><span>regidors en 8 de cada 10 escenaris simulats</span></div><div><b>${p.probMajoria}%</b><span>dels escenaris arriben a la majoria absoluta: és a tocar, però no està guanyada</span></div></div></div>
+      <div class="stats"><div><b>${pc(p.pct)}</b><span>del vot estimat per al PSC: uns ${n0(p.vots)} vots amb una participació del ${n1(TM).replace(',0', '')}%</span></div><div><b>${p.forquilla}</b><span>regidors en 8 de cada 10 escenaris simulats</span></div><div><b>${p.probMajoria}%</b><span>dels escenaris arriben a la majoria absoluta: ${p.probMajoria < 30 ? 'encara és lluny' : p.probMajoria < 60 ? 'és a tocar, però no està guanyada' : "és l'escenari més probable, però no està guanyada"}</span></div></div></div>
       <p class="src"><b>Què hi afegeix l'equip:</b> ${esc(p.afegeix)}. Marge d'error: ${p.error} punts; en 8 de cada 10 escenaris, ${esc(p.interval)}. Simulador, motor estadístic v2.1, 5.000 simulacions.</p></div>
     <div class="slide"><h2>El nostre terra, on som i el que volem</h2>
       <div class="foto">${p.foto.map(([b, h, t], i) => `<div class="${'abc'[i]}"><b>${b}</b><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>
@@ -149,9 +176,8 @@ export function render(I, D) {
   </section>
   <footer class="end"><div><div style="font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8">${esc(I.client)} · ${esc(I.titol)}</div><h2>Gràcies</h2><p>${esc(I.tancament)}</p></div>
     <div style="text-align:right">${I.laboratori ? `<a class="btn w" href="${I.laboratori}" target="_blank" rel="noopener">Obrir el laboratori d'escenaris ↗</a>` : ''}<p style="margin-top:16px;font-size:14px;opacity:.85">THINK O'CLOCK · Consultoria política i estratègia electoral</p></div></footer>
-  <div class="conf">Confidencial</div>`;
+  <div class="conf">Confidencial${PUB ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
-  initTip();
   // mapes
   const bindDetail = (box, out) => { const h = (e) => { const t = e.target.closest('path[data-tip]'); if (!t) return; const sid = t.dataset.s; if (sid) out.innerHTML = detail(sid); };
     box.addEventListener('mouseover', h); box.addEventListener('click', h); };

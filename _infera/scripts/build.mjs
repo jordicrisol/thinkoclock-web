@@ -10,7 +10,7 @@ const DEV = !!process.env.DEV; const want = process.argv.slice(2);
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700;800&family=Space+Grotesk:wght@300;600;700&display=swap" rel="stylesheet">`;
 
 async function bundle(code) {
-  const r = await esbuild.build({ stdin: { contents: code, resolveDir: path.join(root, 'src'), loader: 'js' }, bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', loader: { '.json': 'json' } });
+  const r = await esbuild.build({ stdin: { contents: code, resolveDir: path.join(root, 'src'), loader: 'js' }, bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', loader: { '.json': 'json', '.ts': 'ts' } });
   return r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 }
 const app = (title, css, js) => `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${title}</title>${FONTS}<style>${css}</style></head><body><script>${js}</script></body></html>`;
@@ -60,13 +60,14 @@ async function out(rel, html, pwVar, meta) {
 
 const css = (f) => fs.readFileSync(path.join(root, 'src', f), 'utf8');
 if (!want.length || want.includes('panell')) {
-  const js = await bundle(`import {render} from './manager.js'; import D from './data.json'; render(D);`);
+  const motors = fs.readdirSync(path.join(root, 'src/motors')).map((f) => f.replace('.js', ''));
+  const js = await bundle(`import {render} from './manager.js'; import D from './data.json'; ${motors.map((s, i) => `import * as M${i} from './motors/${s}.js';`).join(' ')} render(D, {${motors.map((s, i) => `${JSON.stringify(s)}: M${i}`).join(',')}});`);
   await out('index.html', app("INFERA · Think O'Clock", css('style.css'), js), 'PW_INFERA', { title: 'INFERA', h1: 'INFERA', sub: "Panell central d'intel·ligència electoral", key: 'infera-pw' });
 }
 for (const slug of fs.readdirSync(path.join(root, 'privat')).filter((d) => fs.existsSync(path.join(root, 'privat', d, 'informe.json')))) {
   if (want.length && !want.includes(slug)) continue;
   const I = JSON.parse(fs.readFileSync(path.join(root, 'privat', slug, 'informe.json'), 'utf8'));
-  const js = await bundle(`import {render} from './report.js'; import I from '../privat/${slug}/informe.json'; import D from './informes/${slug}-dades.json'; render(I, D);`);
+  const js = await bundle(`import {render} from './report.js'; import * as M from './motors/${slug}.js'; import I from '../privat/${slug}/informe.json'; import D from './informes/${slug}-dades.json'; render(I, D, M);`);
   await out(`${slug}/index.html`, app(`${I.titol} · ${I.client}`, css('report.css'), js), 'PW_' + slug.toUpperCase(),
     { title: I.titol, h1: I.titol, sub: `${I.client} · Informe interactiu · Accés restringit`, key: `infera-${slug}-pw`, accent: I.color });
 }
