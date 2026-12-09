@@ -5,7 +5,7 @@ export const NOM = { PSC: 'PSC', ERC: 'ERC', JUN: 'Junts', COM: 'Comuns', PP: 'P
   LOC: 'Llistes locals', ALT: 'Altres i blanc', REST: 'Altres' };
 export const ORD = ['PSC', 'ERC', 'COM', 'JUN', 'CUP', 'PP', 'CS', 'VOX', 'AC', 'ALH', 'LOC', 'ALT'];
 export const col = (f) => COL[f] || '#7C8591';
-export const nom = (f) => NOM[f] || f;
+export const nom = (f) => NOM[f] || (String(f).startsWith('_o') ? 'Llista local' : f === 'PRI' ? 'Primàries' : f);
 const nf = (d) => new Intl.NumberFormat('ca-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
 export const n0 = (x) => x == null ? '—' : nf(0).format(x);
 export const n1 = (x) => x == null ? '—' : nf(1).format(x);

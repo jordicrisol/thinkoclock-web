@@ -48,20 +48,23 @@ export function makeModel(F, B) {
     for (const x of B.fams) { if (!(Fx.oferta ?? {})[x.fam] || x.fam === 'LOC') continue;
       const v = x.m_prev > 0 ? x.m_prev + (beta[x.fam] ?? coef(x.fam)) * ((g[x.fam] ?? 0) - x.gn) : ratio(x.fam) * (g[x.fam] || x.a || 0);
       if (v > 0) m[x.fam] = v; }
-    m.LOC = B.loc; renorm(m, B.blank);
-    for (const [k, v] of Object.entries(Fx.locals || {})) { const s = m.LOC * v / B.loc; m[k] = s; m.LOC -= s; } // llistes locals amb opció d'escó
+    // llistes locals, una a una (poden treure regidor); les que tenen nom a la fitxa (p. ex. Primàries) el conserven
+    const noms = Object.fromEntries(Object.entries(Fx.locals || {}).map(([k, i]) => [i, k]));
+    (B.others || []).forEach((v, i) => (m[noms[i] || '_o' + i] = v));
+    renorm(m, B.blank);
     for (const h of H) apply(m, h, P, B);
     const mv = (census * P.central / 100) * (1 - nullRate);
-    const seats = dhondt(Object.keys(m).filter((f) => f !== 'LOC').map((f) => ({ id: f, votes: (m[f] / 100) * mv })), ((B.blank + (m.LOC ?? 0)) / 100) * mv, Fx.regidors);
+    const seats = dhondt(Object.keys(m).map((f) => ({ id: f, votes: (m[f] / 100) * mv })), (B.blank / 100) * mv, Fx.regidors);
     return { shares: m, blank: B.blank, municipalValid: mv, seats, P };
   }
+  const isLocal = (f) => f.startsWith('_o') || (F.locals && f in F.locals);
   function apply(m, h, P, Bb, dt = T0 - P.central) {
-    const all = (x) => Object.keys(m).filter((f) => f !== x);
+    const all = (x) => Object.keys(m).filter((f) => f !== x && !isLocal(f));
     switch (h.tipus) {
       case 'trasvas': shift(m, h.cap_a, h.punts, h.des_de === '*' ? all(h.cap_a) : h.des_de, h.maxim ?? 0.6); break;
       case 'nivell': {
         const c = h.candidatura;
-        if (h.pesos) { m[c] = 0; for (const [f, w] of Object.entries(h.pesos)) if (m[f]) { const t = Math.min(w * h.objectiu, 0.9 * m[f]); m[f] -= t; m[c] += t; } break; }
+        if (h.pesos) { m[c] = 0; const tw = Object.entries(h.pesos).filter(([f]) => m[f] > 0).reduce((a, [, w]) => a + w, 0); for (const [f, w] of Object.entries(h.pesos)) if (m[f] > 0) { const t = Math.min(h.objectiu * w / tw, 0.6 * m[f]); m[f] -= t; m[c] += t; } break; }
         const need = h.objectiu - (m[c] ?? 0); if (need <= 0) break;
         let rest = need; if (h.part_psc) { const pp = Math.min(h.part_psc.maxim, need * h.part_psc.fraccio); shift(m, c, pp, ['PSC'], 0.9); rest -= pp; }
         shift(m, c, rest, h.des_de, 0.9); break; }
@@ -69,22 +72,22 @@ export function makeModel(F, B) {
         for (const [f, fr] of Object.entries(h.a || {})) m[f] = (m[f] ?? 0) + lost * fr; renorm(m, Bb.blank); break; }
       case 'llista_local': { const mv = (m[h.llista] ?? 0) * h.fraccio; m[h.llista] -= mv; m[h.cap_a] = (m[h.cap_a] ?? 0) + mv; break; }
       case 'mobilitzacio': { if (!dt) break; const E = h.elasticitats, ex = new Set([...(h.excloure || []), ...Object.keys(E)]);
-        const from = Object.keys(m).filter((f) => !ex.has(f));
-        for (const [f, e] of Object.entries(E)) shift(m, f, e * dt, from, 0.9); break; }
+        const from = Object.keys(m).filter((f) => !ex.has(f) && !isLocal(f));
+        for (const [f, e] of Object.entries(E)) shift(m, f, e * dt, from); break; }
     }
   }
   const rng = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   function simulate(pr, { n = 2000, coalitions = [] } = {}) {
-    const r = rng(MOTOR.llavor), pick = (a) => a[Math.floor(r() * a.length)], H = actives(F), P = pr.P, mob = H.find((h) => h.tipus === 'mobilitzacio');
-    const fams = Object.keys(pr.shares).filter((f) => f !== 'LOC'), POOL = MOTOR.errors_per_familia, BL = MOTOR.blocs_errors, cl = F.partit, maj = F.majoria;
+    const r = rng(MOTOR.llavor), pick = (a) => a[Math.floor(r() * a.length)];
+    const fams = Object.keys(pr.shares).filter((f) => !isLocal(f)), locs = Object.keys(pr.shares).filter(isLocal), POOL = MOTOR.errors_per_familia, BL = MOTOR.blocs_errors, cl = F.partit, maj = F.majoria;
     const sd = (x) => { const c = Math.min(99.5, Math.max(0.5, x)); return Math.sqrt(c * (100 - c)); };
     const S = {}, Pp = {}, hist = {}, mj = {}, co = coalitions.map(() => 0); let second = 0;
     for (let i = 0; i < n; i++) {
       const b = BL[Math.floor(r() * BL.length)], v = {};
       for (const f of fams) { const z = b[f] ?? pick((POOL[f]?.length ?? 0) >= 15 ? POOL[f] : POOL._); v[f] = Math.max(0.05, pr.shares[f] + MOTOR.escala_errors * z * sd(pr.shares[f])); }
-      v.LOC = Math.max(0, (pr.shares.LOC ?? 0) + MOTOR.escala_errors * pick(POOL._) * sd(pr.shares.LOC ?? 0)); renorm(v, pr.blank);
-      if (P.banda && mob) apply(v, mob, P, B, -(2 * r() - 1) * P.banda);
-      const s = dhondt(fams.map((f) => ({ id: f, votes: v[f] })), pr.blank + v.LOC, F.regidors);
+      for (const f of locs) v[f] = Math.max(0, pr.shares[f] + MOTOR.escala_errors * pick(POOL._) * sd(pr.shares[f]));
+      renorm(v, pr.blank);
+      const s = dhondt(Object.keys(v).map((f) => ({ id: f, votes: v[f] })), pr.blank, F.regidors);
       for (const f of fams) { (S[f] ??= []).push(s[f] ?? 0); (Pp[f] ??= []).push(v[f]); if ((s[f] ?? 0) >= maj) mj[f] = (mj[f] ?? 0) + 1; }
       hist[s[cl] ?? 0] = (hist[s[cl] ?? 0] ?? 0) + 1;
       const rank = fams.map((f) => [f, s[f] ?? 0, v[f]]).sort((a, b2) => b2[1] - a[1] || b2[2] - a[2]); if (rank[1]?.[0] === cl) second++;
@@ -97,7 +100,7 @@ export function makeModel(F, B) {
   function gap(pr, need, who = F.partit) {
     const has = (x) => { const o = { ...pr.shares }, others = Object.keys(o).filter((f) => f !== who), os = others.reduce((a, f) => a + o[f], 0);
       others.forEach((f) => (o[f] -= (x * o[f]) / os)); o[who] = (o[who] ?? 0) + x;
-      return (dhondt(Object.keys(o).filter((f) => f !== 'LOC').map((f) => ({ id: f, votes: o[f] })), pr.blank + (o.LOC ?? 0), F.regidors)[who] ?? 0) >= need; };
+      return (dhondt(Object.keys(o).map((f) => ({ id: f, votes: o[f] })), pr.blank, F.regidors)[who] ?? 0) >= need; };
     let lo = -40, hi = 40; if (!has(hi)) return null;
     for (let i = 0; i < 40; i++) { const md = (lo + hi) / 2; if (has(md)) hi = md; else lo = md; } return hi;
   }

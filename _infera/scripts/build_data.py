@@ -130,6 +130,11 @@ for m in NOMS:
                 'gn': {r['fam']: f(r['gn'], 4) or 0 for r in rr}, 'loc': f(rr[0]['oth_prev'], 4), 'blank': f(rr[0]['blank_prev'], 4),
                 'nullRate': m23['nuls'] / m23['votants'], 'census': int(rr[0]['cens']), 'bloc': True,
                 'turnoutModel': json.load(open(os.path.join(S, f'projeccio2027_{m}.json')))['participacio']['central']}
+# llistes locals una a una (other_lists_prev del panel del motor): cada una pot treure regidor
+import sys, subprocess
+oth = json.loads(subprocess.run([sys.executable, '-c', "import json;from model.panel import build;P=build(include_target='M20271');t=P[P.mid=='M20271'].groupby('mun').first();print(json.dumps({m:[float(x) for x in (r.other_lists_prev or [])] for m,r in t.iterrows()}))"],
+                                cwd=os.path.join(R, '_model'), capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
+for m in bases: bases[m]['others'] = [round(x, 4) for x in oth.get(m, [])]
 os.makedirs(os.path.join(R, '_infera/src/informes'), exist_ok=True)
 json.dump(bases, open(os.path.join(R, '_infera/src/informes/bases.json'), 'w'), ensure_ascii=False)
 out = {'generat': __import__('datetime').date.today().isoformat(), 'global': glob_, 'municipis': munis}
