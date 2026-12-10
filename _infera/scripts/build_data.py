@@ -135,6 +135,11 @@ import sys, subprocess
 oth = json.loads(subprocess.run([sys.executable, '-c', "import json;from model.panel import build;P=build(include_target='M20271');t=P[P.mid=='M20271'].groupby('mun').first();print(json.dumps({m:[float(x) for x in (r.other_lists_prev or [])] for m,r in t.iterrows()}))"],
                                 cwd=os.path.join(R, '_model'), capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
 for m in bases: bases[m]['others'] = [round(x, 4) for x in oth.get(m, [])]
+# participació T1 del motor sense arrodonir (la mobilització diferencial s'hi refereix)
+t1 = json.loads(subprocess.run([sys.executable, '-c', "import json;from model import turnout as TO;T=TO.table();tr=T[T.y.notna()];k=float(((tr.g-tr.gn)*(tr.y-tr.prev)).sum()/((tr.g-tr.gn)**2).sum());t=T[T.mid=='M20271'];print(json.dumps({r.mun:float(r.prev+k*(r.g-r.gn)) for r in t.itertuples()}))"],
+                               cwd=os.path.join(R, '_model'), capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
+for m in bases:
+    if m in t1: bases[m]['turnoutModel'] = t1[m]
 os.makedirs(os.path.join(R, '_infera/src/informes'), exist_ok=True)
 json.dump(bases, open(os.path.join(R, '_infera/src/informes/bases.json'), 'w'), ensure_ascii=False)
 out = {'generat': __import__('datetime').date.today().isoformat(), 'global': glob_, 'municipis': munis}

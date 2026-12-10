@@ -117,8 +117,15 @@ export function makeModel(F, B) {
 // Text d'una hipòtesi amb els seus valors: «Aliança al {objectiu}%» → «Aliança al 10%»
 export const omple = (t, h0) => { const h = h0.tipus === 'participacio' ? { ...h0, lo: h0.central - (h0.banda || 0), hi: h0.central + (h0.banda || 0) } : h0.tipus === 'beta' ? { ...h0, deu: Math.round(h0.valor * 10) } : h0.tipus === 'retirada' && h0.a?.ERC != null ? { ...h0, ERCp: Math.round(h0.a.ERC * 100) + '%' } : h0; return String(t || '').replace(/\{(\w+)\}/g, (m, k) => (h[k] == null ? m : typeof h[k] === 'number' ? (k === 'queda' || k === 'fraccio' ? Math.round(h[k] * 100) + '%' : fmt(h[k])) : h[k])); };
 
+// Firma de les hipòtesis (valors i estat actiu, sense textos): si coincideix amb la de la simulació oficial de l'informe,
+// les xifres que depenen de l'atzar (probabilitats, forquilles) es prenen d'aquella simulació, perquè l'informe surti idèntic.
+export const firma = (H) => JSON.stringify(H.map(({ nom, nota, estat, resum, control, ...r }) => ({ ...r, actiu: r.actiu !== false })));
+
 // Escenari complet: el que mostren el panell i l'informe del client
-export function escenari(F, B, { n = 2000 } = {}) {
+export function escenari(F, B, opts = {}) { const s = escenari0(F, B, opts); const fi = firma(F.hipotesis);
+  const ref = (F.referencia || []).find((r) => r.firma === fi); if (ref) { const { pasPct, coal, ...v } = structuredClone(ref.valors); Object.assign(s, v); if (pasPct) s.pas.forEach((x, i) => { if (pasPct[i] != null) x.pct = pasPct[i]; }); s.pas.forEach((x, i) => (x.d = i ? +(x.pct - s.pas[i - 1].pct).toFixed(1) : null));
+    if (coal) s.coalicions = (F.coalicions || []).map((c, i) => [c[0], coal[i]]); if (v.pct != null) s.shares[F.partit] = v.pct; s.oficial = ref.onsom ? 'onsom' : 'terra'; } return s; }
+function escenari0(F, B, { n = 2000 } = {}) {
   const M = makeModel(F, B), pr = M.project(), P = F.partit, mine = pr.seats[P] ?? 0;
   const target = F.objectiu === 'seguent' ? mine + 1 : F.majoria;
   const sim = M.simulate(pr, { n, coalitions: (F.coalicions || []).map((c) => c[1]) });
@@ -145,7 +152,7 @@ export function escenari(F, B, { n = 2000 } = {}) {
     probMajoria: Math.round(sim.majority[F.partitMajoria || P] ?? 0), probSegona: Math.round(sim.second), probPrimera: Math.round(sim.first),
     falten: g == null ? null : { central: vv(g), baixa: at(Pt.central - band), alta: at(Pt.central + band) }, coixi: keep == null ? null : vv(-keep),
     turnout: [Pt.central - (Pt.banda || 0), Pt.central + (Pt.banda || 0)], pas, n, hist: sim.hist,
-    shares: Object.fromEntries(Object.entries(pr.shares).map(([k, v]) => [k, +v.toFixed(2)])), interval: fk.share.map((x) => +x.toFixed(1)),
+    shares: Object.fromEntries(Object.entries(pr.shares).map(([k, v]) => [k, +v.toFixed(2)])), interval: fk.share.map((x) => +x.toFixed(1)), forquilles: Object.fromEntries(Object.entries(sim.forks).map(([f, x]) => [f, x.seats])),
     coalicions: (F.coalicions || []).map((c, i) => [c[0], Math.round(sim.coalitions[i])]),
     afegeix: actives(F).filter((h) => h.resum && !(h.tipus === 'trasvas' && !h.punts)).map((h) => omple(h.resum, h)).join(' · '),
   };
