@@ -69,6 +69,14 @@ for (const slug of fs.readdirSync(path.join(root, 'privat')).filter((d) => fs.ex
   const I = JSON.parse(fs.readFileSync(path.join(root, 'privat', slug, 'informe.json'), 'utf8'));
   const rep = I.plantilla ? `report-${I.plantilla}.js` : fs.existsSync(path.join(root, 'src', `report-${slug}.js`)) ? `report-${slug}.js` : 'report.js';
   const js = await bundle(`import {render} from './${rep}'; import F from '../privat/${slug}/model.json'; import B from './informes/bases.json'; import I from '../privat/${slug}/informe.json'; import D from './informes/${slug}-dades.json'; render(I, D, F, B[F.mun]);`);
+  const pdfj = path.join(root, 'src/informes', `${slug}-pdf.json`); // presentació definitiva per al PDF, xifrada a part (es baixa en demanar-la)
+  if (fs.existsSync(pdfj)) { const txt = fs.readFileSync(pdfj, 'utf8');
+    if (DEV) { fs.mkdirSync(path.join(root, 'dist', slug), { recursive: true }); fs.writeFileSync(path.join(root, 'dist', slug, 'pdf.json'), txt); }
+    else if (process.env['PW_' + slug.toUpperCase()]) { const pw = process.env['PW_' + slug.toUpperCase()], salt = c.getRandomValues(new Uint8Array(16)), iv = c.getRandomValues(new Uint8Array(12)), it = 600000;
+      const base = await c.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const k = await c.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+      const ct = await c.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(txt)); const b64 = (u) => Buffer.from(u).toString('base64');
+      fs.writeFileSync(path.join(web, 'infera', slug, 'pdf.enc'), JSON.stringify({ v: 1, salt: b64(salt), iv: b64(iv), it, ct: b64(ct) })); console.log('xifrat', slug + '/pdf.enc'); } }
   await out(`${slug}/index.html`, app(`${I.titol} · ${I.client}`, css(fs.existsSync(path.join(root, 'src', `report-${slug}.css`)) ? `report-${slug}.css` : 'report.css'), js), 'PW_' + slug.toUpperCase(),
     { title: I.titol, h1: I.titol, sub: `${I.client} · Informe interactiu · Accés restringit`, key: `infera-${slug}-pw`, accent: I.color });
 }
