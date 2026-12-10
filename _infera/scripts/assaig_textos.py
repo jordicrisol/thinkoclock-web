@@ -16,6 +16,7 @@ META = {
     'reus': dict(nom='Reus', client='ERC Reus', candidat='Candidatura d\'ERC', sim='https://thinkoclock.eu/reus2027/', data='2026-12-10'),
     'badalona': dict(nom='Badalona', client='ERC Badalona', candidat='Àlex Montornès', sim='https://thinkoclock.eu/badalona2027/', data='2026-12-10'),
 }
+REVISATS = {'lleida'}  # informes que l'equip ja ha revisat: sense la franja d'esborrany
 ESB = "Informe d'assaig generat a partir del simulador del 29N i de les dades oficials. Les hipòtesis són les del simulador i els textos són automàtics: cal revisar-los amb l'equip abans de compartir-lo."
 PECES = [["Dossier electoral", "Totes les eleccions des de 1977, per secció censal, amb mapes i sèries."], ["Projecció 2027", "Motor validat amb 17 mètodes i municipals des de 1995. Error mitjà en el vot d'ERC: 2,4 punts."],
          ["Informe interactiu", "Una eina privada per a cada candidatura, per provar hipòtesis i veure el ple."], ["Informe i sessió", "Un informe com aquest i una sessió de treball amb l'equip local."]]
@@ -102,6 +103,7 @@ for slug, m in META.items():
                               gesopTitol="Preparat per a una enquesta", gesop="Les hipòtesis del simulador són a part i es poden recalibrar amb una enquesta municipal sense tocar el model.",
                               confidencial="Document confidencial per al PSC de Lleida. Les projeccions són escenaris, no prediccions."),
                    tancament="Esborrany per treballar amb l'equip: quatre prioritats per al 2027.", laboratori=m['sim'], noms={'ERC': 'ERC + Podem'}, mapSkip=12)
+    if slug in REVISATS: inf.pop('esborrany', None)
     json.dump(inf, open(I('privat', slug, 'informe.json'), 'w'), ensure_ascii=False, indent=1)
     meta = dict(slug=slug, mun=F['mun'], nom=m['nom'], client=m['client'], partit=P, candidat=m['candidat'], estat='Assaig (esborrany)', data=m['data'], simulador=m['sim'],
                 ple=F['regidors'], majoria=F['majoria'], participacio={'min': H['P']['central'] - 2, 'central': H['P']['central'], 'max': H['P']['central'] + 2, 'model': H['P']['central']},
