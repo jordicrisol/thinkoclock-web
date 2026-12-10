@@ -10,7 +10,7 @@ const DEV = !!process.env.DEV; const want = process.argv.slice(2);
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700;800&family=Space+Grotesk:wght@300;600;700&display=swap" rel="stylesheet">`;
 
 async function bundle(code) {
-  const r = await esbuild.build({ stdin: { contents: code, resolveDir: path.join(root, 'src'), loader: 'js' }, bundle: true, minify: !process.env.NOMIN, format: 'iife', write: false, target: 'es2020', loader: { '.json': 'json', '.ts': 'ts' } });
+  const r = await esbuild.build({ stdin: { contents: code, resolveDir: path.join(root, 'src'), loader: 'js' }, bundle: true, minify: !process.env.NOMIN, format: 'iife', write: false, target: 'es2020', loader: { '.json': 'json', '.ts': 'ts', '.svg': 'base64' } });
   return r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 }
 const app = (title, css, js) => `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${title}</title>${FONTS}<style>${css}</style></head><body><script>${js}</script></body></html>`;

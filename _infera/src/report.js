@@ -1,11 +1,13 @@
 // Informe interactiu d'un municipi (infera/<municipi>): la presentació definitiva convertida en pàgina,
 // amb mapes per secció, explorador de perfils i el pas a pas de la projecció.
+import LOGO_PSC from './img/logo_psc_blanc.svg';
 import { escenari } from './engine.js';
 import { col, nom, n0, n1, pc, sg, esc, initTip, hbars, divbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 
 const FAMN = { Comuns: 'COM', Junts: 'JUN', Vox: 'VOX', Altres: 'ALT' };
 const $ = (s, r = document) => r.querySelector(s);
 
+const LOGO = { PSC: 'data:image/svg+xml;base64,' + LOGO_PSC };
 export async function render(I0, D, F0, B) {
   setRampBg([255, 255, 255]); initTip();
   draw(I0, D, escenari(F0, B, { n: 5000 }), { foto: F0.foto, inicial: true });
@@ -93,7 +95,7 @@ function draw(I0, D, SC, PUB) {
   const r29 = D.resultat;
   const chapters = [['ciutat', '1 · La ciutat'], ['29n', '2 · El 29N'], ['perfils', '3 · Qui vota'], ['projeccio', '4 · Projecció 2027'], ['accio', '5 · Què en fem'], ['annex', 'Annex']];
   document.body.innerHTML = `
-  <header class="cover"><div class="top"><div><b>THINK</b> <span>| O'CLOCK</span></div><div>${esc(I.client)}</div></div>
+  <header class="cover"><div class="top"><div><b>THINK</b> <span>| O'CLOCK</span></div><div>${esc(I.client)}</div></div>${LOGO[I.partit] ? `<img class="logo" src="${LOGO[I.partit]}" alt="Logotip del ${esc(I.partit)}">` : ''}
     <div class="mid"><div class="ey">${esc(I.client)}</div><h1>${esc(I.titol)}</h1><div class="sub">${esc(I.subtitol)}</div></div>
     <div class="foot">${esc(I.peu)}</div></header>
   <section class="idea"><div class="ey" style="font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-bottom:14px">La idea en una frase</div><p>${esc(I.idea[0])} <span>${esc(I.idea[1])}</span></p></section>
@@ -181,7 +183,7 @@ function draw(I0, D, SC, PUB) {
       <div class="x"><b>Document estrictament confidencial</b><p style="margin-top:8px">${esc(I.annex.confidencial)}</p></div></div></div>
   </section>
   <footer class="end"><div><div style="font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8">${esc(I.client)} · ${esc(I.titol)}</div><h2>Gràcies</h2><p>${esc(I.tancament)}</p></div>
-    <div style="text-align:right">${I.laboratori ? `<a class="btn w" href="${I.laboratori}" target="_blank" rel="noopener">Obrir el laboratori d'escenaris ↗</a>` : ''}<p style="margin-top:16px;font-size:14px;opacity:.85">THINK O'CLOCK · Consultoria política i estratègia electoral</p></div></footer>
+    <div style="text-align:right">${I.laboratori ? `<a class="btn w" href="${I.laboratori}" target="_blank" rel="noopener">Obrir el laboratori d'escenaris ↗</a>` : ''}${LOGO[I.partit] ? `<img class="logo-end" src="${LOGO[I.partit]}" alt="Logotip del ${esc(I.partit)}">` : ''}<p style="margin-top:16px;font-size:14px;opacity:.85">THINK O'CLOCK · Consultoria política i estratègia electoral</p></div></footer>
   <div class="conf">Confidencial${PUB && !PUB.inicial ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
   // mapes
