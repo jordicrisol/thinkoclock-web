@@ -1,8 +1,9 @@
 // Peces comunes d'INFERA: format, colors de partit, tooltip i gràfics SVG sense dependències.
 export const COL = { PSC: '#E3242B', ERC: '#F2B200', JUN: '#1FB5A8', COM: '#8E44AD', PP: '#2F7FD3', VOX: '#5DB531', CUP: '#E6D34A',
-  CS: '#EE7A2B', AC: '#6C8EBF', ALH: '#A3A9B3', LOC: '#7C8591', ALT: '#7C8591', REST: '#7C8591' };
+  CS: '#EE7A2B', AC: '#6C8EBF', ALH: '#A3A9B3', LOC: '#7C8591', ALT: '#7C8591', REST: '#7C8591',
+  IMP: '#A3346F', ARA: '#A3346F', GBE: '#B8A200', FNC: '#7D3B2A' };
 export const NOM = { PSC: 'PSC', ERC: 'ERC', JUN: 'Junts', COM: 'Comuns', PP: 'PP', VOX: 'Vox', CUP: 'CUP', CS: 'Cs', AC: 'Aliança', ALH: 'Alhora',
-  LOC: 'Llistes locals', ALT: 'Altres i blanc', REST: 'Altres' };
+  LOC: 'Llistes locals', ALT: 'Altres i blanc', REST: 'Altres', IMP: 'Impulsem', ARA: 'Ara Reus', GBE: 'Guanyem', FNC: 'FNC' };
 export const ORD = ['PSC', 'ERC', 'COM', 'JUN', 'CUP', 'PP', 'CS', 'VOX', 'AC', 'ALH', 'LOC', 'ALT'];
 export const col = (f) => COL[f] || '#7C8591';
 export const nom = (f) => NOM[f] || (String(f).startsWith('_o') ? 'Llista local' : f === 'PRI' ? 'Primàries' : f);

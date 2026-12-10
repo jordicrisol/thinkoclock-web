@@ -82,7 +82,7 @@ export async function wireLab(root, m, F0, B, onChange) {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start"><div>${hemicycle(s.ple, F.regidors, { w: 380, majority: F.majoria })}</div>
       <div>${hbars(s.pas.map((x, i) => ({ label: x.label, v: x.pct, ref: ref.pas.find((r) => r.label === x.label)?.pct, color: i === s.pas.length - 1 ? col(P) : ramp(col(P), .45), txt: pc(x.pct) })), { w: 470, rowH: 28, lab: 210, refLabel: "Informe", max: Math.max(50, ...s.pas.map((x) => x.pct)) })}
       <p class="note">${esc(s.afegeix)}</p></div></div>
-      <p class="note">${s.oficial ? `<b>✓ Escenari validat (${s.oficial === 'onsom' ? 'on som' : 'terra'}):</b> les probabilitats i forquilles són les de la simulació oficial de l'informe definitiu.` : "Escenari modificat: probabilitats i forquilles d'una simulació nova (1.000 escenaris; varien ±1–2 punts entre execucions)."}</p>`; };
+      <p class="note">${s.oficial ? `<b>✓ Escenari validat (${s.oficial === 'onsom' ? 'on som' : 'terra'}):</b> les probabilitats i forquilles són les de la simulació oficial de l'informe definitiu.` : F.referencia?.length ? "Escenari modificat: probabilitats i forquilles d'una simulació nova (1.000 escenaris; varien ±1–2 punts entre execucions)." : "Assaig sense informe definitiu: probabilitats i forquilles d'una simulació de 1.000 escenaris (varien ±1–2 punts entre execucions)."}</p>`; };
   let tm; const sched = () => { clearTimeout(tm); tm = setTimeout(draw, 60); };
   ctl(); draw();
   box.addEventListener('input', (e) => { const r = e.target.closest('input[type=range]'); if (!r) return; const h = F.hipotesis[+r.dataset.i]; setc(h, +r.value);

@@ -67,7 +67,7 @@ if (!want.length || want.includes('panell')) {
 for (const slug of fs.readdirSync(path.join(root, 'privat')).filter((d) => fs.existsSync(path.join(root, 'privat', d, 'informe.json')))) {
   if (want.length && !want.includes(slug)) continue;
   const I = JSON.parse(fs.readFileSync(path.join(root, 'privat', slug, 'informe.json'), 'utf8'));
-  const rep = fs.existsSync(path.join(root, 'src', `report-${slug}.js`)) ? `report-${slug}.js` : 'report.js';
+  const rep = I.plantilla ? `report-${I.plantilla}.js` : fs.existsSync(path.join(root, 'src', `report-${slug}.js`)) ? `report-${slug}.js` : 'report.js';
   const js = await bundle(`import {render} from './${rep}'; import F from '../privat/${slug}/model.json'; import B from './informes/bases.json'; import I from '../privat/${slug}/informe.json'; import D from './informes/${slug}-dades.json'; render(I, D, F, B[F.mun]);`);
   await out(`${slug}/index.html`, app(`${I.titol} · ${I.client}`, css(fs.existsSync(path.join(root, 'src', `report-${slug}.css`)) ? `report-${slug}.css` : 'report.css'), js), 'PW_' + slug.toUpperCase(),
     { title: I.titol, h1: I.titol, sub: `${I.client} · Informe interactiu · Accés restringit`, key: `infera-${slug}-pw`, accent: I.color });

@@ -48,7 +48,7 @@ function draw(I0, D, SC, PUB) {
   function layer(key) {
     const def = {
       psc: { t: 'Vot al PSC', c: col('PSC'), v: (s) => S[s].p.PSC, f: (x) => pc(x) },
-      dpsc: { t: 'Variació del PSC (29N − 23J)', c: '#7a1d22', v: (s) => S[s].dPSC == null ? null : -S[s].dPSC, f: (x) => sg(-x) + ' punts', inv: true },
+      dpsc: { t: TX.dpscTitol || 'Variació del PSC (29N − 23J)', c: '#7a1d22', v: (s) => S[s].dPSC == null ? null : -S[s].dPSC, f: (x) => sg(-x) + ' punts', inv: true },
       pp: { t: 'Vot al PP', c: col('PP'), v: (s) => S[s].p.PP, f: (x) => pc(x) },
       vox: { t: 'Vot a Vox', c: col('VOX'), v: (s) => S[s].p.VOX, f: (x) => pc(x) },
       esq: { t: 'ERC + Comuns', c: '#d18a00', v: (s) => (S[s].p.ERC || 0) + (S[s].p.COM || 0), f: (x) => pc(x) },
@@ -98,6 +98,7 @@ function draw(I0, D, SC, PUB) {
   <header class="cover"><div class="top"><div><b>THINK</b> <span>| O'CLOCK</span></div><div>${esc(I.client)}</div></div>${LOGO[I.partit] ? `<img class="logo" src="${LOGO[I.partit]}" alt="Logotip del ${esc(I.partit)}">` : ''}
     <div class="mid"><div class="ey">${esc(I.client)}</div><h1>${esc(I.titol)}</h1><div class="sub">${esc(I.subtitol)}</div></div>
     <div class="foot">${esc(I.peu)}</div></header>
+  ${I.esborrany ? `<div style="background:#fff3cd;color:#5c4400;padding:12px 6vw;font-size:14px;border-bottom:1px solid #e9d8a6"><b>Esborrany per revisar.</b> ${esc(I.esborrany)}</div>` : ''}
   <section class="idea"><div class="ey" style="font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-bottom:14px">La idea en una frase</div><p>${esc(I.idea[0])} <span>${esc(I.idea[1])}</span></p></section>
   <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span>${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Laboratori d'escenaris ↗</a>` : ''}</nav>
 
@@ -114,7 +115,7 @@ function draw(I0, D, SC, PUB) {
       <p class="lead">Participació del ${pc(D.participacio29n)}: ${n1(D.participacio29n - D.participacio23J)} punts més que el 23J. La marca vertical és el resultat del 23J de 2023.</p>
       <div class="row"><div>${hbars(r29.map((x) => ({ label: NM(x.f), v: x.p, ref: x.p23, color: col(x.f), txt: `${pc(x.p)} <tspan class="ax">(${pc(x.p23)})</tspan>` })), { w: 640, rowH: 36, lab: 90, refLabel: '23J' })}</div>
       <div class="side"><p>% sobre vots vàlids. Entre parèntesis, les generals del 23J de 2023.</p>${table(['', '29N', 'vots', '23J'], r29.map((x) => [NM(x.f), pc(x.p), n0(x.v), pc(x.p23)]))}</div></div>
-      <p class="src">Font: recompte del 29N per secció censal (Ministeri de l'Interior), sense vot exterior.</p></div>
+      <p class="src">${esc(TX.r29Src || "Font: recompte del 29N per secció censal (Ministeri de l'Interior), sense vot exterior.")}</p></div>
     <div class="slide"><h2>${n0(Math.round((D.votants[1] - D.votants[0]) / 100) * 100)} votants més, i el PSC ${r29[0].v - r29[0].v23 > 500 ? 'en suma alguns' : r29[0].v >= r29[0].v23 ? 'en guanya pocs' : 'no en suma cap'}</h2>
       <p class="lead">Diferència de vots entre el 23J i el 29N. El PSC passa de ${n0(r29[0].v23)} a ${n0(r29[0].v)} vots (${sg(r29[0].v - r29[0].v23, 0)}).</p>
       <div style="max-width:820px">${divbars(D.saldos.map((x) => ({ label: NM(x.f), v: x.d, color: col(x.f) })), { w: 720, rowH: 34, lab: 130 })}</div>
@@ -126,7 +127,7 @@ function draw(I0, D, SC, PUB) {
     <div class="slide"><h2>Secció per secció</h2><p class="lead">Tria el mapa i passa per sobre de cada secció (o toca-la) per veure'n el resultat.</p>
       <div class="tabs" id="t-map">${(I0.mapes || [['psc', 'Vot al PSC'], ['dpsc', 'On baixa el PSC'], ['pp', 'PP'], ['vox', 'Vox'], ['esq', 'ERC + Comuns'], ['part', 'Participació']]).map(([k, t], i) => `<button data-k="${k}" class="${i ? '' : 'on'}">${t}</button>`).join('')}</div>
       <div class="mapbox"><div><div id="m-29n"></div><div id="l-29n"></div></div><div class="detail" id="d-29n"></div></div>
-      <p class="src">% sobre vots vàlids al 29N. Seccionat censal de 2026. ${esc(TX.mapaSrc || 'Les seccions redibuixades el 2026 es comparen amb el 23J en conjunt.')}</p></div>
+      <p class="src">${esc(TX.mapaPeu || '% sobre vots vàlids al 29N. Seccionat censal de 2026.')} ${esc(TX.mapaSrc || 'Les seccions redibuixades el 2026 es comparen amb el 23J en conjunt.')}</p></div>
   </section>
 
   ${P.length ? `<section class="ch" id="perfils"><div class="k">3 · Qui vota el PSC</div>
@@ -147,27 +148,27 @@ function draw(I0, D, SC, PUB) {
   <section class="ch" id="projeccio"><div class="k">4 · Projecció municipals 2027</div>
     <div class="slide"><h2>No és només el 29N: tres capes d'anàlisi</h2>
       <div class="layers">${p.capes.map(([b, s, h, t]) => `<div><b>${b}</b><div style="font-size:13px;opacity:.75">${esc(s)}</div><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>
-      <p class="src">Validació: municipals de 1995 a 2023 de 12 municipis; error mitjà del mètode escollit, 3,3 punts per partit. Hipòtesis de l'equip pendents de contrastar amb el baròmetre municipal del GESOP (gener de 2027).</p></div>
+      <p class="src">Validació: municipals de 1995 a 2023 de 12 municipis; error mitjà del mètode escollit, 3,3 punts per partit. ${esc(TX.capesSrc ?? "Hipòtesis de l'equip pendents de contrastar amb el baròmetre municipal del GESOP (gener de 2027).")}</p></div>
     <div class="slide"><h2>Del ${pc(p.pas[0][2])} de 2023 al ${pc(p.pct)}: pas a pas</h2>
       <div class="pas" id="pas">${p.pas.map(([t, s, v, d]) => `<div class="st"><div><b>${esc(t)}</b><small>${esc(s)}</small></div><div class="bar"><i style="width:0" data-w="${v * 2}"></i></div><div class="v">${pc(v)}</div><div class="d">${d == null ? '' : sg(d)}</div></div>`).join('')}
-        <div class="res"><b>${psc} regidors</b><span>Després ho repetim 5.000 vegades amb els errors reals que el mètode ha comès en el passat: en 8 de cada 10 casos surten entre ${String(p.forquilla).replace('–', ' i ')} regidors, i la majoria absoluta en un ${p.probMajoria}%.</span></div></div>
+        <div class="res"><b>${psc} regidors</b><span>Després ho repetim 5.000 vegades amb els errors reals que el mètode ha comès en el passat: en 8 de cada 10 casos surten entre ${String(p.forquilla).replace('–', ' i ')} regidors, i ${p.kpi === 'primera' ? `el PSC és primera força en un ${SC.probPrimera}%` : `la majoria absoluta en un ${p.probMajoria}%`}.</span></div></div>
       <p class="src">Vot del PSC sobre vots vàlids; barres sobre una escala del 0 al 50%. ${esc(p.pasNota)}</p></div>
     <div class="slide"><h2>A les municipals vota menys gent. Per al 2027: ${TR}</h2>
       <div class="row"><div>${lines([['M', 'Municipals', col('PSC')], ['G', 'Generals', '#3b3c40'], ['A', 'Autonòmiques', '#9a9ba0'], ['E', 'Europees', '#c9c6be']].map(([k, l, c]) => ({ label: l, color: c, pts: D.participacio[k] || [], dots: k === 'M' || k === 'G' })), { w: 660, h: 300, ymin: 30, ymax: 90, yt: [30, 45, 60, 75, 90], xt: [1979, 1991, 2003, 2015, 2027], xmax: 2028, band: { x0: 2026.6, x1: 2027.4, y0: SC.turnout[0], y1: SC.turnout[1], color: col('PSC'), tip: `<b>Maig 2027</b>: ${TR}` } })}</div>
       <div class="side"><div class="stats"><div><b>${TR}</b><span>participació que preveu l'equip de dades de Think O'Clock per al maig de 2027</span></div></div>
       <p style="margin-top:14px">El 29N va votar el ${n0(D.participacio29n)}%. A les municipals, el ${n0((D.participacio.M.find((x) => x[0] === 2019) || [])[1])}% el 2019 i el ${n0((D.participacio.M.find((x) => x[0] === 2023) || [])[1])}% el 2023.</p><p>Cada punt de participació són uns <b>${n0(Math.round(D.cens29 / 1000) * 10)} votants</b>. Amb menys participació, <b>el PSC hi guanya</b>: el seu vot és el més mobilitzat.</p></div></div>
       <p class="src">Votants sobre cens, sense vot exterior. Mobilització diferencial estimada amb 12 municipis (1995–2023): uns 0,4 punts de PSC per cada punt menys de participació.</p></div>
-    <div class="slide"><h2>${psc} regidors${psc >= p.majoria ? ': majoria absoluta' : `, a ${p.majoria - psc === 1 ? 'un' : p.majoria - psc} de la majoria`}</h2>
+    <div class="slide"><h2>${psc} regidors${p.kpi === 'primera' ? (SC.probPrimera >= 50 ? `: primera força en ${Math.round(SC.probPrimera / 10)} de cada 10 escenaris` : `: primera força en un ${SC.probPrimera}% dels escenaris`) : psc >= p.majoria ? ': majoria absoluta' : `, a ${p.majoria - psc === 1 ? 'un' : p.majoria - psc} de la majoria`}</h2>
       <div class="row"><div><div style="max-width:600px;margin:0 auto">${hemicycle(p.ple, p.total, { w: 600, majority: p.majoria, ghost: p.majoria })}</div><p class="src" style="text-align:center">El cercle discontinu marca el regidor ${p.majoria}, el de la majoria.</p></div>
-      <div class="stats"><div><b>${pc(p.pct)}</b><span>del vot estimat per al PSC: uns ${n0(p.vots)} vots amb una participació del ${n1(TM).replace(',0', '')}%</span></div><div><b>${p.forquilla}</b><span>regidors en 8 de cada 10 escenaris simulats</span></div><div><b>${p.probMajoria}%</b><span>dels escenaris arriben a la majoria absoluta: ${p.probMajoria < 30 ? 'encara és lluny' : p.probMajoria < 60 ? 'és a tocar, però no està guanyada' : "és l'escenari més probable, però no està guanyada"}</span></div></div></div>
+      <div class="stats"><div><b>${pc(p.pct)}</b><span>del vot estimat per al PSC: uns ${n0(p.vots)} vots amb una participació del ${n1(TM).replace(',0', '')}%</span></div><div><b>${p.forquilla}</b><span>regidors en 8 de cada 10 escenaris simulats</span></div>${p.kpi === 'primera' ? `<div><b>${SC.probPrimera}%</b><span>dels escenaris, el PSC és primera força (majoria absoluta: ${p.probMajoria}%)</span></div>` : `<div><b>${p.probMajoria}%</b><span>dels escenaris arriben a la majoria absoluta: ${p.probMajoria < 30 ? 'encara és lluny' : p.probMajoria < 60 ? 'és a tocar, però no està guanyada' : "és l'escenari més probable, però no està guanyada"}</span></div>`}</div></div>
       <p class="src"><b>Què hi afegeix l'equip:</b> ${esc(p.afegeix)}. Marge d'error: ${p.error} punts; en 8 de cada 10 escenaris, ${esc(p.interval)}. Simulador, motor estadístic v2.1, 5.000 simulacions.</p></div>
     <div class="slide"><h2>El nostre terra, on som i el que volem</h2>
       <div class="foto">${p.foto.map(([b, h, t], i) => `<div class="${'abc'[i]}"><b>${b}</b><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>
-      <p class="src">Vots que falten: vots addicionals del PSC necessaris perquè el regidor ${p.majoria} li toqui per D'Hondt, amb la resta de partits com a l'escenari de l'equip.</p></div>
-    <div class="slide"><h2>La majoria es juga en pocs centenars de vots. N'hi ha milers a l'abast</h2><p class="lead">Toca cada bossa per veure on viu.</p>
+      <p class="src">Vots que falten: vots addicionals del PSC necessaris perquè el regidor ${p.objectiu === 'seguent' ? psc + 1 : p.majoria} li toqui per D'Hondt, amb la resta de partits com a l'escenari de l'equip.</p></div>
+    <div class="slide"><h2>${esc(TX.bossesTitol || "La majoria es juga en pocs centenars de vots. N'hi ha milers a l'abast")}</h2><p class="lead">Toca cada bossa per veure on viu.</p>
       <div class="bosses" id="bosses">${I.bosses.map(([v, t, s, k], i) => `<button data-k="${k || ''}" ${k && S[ids[0]][k] != null ? '' : 'disabled'} class="${i ? '' : 'on'}"><b>${n0(v)}</b><strong>${esc(t)}</strong><span>${esc(s)}</span></button>`).join('')}</div>
       <div class="mapbox"><div><div id="m-bossa"></div><div id="l-bossa"></div></div><div class="side" id="s-bossa"></div></div>
-      <p class="src">La bossa surt del recompte (vots del PSC al 29N menys vots a les municipals de 2023). La resta són estimacions del model de perfils per secció, arrodonides a la centena.</p></div>
+      <p class="src">${esc(TX.bossesSrc || 'La bossa surt del recompte (vots del PSC al 29N menys vots a les municipals de 2023). La resta són estimacions del model de perfils per secció, arrodonides a la centena.')}</p></div>
   </section>
 
   <section class="ch" id="accio"><div class="k">5 · Conclusions i prioritats</div>

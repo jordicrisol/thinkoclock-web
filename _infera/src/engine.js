@@ -24,10 +24,10 @@ const fmt = (x) => (Math.round(x * 100) / 100).toString().replace('.', ',');
 // etapa 'base': canvien el model abans de projectar · etapa 'ajust': mouen vot després de projectar
 export const TIPUS = {
   beta: { etapa: 'base', camp: 'valor' },                 // {familia, valor}: β propi d'una família
-  senyal_podem: { etapa: 'base', camp: 'queda' },         // {pes, queda}: part del pes de Podem (ERC+Podem 29N) que es queda a ERC
+  senyal_podem: { etapa: 'base', camp: 'queda' },         // {pes, queda, comBloc?, cup?}: part del pes de Podem (ERC+Podem 29N) que es queda a ERC
   trasvas: { etapa: 'ajust', camp: 'punts' },             // {cap_a, des_de[] | '*', punts, maxim?}
   nivell: { etapa: 'ajust', camp: 'objectiu' },           // {candidatura, objectiu, des_de[], pesos?, part_psc?{fraccio,maxim}}
-  retirada: { etapa: 'ajust', camp: 'punts' },            // {candidatura, punts, a?{fam:fracció}} (la resta, abstenció)
+  retirada: { etapa: 'ajust', camp: 'punts' },            // {candidatura, punts | tot | fins_a (es queda en aquest %), a?{fam:fracció}} (la resta, abstenció)
   llista_local: { etapa: 'ajust', camp: 'fraccio' },      // {llista, fraccio, cap_a}
   participacio: { etapa: 'param', camp: 'central' },      // {central, banda}
   mobilitzacio: { etapa: 'ajust', camp: 'PSC' },          // {elasticitats{fam:e}, excloure[]}: e punts per punt de participació per sota del model
@@ -44,6 +44,7 @@ export function makeModel(F, B) {
     if (pod && !pod.comBloc) { const mv = pod.pes * (1 - pod.queda); g.ERC -= mv; g.COM += mv; }
     else { const raw = g.ERC; const now = (g.ERC ?? 0) + (g.COM ?? 0), ref = (B.gn.ERC ?? 0) + (B.gn.COM ?? 0), R = ref ? now / ref : 1; g.ERC = (B.gn.ERC ?? 0) * R; g.COM = (B.gn.COM ?? 0) * R;
       if (pod) g.ERC = raw - pod.pes * (1 - pod.queda); } // comBloc: Comuns amb la regla del bloc i ERC amb el 29N directe
+    if (pod?.cup) g.ERC -= pod.cup; // vot de la CUP (que no es presentava al 29N) dins d'ERC + Podem: no compta com a senyal d'ERC
     H.filter((h) => h.tipus === 'beta').forEach((h) => (beta[h.familia] = h.valor));
     const m = {};
     for (const x of B.fams) { if (!(Fx.oferta ?? {})[x.fam] || x.fam === 'LOC') continue;
@@ -75,7 +76,7 @@ export function makeModel(F, B) {
         let rest = need; if (h.part_psc) { const pp = Math.min(h.part_psc.maxim, need * h.part_psc.fraccio); shift(m, c, pp, ['PSC'], 0.9); rest -= pp; }
         if (h.des_de === 'tots') { const o = Object.keys(m).filter((f) => f !== c), t = o.reduce((a, f) => a + m[f], 0); o.forEach((f) => (m[f] -= rest * m[f] / t)); m[c] = (m[c] ?? 0) + rest; }
         else shift(m, c, rest, src(h.des_de, c), 0.9); break; }
-      case 'retirada': { const c = h.candidatura; if (!(m[c] > 0)) break; const lost = h.tot ? m[c] : Math.min(h.punts, 0.6 * m[c]); m[c] -= lost; if (h.tot) delete m[c];
+      case 'retirada': { const c = h.candidatura; if (!(m[c] > 0)) break; const lost = h.tot ? m[c] : h.fins_a != null ? Math.max(0, m[c] - h.fins_a) : Math.min(h.punts, 0.6 * m[c]); m[c] -= lost; if (h.tot) delete m[c];
         for (const [f, fr] of Object.entries(h.a || {})) m[f] = (m[f] ?? 0) + lost * fr; renorm(m, Bb.blank); break; }
       case 'llista_local': { const mv = (m[h.llista] ?? 0) * h.fraccio; m[h.llista] -= mv; m[h.cap_a] = (m[h.cap_a] ?? 0) + mv; break; }
       case 'mobilitzacio': { if (!dt) break; const E = h.elasticitats, ex = new Set([...(h.excloure || []), ...Object.keys(E)]);

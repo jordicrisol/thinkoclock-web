@@ -1,3 +1,12 @@
-{ "name": "infera", "private": true, "type": "module",
-  "scripts": { "dades": "python3 scripts/build_data.py && python3 scripts/build_viladecans.py && python3 scripts/build_mollet.py && python3 scripts/build_granollers.py && python3 scripts/build_roses.py && python3 scripts/build_roses_deck.py", "build": "node scripts/build.mjs" },
-  "devDependencies": { "esbuild": "^0.24.0" } }
+{
+ "name": "infera",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dades": "python3 scripts/build_data.py && python3 scripts/build_viladecans.py && python3 scripts/build_mollet.py && python3 scripts/build_granollers.py && python3 scripts/build_roses.py && python3 scripts/build_roses_deck.py && python3 scripts/build_assaig.py",
+  "build": "node scripts/build.mjs"
+ },
+ "devDependencies": {
+  "esbuild": "^0.24.0"
+ }
+}
