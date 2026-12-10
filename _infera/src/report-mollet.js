@@ -1,8 +1,9 @@
 // Informe interactiu «Mollet després del 29N» (client ERC Mollet), a partir de la presentació definitiva.
+import LOGO_ERC from './img/logo_erc.svg';
 import { escenari } from './engine.js';
 import { COL, col, nom, n0, n1, n2, pc, sg, esc, initTip, hbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 const $ = (s, r = document) => r.querySelector(s);
-const NAVY = '#0f1b33';
+const NAVY = '#0f1b33', LOGO = 'data:image/svg+xml;base64,' + LOGO_ERC;
 let SD = null; // escenari només amb dades
 
 export async function render(I0, D, F0, B) {
@@ -41,7 +42,7 @@ function draw(I0, D, SC, PUB) {
   const chapters = [['29n', '1 · El 29N'], ['projeccio', '2 · Projecció 2027'], ['accio', '3 · Conclusions'], ['catalunya', '4 · Tot Catalunya'], ['annex', 'Annex']];
   const coal = SC.coalicions || [];
   document.body.innerHTML = `
-  <header class="cover" style="background:#f1dccb;color:${NAVY}"><div class="top"><div><b>THINK</b> <span>| O'CLOCK</span></div><div style="color:${C}">esquerra republicana</div></div>
+  <header class="cover" style="background:#f1dccb;color:${NAVY}"><div class="top"><div><b>THINK</b> <span>| O'CLOCK</span></div><img src="${LOGO}" alt="Logotip d'Esquerra Republicana" style="height:34px;width:auto"></div>
     <div class="mid"><div class="ey" style="color:${C}">${esc(I.client)}</div><h1 style="color:${NAVY}">Mollet<br><span style="color:${C}">després del 29N</span></h1><div class="sub">${esc(I.subtitol)}</div></div><div class="foot" style="border-color:rgba(15,27,51,.25)">${esc(I.peu)}</div></header>
   <section class="idea" style="background:#fbf6f0;color:${NAVY}"><div style="font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:${C};margin-bottom:14px">La idea principal</div><p>${esc(I.idea)}</p></section>
   <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span>${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Simulador ↗</a>` : ''}</nav>
@@ -108,7 +109,7 @@ function draw(I0, D, SC, PUB) {
     <div class="slide"><h2>D'on surten les xifres</h2><div class="annex">${I.annex.map(([b, t], i) => `<div class="${i === 2 ? 'g' : ''}"><p><b>${esc(b)}</b></p><p>${esc(t)}</p></div>`).join('')}</div>
       <div class="dark" style="background:${NAVY};margin-top:16px;padding:18px"><p style="margin:0"><b style="color:#fff">Document confidencial.</b> ${esc(I.confidencial)}</p></div></div>
   </section>
-  <footer class="end" style="background:#f1dccb;color:${NAVY}"><div><h2 style="color:${C}">Gràcies.</h2><p>${esc(I.titol)} · desembre de 2026</p></div><div style="text-align:right"><p style="font:700 22px var(--mono)">THINK | O'CLOCK</p></div></footer>
+  <footer class="end" style="background:#f1dccb;color:${NAVY}"><div><h2 style="color:${C}">Gràcies.</h2><p>${esc(I.titol)} · desembre de 2026</p></div><div style="text-align:right"><img src="${LOGO}" alt="Logotip d'Esquerra Republicana" style="height:44px;width:auto;display:block;margin:0 0 14px auto"><p style="font:700 22px var(--mono)">THINK | O'CLOCK</p></div></footer>
   <div class="conf">Confidencial${PUB && !PUB.inicial ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
   document.documentElement.style.setProperty('--c', C); document.documentElement.style.setProperty('--bg', '#f8f1e9');
