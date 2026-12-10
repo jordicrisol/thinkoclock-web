@@ -7,7 +7,7 @@ let SD = null; // escenari només amb dades
 
 export async function render(I0, D, F0, B) {
   setRampBg([255, 255, 255]); initTip();
-  const off = { ...F0, hipotesis: F0.hipotesis.map((h) => ({ ...h, actiu: false })) }; SD = escenari(off, B, { n: 5000 });
+  const off = { ...F0, hipotesis: F0.hipotesis.map((h) => ({ ...h, actiu: !!h.terra })) }; SD = escenari(off, B, { n: 5000 });
   draw(I0, D, escenari(F0, B, { n: 5000 }), { foto: F0.foto, inicial: true });
   try { // escenari publicat des del panell INFERA
     const K = `infera-${I0.slug}-pw`; const pw = sessionStorage.getItem(K) || localStorage.getItem(K); if (!pw) return;
