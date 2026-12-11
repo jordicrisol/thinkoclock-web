@@ -3,6 +3,7 @@
 // es mantenen idèntiques mentre les hipòtesis publicades siguin les validades; si l'equip les canvia des del panell INFERA,
 // es tornen a dibuixar amb el motor únic (engine.js) i el mateix disseny.
 import { escenari } from './engine.js';
+import { imprimeix } from './pdf.js';
 import DK from './informes/roses-deck.json';
 const $ = (s, r = document) => r.querySelector(s);
 const DIN = new Set(['idea', 'proj-metode', 'proj-equip', 'proj-foto', 'conclusions']);
@@ -121,12 +122,16 @@ html,body{margin:0;background:#E9E2D8;color:#0B1830;font-family:Inter,Arial,sans
 @media print{.bar,.estat{display:none}.deck{max-width:none;margin:0;padding:0;gap:0}.sl{break-after:page;box-shadow:none}}
 </style>`);
   const quan = PUB?.publicat ? new Date(PUB.publicat).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  document.body.innerHTML = `<div class="bar"><b>Roses <span>després del 29N</span></b><nav>${nav}</nav><span class="sp"></span><button id="pres">Presentar ▸</button></div>
+  document.body.innerHTML = `<div class="bar"><b>Roses <span>després del 29N</span></b><nav>${nav}</nav><span class="sp"></span><button id="pdf" style="margin-right:6px">Descarregar PDF ↓</button><button id="pres">Presentar ▸</button></div>
   ${oficial ? '' : `<div class="estat"><b>Projecció actualitzada${quan ? ` el ${quan}` : ''}.</b> L’equip ha revisat les hipòtesis després de l’informe del 7 de desembre: les diapositives de la projecció (idea, pas a pas, estimació, fotografia del vot i conclusions) mostren les xifres noves. La resta de l’informe no canvia.</div>`}
   <div class="deck">${DK.order.map((sid) => `<div class="sl" id="s-${sid}" title="${secOf[sid] || ''}">${html(sid)}</div>`).join('')}</div>`;
   const fit = () => { const pres = document.body.classList.contains('pres'); const w = pres ? Math.min(innerWidth, innerHeight * 16 / 9) : $('.sl').clientWidth; document.documentElement.style.setProperty('--k', w / 1920);
     if (pres) document.querySelectorAll('.sl').forEach((s) => (s.style.width = w + 'px')); else document.querySelectorAll('.sl').forEach((s) => (s.style.width = '')); };
   fit(); onresize = fit;
+  $('#pdf').onclick = async (e) => { const b = e.currentTarget, t0 = b.textContent; b.disabled = true; b.textContent = 'Preparant el PDF…';
+    try { await imprimeix({ titol: 'Roses després del 29N', fonts: ['https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&family=Inter:wght@400;600;700&display=swap'],
+      css: $('#deckcss').textContent + '\nhtml,body{background:#fff}', cos: [...document.querySelectorAll('.sl>section')].map((x) => x.outerHTML).join('\n') }); }
+    catch (x) { console.error(x); alert("No s'ha pogut preparar el PDF."); } finally { b.disabled = false; b.textContent = t0; } };
   // mode presentació: pantalla completa, fletxes o clic per avançar, Esc per sortir
   const S = [...document.querySelectorAll('.sl')]; let cur = 0;
   const show = (i) => { cur = Math.max(0, Math.min(S.length - 1, i)); S.forEach((s, j) => s.classList.toggle('on', j === cur)); };

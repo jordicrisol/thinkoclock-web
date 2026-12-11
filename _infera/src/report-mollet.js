@@ -1,12 +1,15 @@
 // Informe interactiu «Mollet després del 29N» (client ERC Mollet), a partir de la presentació definitiva.
 import LOGO_ERC from './img/logo_erc.svg';
 import { escenari } from './engine.js';
+import { descarregaPDF, pdfWeb } from './pdf.js';
 import { COL, col, nom, n0, n1, n2, pc, sg, esc, initTip, hbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 const $ = (s, r = document) => r.querySelector(s);
 const NAVY = '#0f1b33', LOGO = 'data:image/svg+xml;base64,' + LOGO_ERC;
 let SD = null; // escenari només amb dades
 
+let FXP = null, BXP = null;
 export async function render(I0, D, F0, B) {
+  FXP = F0; BXP = B;
   setRampBg([255, 255, 255]); initTip();
   const off = { ...F0, hipotesis: F0.hipotesis.map((h) => ({ ...h, actiu: !!h.terra })) }; SD = escenari(off, B, { n: 5000 });
   draw(I0, D, escenari(F0, B, { n: 5000 }), { foto: F0.foto, inicial: true });
@@ -45,7 +48,7 @@ function draw(I0, D, SC, PUB) {
   <header class="cover" style="background:#f1dccb;color:${NAVY}"><div class="top"><div><b>THINK</b> <span>| O'CLOCK</span></div><img src="${LOGO}" alt="Logotip d'Esquerra Republicana" style="height:34px;width:auto"></div>
     <div class="mid"><div class="ey" style="color:${C}">${esc(I.client)}</div><h1 style="color:${NAVY}">Mollet<br><span style="color:${C}">després del 29N</span></h1><div class="sub">${esc(I.subtitol)}</div></div><div class="foot" style="border-color:rgba(15,27,51,.25)">${esc(I.peu)}</div></header>
   <section class="idea" style="background:#fbf6f0;color:${NAVY}"><div style="font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:${C};margin-bottom:14px">La idea principal</div><p>${esc(I.idea)}</p></section>
-  <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span>${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Simulador ↗</a>` : ''}</nav>
+  <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span><button class="lab" id="pdf" type="button" style="border:0;cursor:pointer;font:inherit;margin-right:8px">Descarregar PDF ↓</button>${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Simulador ↗</a>` : ''}</nav>
 
   <section class="ch" id="29n"><div class="k">1 · El 29N a Mollet</div>
     <div class="slide"><h2>ERC + Podem és segona força i dobla el resultat del 23J</h2>
@@ -113,6 +116,8 @@ function draw(I0, D, SC, PUB) {
   <div class="conf">Confidencial${PUB && !PUB.inicial ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
   document.documentElement.style.setProperty('--c', C); document.documentElement.style.setProperty('--bg', '#f8f1e9');
+  if ($('#pdf')) $('#pdf').onclick = async (e) => { const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = 'Preparant el PDF…';
+    try { await (I0.pdf ? descarregaPDF({ slug: I0.slug, SC, F: FXP, B: BXP, foto: PUB?.foto || FXP.foto || [], titol: I0.titol }) : pdfWeb(I0.titol)); } catch (x) { console.error(x); alert("No s'ha pogut preparar el PDF."); } finally { b.disabled = false; b.textContent = t; } };
   const setM = (k) => { const x = map(k); $('#m').innerHTML = x.svg; $('#ml').innerHTML = x.legend; }; setM('erc');
   $('#t-map').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('#t-map .on')?.classList.remove('on'); b.classList.add('on'); setM(b.dataset.k); });
   $('#m').addEventListener('mouseover', (e) => { const t = e.target.closest('path[data-s]'); if (!t) return; const s = t.dataset.s, x = S[s];

@@ -2,7 +2,7 @@
 // amb mapes per secció, explorador de perfils i el pas a pas de la projecció.
 import LOGO_PSC from './img/logo_psc_blanc.svg';
 import { escenari } from './engine.js';
-import { descarregaPDF } from './pdf.js';
+import { descarregaPDF, pdfWeb } from './pdf.js';
 import { col, nom, n0, n1, pc, sg, esc, initTip, hbars, divbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 
 const FAMN = { Comuns: 'COM', Junts: 'JUN', Vox: 'VOX', Altres: 'ALT' };
@@ -103,7 +103,7 @@ function draw(I0, D, SC, PUB) {
     <div class="foot">${esc(I.peu)}</div></header>
   ${I.esborrany ? `<div style="background:#fff3cd;color:#5c4400;padding:12px 6vw;font-size:14px;border-bottom:1px solid #e9d8a6"><b>Esborrany per revisar.</b> ${esc(I.esborrany)}</div>` : ''}
   <section class="idea"><div class="ey" style="font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-bottom:14px">La idea en una frase</div><p>${esc(I.idea[0])} <span>${esc(I.idea[1])}</span></p></section>
-  <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span>${I0.pdf ? `<button class="lab" id="pdf" type="button" style="border:0;cursor:pointer;font:inherit">Descarregar PDF ↓</button>` : ''}${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Laboratori d'escenaris ↗</a>` : ''}</nav>
+  <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span><button class="lab" id="pdf" type="button" style="border:0;cursor:pointer;font:inherit;margin-right:8px">Descarregar PDF ↓</button>${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Laboratori d'escenaris ↗</a>` : ''}</nav>
 
   <section class="ch" id="ciutat"><div class="k">1 · La ciutat avui</div>
     <div class="slide"><h2>${esc(I.ciutat.titol)}</h2>
@@ -191,7 +191,7 @@ function draw(I0, D, SC, PUB) {
   <div class="conf">Confidencial${PUB && !PUB.inicial ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
   if ($('#pdf')) $('#pdf').onclick = async (e) => { const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = 'Preparant el PDF…';
-    try { await descarregaPDF({ slug: I0.slug, SC, F: FX, B: BX, foto: (PUB?.foto || FX.foto || []).map((x, i) => x || I.projeccio.foto[i][0]) }); } catch (x) { console.error(x); alert("No s'ha pogut preparar el PDF."); } finally { b.disabled = false; b.textContent = t; } };
+    try { await (I0.pdf ? descarregaPDF({ slug: I0.slug, SC, F: FX, B: BX, foto: (PUB?.foto || FX.foto || []).map((x, i) => x || I.projeccio.foto[i][0]), titol: I0.titol }) : pdfWeb(I0.titol)); } catch (x) { console.error(x); alert("No s'ha pogut preparar el PDF."); } finally { b.disabled = false; b.textContent = t; } };
   // mapes
   const bindDetail = (box, out) => { const h = (e) => { const t = e.target.closest('path[data-tip]'); if (!t) return; const sid = t.dataset.s; if (sid) out.innerHTML = detail(sid); };
     box.addEventListener('mouseover', h); box.addEventListener('click', h); };

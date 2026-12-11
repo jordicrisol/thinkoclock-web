@@ -72,27 +72,54 @@ function actualitza(doc, { SC, SD, SDP, F, foto }) {
   const mt = $('#metode'); if (mt) txt(mt, 'el model dona 11 regidors (8–14)', `el model dona ${SDP.ple[P] || 0} regidors (${SDP.forquilla})`);
 }
 
-export async function descarregaPDF({ slug, SC, F, B, foto }) {
-  const K = await carrega(slug);
-  const off = (on) => ({ ...F, hipotesis: F.hipotesis.map((h) => ({ ...h, actiu: on(h) })) });
-  const SD = escenari(off((h) => !!h.terra), B, { n: 2000 }), SDP = escenari(off((h) => !!h.terra || h.tipus === 'participacio' || h.tipus === 'mobilitzacio'), B, { n: 2000 });
-  const html = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><title>${K.titol}</title>${K.fonts.map((h) => `<link rel="stylesheet" href="${h}">`).join('')}
+// Imprimeix una presentació (diapositives de 1920×1080) des d'un iframe: al diàleg, «Desa com a PDF»
+export async function imprimeix(K, despres) {
+  const html = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><title>${K.titol}</title>${(K.fonts || []).map((h) => `<link rel="stylesheet" href="${h}">`).join('')}
 <style>/* valors per defecte del visor de diapositives */
 h1,h2,h3,p,ul,ol{margin:0}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}body{font-size:32px}
 ${K.css}
-@page{size:1920px 1080px;margin:0}html,body{margin:0;padding:0;background:#fff}
-section{width:1920px;height:1080px;position:relative;overflow:hidden;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:${K.w || 1920}px ${K.h || 1080}px;margin:0}html,body{margin:0;padding:0;background:#fff}
+section{width:${K.w || 1920}px;height:${K.h || 1080}px;position:relative;overflow:hidden;break-after:page;page-break-after:always;box-sizing:border-box}
 section:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.lrow,.k,.ci,.stair{opacity:1!important;transform:none!important;animation:none!important}</style></head><body>${K.order.map((s) => K.slides[s]).join('\n')}</body></html>`;
+.lrow,.k,.ci,.stair{opacity:1!important;transform:none!important;animation:none!important}${K.extraCss || ''}</style></head><body>${K.cos || K.order.map((s) => K.slides[s]).join('\n')}</body></html>`;
   const fr = document.createElement('iframe'); fr.setAttribute('aria-hidden', 'true');
-  fr.style.cssText = 'position:fixed;left:-30000px;top:0;width:1920px;height:1080px;border:0;visibility:hidden';
+  fr.style.cssText = `position:fixed;left:-30000px;top:0;width:${K.w || 1920}px;height:${K.h || 1080}px;border:0;visibility:hidden`;
   document.body.appendChild(fr); const d = fr.contentDocument; d.open(); d.write(html); d.close();
   await new Promise((ok) => (fr.contentWindow.document.readyState === 'complete' ? ok() : fr.onload = ok));
-  if (SC.oficial !== 'onsom') actualitza(d, { SC, SD, SDP, F, foto });
+  if (despres) await despres(d);
   try { await Promise.race([d.fonts.ready, new Promise((ok) => setTimeout(ok, 4000))]); } catch {}
   await Promise.all([...d.images].map((im) => (im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; }))));
+  if (K.ajusta) K.ajusta(d);
   const t0 = document.title; document.title = K.titol.replace(/[^\p{L}\p{N} ._-]/gu, ' ').replace(/\s+/g, ' ').trim();
   fr.contentWindow.focus(); fr.contentWindow.print();
   setTimeout(() => { document.title = t0; fr.remove(); }, 60000);
   return d;
 }
+
+// PDF de l'informe en línia tal com és (municipis sense presentació definitiva, o escenari canviat sense actualització):
+// portada, idea i cada diapositiva a una pàgina de 1600×900, reduïda si cal perquè hi càpiga.
+export async function pdfWeb(titol) {
+  const css = [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n'), fonts = [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.href);
+  const rootStyle = document.documentElement.getAttribute('style') || '';
+  const blocs = [document.querySelector('header.cover'), document.querySelector('section.idea'), ...document.querySelectorAll('.slide'), document.querySelector('footer.end')].filter(Boolean);
+  const cos = blocs.map((b) => { const full = b.matches('header.cover, section.idea, footer.end'); const c = b.cloneNode(true);
+    c.querySelectorAll('.st').forEach((st) => { st.classList.add('in'); const i = st.querySelector('i[data-w]'); if (i) i.style.width = Math.min(100, i.dataset.w) + '%'; });
+    c.querySelectorAll('.tabs, .detail, #md, .prio').forEach((x) => x.closest('.slide') && x.matches('.tabs') && x.remove());
+    return `<section class="pg${full ? ' full' : ''}"><div class="in">${c.outerHTML}</div></section>`; }).join('');
+  return imprimeix({ titol, fonts, css, cos, w: 1600, h: 900,
+    extraCss: `:root{${rootStyle}}body{background:var(--bg,#fff)}section.pg{background:var(--bg,#fff)}section.pg>.in{position:absolute;left:80px;top:56px;width:1000px;transform-origin:0 0}
+      section.pg.full>.in{left:0;top:0;width:1600px;height:900px}section.pg.full>.in>*{min-height:900px;height:900px;box-sizing:border-box;margin:0}section.pg.full>.in>section.idea{display:flex;flex-direction:column;justify-content:center;padding:0 120px}section.pg.full>.in>section.idea p{font-size:52px;line-height:1.2;max-width:1300px}
+      section.pg .slide{margin:0;border:0;padding:0;max-width:none}section.pg .slide h2{margin-top:0}.conf,.nav{display:none!important}`,
+    ajusta: (d) => d.querySelectorAll('section.pg:not(.full)>.in').forEach((x) => { const h = x.scrollHeight, k = Math.min(1.44, 788 / h); x.style.transform = `scale(${k})`; x.style.left = Math.round(80 + (1440 - 1000 * k) / 2) + 'px'; x.style.top = Math.max(48, Math.round((900 - h * k) / 2 - 20)) + 'px'; }) });
+}
+
+export async function descarregaPDF({ slug, SC, F, B, foto, titol }) {
+  // presentació definitiva: idèntica amb les hipòtesis validades; amb hipòtesis noves, només Viladecans en sap actualitzar les xifres
+  if (SC.oficial !== 'onsom' && !ACTUALITZA[slug]) return pdfWeb(titol || document.title);
+  let K; try { K = await carrega(slug); } catch { return pdfWeb(titol || document.title); }
+  const off = (on) => ({ ...F, hipotesis: F.hipotesis.map((h) => ({ ...h, actiu: on(h) })) });
+  return imprimeix(K, SC.oficial === 'onsom' ? null : (d) => {
+    const SD = escenari(off((h) => !!h.terra), B, { n: 2000 }), SDP = escenari(off((h) => !!h.terra || h.tipus === 'participacio' || h.tipus === 'mobilitzacio'), B, { n: 2000 });
+    ACTUALITZA[slug](d, { SC, SD, SDP, F, foto }); });
+}
+const ACTUALITZA = { viladecans: actualitza };

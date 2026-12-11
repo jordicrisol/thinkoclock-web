@@ -3,13 +3,16 @@
 // Si el municipi té el 29N per secció, els mapes són del 29N; si no, de les municipals de 2023.
 import LOGO_ERC from './img/logo_erc.svg';
 import { escenari } from './engine.js';
+import { descarregaPDF, pdfWeb } from './pdf.js';
 import { COL, col, nom, n0, n1, n2, pc, sg, esc, initTip, hbars, lines, hemicycle, choropleth, ramp, setRampBg, table } from './lib.js';
 const $ = (s, r = document) => r.querySelector(s);
 const NAVY = '#0f1b33', LOGO = 'data:image/svg+xml;base64,' + LOGO_ERC;
 const ORD = ['', 'primera', 'segona', 'tercera', 'quarta', 'cinquena', 'sisena'];
 let SD = null, FX = null; // escenari només amb dades i fitxa
 
+let FXP = null, BXP = null;
 export async function render(I0, D, F0, B) {
+  FXP = F0; BXP = B;
   setRampBg([255, 255, 255]); initTip(); FX = F0;
   SD = escenari({ ...F0, hipotesis: F0.hipotesis.map((h) => ({ ...h, actiu: !!h.terra })) }, B, { n: 5000 });
   draw(I0, D, escenari(F0, B, { n: 5000 }), { foto: F0.foto, inicial: true });
@@ -61,7 +64,7 @@ function draw(I0, D, SC, PUB) {
     <div class="mid"><div class="ey" style="color:${C}">${esc(I.client)}</div><h1 style="color:${NAVY}">${esc(MUN)}<br><span style="color:${C}">després del 29N</span></h1><div class="sub">${esc(I.subtitol)}</div></div><div class="foot" style="border-color:rgba(15,27,51,.25)">${esc(I.peu)}</div></header>
   ${I.esborrany ? `<div style="background:#fff3cd;color:#5c4400;padding:12px 6vw;font-size:14px;border-bottom:1px solid #e9d8a6"><b>Esborrany per revisar.</b> ${esc(I.esborrany)}</div>` : ''}
   <section class="idea" style="background:#fbf6f0;color:${NAVY}"><div style="font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:${C};margin-bottom:14px">La idea principal</div><p>${esc(I.idea)}</p></section>
-  <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span>${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Simulador ↗</a>` : ''}</nav>
+  <nav class="nav">${chapters.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<span class="sp"></span><button class="lab" id="pdf" type="button" style="border:0;cursor:pointer;font:inherit;margin-right:8px">Descarregar PDF ↓</button>${I.laboratori ? `<a class="lab" href="${I.laboratori}" target="_blank" rel="noopener">Simulador ↗</a>` : ''}</nav>
 
   <section class="ch" id="29n"><div class="k">1 · El 29N a ${esc(MUN)}</div>
     <div class="slide"><h2>ERC + Podem és ${ORD[rank] || rank + 'a'} força el 29N${me.p >= 1.9 * me.p23 ? ' i dobla el resultat del 23J' : ` i passa del ${pc(me.p23)} al ${pc(me.p)}`}</h2>
@@ -134,6 +137,8 @@ function draw(I0, D, SC, PUB) {
   <div class="conf">Confidencial${PUB && !PUB.inicial ? ` · escenari actualitzat el ${new Date(PUB.publicat).toLocaleDateString('ca-ES')}` : ''}</div>`;
 
   document.documentElement.style.setProperty('--c', C); document.documentElement.style.setProperty('--bg', '#f8f1e9');
+  if ($('#pdf')) $('#pdf').onclick = async (e) => { const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = 'Preparant el PDF…';
+    try { await (I0.pdf ? descarregaPDF({ slug: I0.slug, SC, F: FXP, B: BXP, foto: PUB?.foto || FXP.foto || [], titol: I0.titol }) : pdfWeb(I0.titol)); } catch (x) { console.error(x); alert("No s'ha pogut preparar el PDF."); } finally { b.disabled = false; b.textContent = t; } };
   const setM = (k) => { const x = map(k); $('#m').innerHTML = x.svg; $('#ml').innerHTML = x.legend; }; setM('erc');
   $('#t-map').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('#t-map .on')?.classList.remove('on'); b.classList.add('on'); setM(b.dataset.k); });
   $('#m').addEventListener('mouseover', (e) => { const t = e.target.closest('path[data-s]'); if (!t) return; const s = t.dataset.s, x = S[s]; if (!x) return;
