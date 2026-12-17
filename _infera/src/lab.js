@@ -29,6 +29,8 @@ async function gh(path, opts = {}) {
   const t = localStorage.getItem('infera-gh'); if (!t) throw new Error("Falta el token de GitHub (camp de sota)");
   const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { ...opts, headers: { Authorization: `Bearer ${t}`, Accept: 'application/vnd.github+json' } });
   if (r.status === 404 && !opts.method) return null;
+  if (r.status === 401) { localStorage.removeItem('infera-gh'); throw new Error("El token de GitHub ha caducat o no és vàlid. Crea'n un de nou i enganxa'l al camp «Token de GitHub»."); }
+  if (r.status === 403 || (r.status === 404 && opts.method)) throw new Error("El token de GitHub no té permís per escriure a thinkoclock-web (cal «Contents: read and write» en aquest repositori).");
   if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.json().catch(() => ({}))).message || ''}`);
   return r.json();
 }
